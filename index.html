@@ -6,40 +6,53 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Source+Serif+4:ital,wght@0,500;0,900;1,500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-:root{--navy:#0b2a8a;--red:#e5252a;--gold:#f5b800;--ink:#101828;--bg:#f3f5fb;--line:#d9deee}
+@font-face{font-family:UAFSans;src:url(fonts/sans.woff) format("woff");font-weight:100 900}
+@font-face{font-family:UAFSerif;src:url(fonts/serif.woff) format("woff");font-weight:400 700;font-style:normal}
+@font-face{font-family:UAFSerif;src:url(fonts/serifi.woff) format("woff");font-weight:400 700;font-style:italic}
+</style>
+<style id="css">
+:root{--navy:#0b2a8a;--red:#e5252a;--gold:#f5b800;--ink:#101828;--bg:#eef1f8;--line:#dbe0ef;--mut:#5b6478}
 *{box-sizing:border-box;margin:0}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;border-bottom:4px solid var(--gold)}
-header img{width:44px;height:44px;border-radius:50%;background:#fff}
-header b{font-weight:800}header small{display:block;opacity:.8;font-size:12px}
-#inst{margin-left:auto;display:none;background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:800;cursor:pointer}
-main{display:grid;gap:16px;padding:16px;max-width:1100px;margin:auto}
-@media(min-width:860px){main{grid-template-columns:360px 1fr}}
-.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
-label{display:block;font-size:13px;font-weight:800;margin:10px 0 4px}
-input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff}
-textarea{min-height:76px;resize:vertical}
-.cats{display:flex;flex-wrap:wrap;gap:6px}
-.cats button{padding:7px 11px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:20px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.cats button.on{background:var(--navy);color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{flex:1;padding:12px;border:0;border-radius:8px;font:inherit;font-weight:800;cursor:pointer;background:var(--navy);color:#fff}
-.btn.r{background:var(--red)}.btn.g{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-#msg{font-size:13px;margin-top:8px;min-height:18px}#size{font-size:12px;color:#555;margin-top:6px}
-.stage{margin:auto;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px #0b2a8a30}
+body{font-family:UAFSans,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.u-top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:3px solid var(--gold)}
+.u-top img{width:34px;height:34px;border-radius:50%;background:#fff}
+.u-top b{font-size:15px;font-weight:800;line-height:1.1;display:block}.u-top small{font-size:11px;opacity:.8;font-weight:500}
+.u-btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid transparent;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.u-btn svg{width:15px;height:15px;fill:currentColor;flex:none}
+.u-btn.u-red{background:var(--red);color:#fff}.u-btn.u-navy{background:var(--navy);color:#fff}.u-btn.u-out{background:#fff;color:var(--navy);border-color:#b9c3e6}
+.u-btn:active{transform:translateY(1px)}
+#inst{margin-left:auto;display:none}
+.u-wrap{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px}
+@media(min-width:900px){.u-wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.u-pv{position:sticky;top:12px}}
+.u-card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0b2a8a14;overflow:hidden}
+.u-bar{display:flex;gap:8px;align-items:center;padding:10px}
+.u-bar select{flex:1;min-width:0;height:32px;padding:0 8px;font-weight:700;color:var(--navy)}
+.u-pvbox{padding:14px;background:#e3e8f5;display:flex;justify-content:center}
+.stage{overflow:hidden;border-radius:4px;box-shadow:0 8px 24px #0b2a8a33;background:#fff}
 #scaler{transform-origin:0 0}
-.saved{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.saved button{padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;font-size:12px;cursor:pointer}
+.u-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;flex-wrap:wrap}
+.u-meta span{font-size:12px;color:var(--mut)}.u-act{display:flex;gap:6px}
+#msg{font-size:12px;color:var(--mut);padding:0 12px 10px;min-height:4px}
+.u-hd{padding:10px 12px;font-weight:800;font-size:13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--navy)}
+.u-form{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.u-form .w{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
+input,textarea,select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid #0b2a8a33;border-color:var(--navy)}
+textarea{min-height:58px;resize:vertical}input[type=file]{padding:5px;font-size:12px}
+.u-sheet{position:fixed;inset:0;background:#0009;display:none;z-index:50;align-items:flex-end;justify-content:center}
+.u-sheet.on{display:flex}.u-sheet .in{background:#fff;width:100%;max-width:920px;max-height:82vh;border-radius:16px 16px 0 0;overflow:auto}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px}
+.gi{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px;cursor:pointer;font:inherit;text-align:left}
+.gi.on{border-color:var(--red)}.gi span{display:block;font-size:12px;font-weight:800;margin-top:6px;color:var(--navy)}.gi small{font-size:11px;color:var(--mut)}
+.th{width:150px;overflow:hidden;border-radius:6px;position:relative}.th .tf{transform-origin:0 0}
 
 /* ===== FLYERS ===== */
-#flyer,.tf{position:relative;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;display:flex;flex-direction:column;background:var(--navy)}
+.tf{position:relative;overflow:hidden;font-family:UAFSans,sans-serif;color:#fff;display:flex;flex-direction:column;background:var(--navy)}
 .fh{display:flex;align-items:center;gap:20px;padding:36px 56px 0;z-index:3}
 .fh img{width:96px;height:96px;border-radius:50%;background:#fff}
 .fh b{font-size:30px;font-weight:900;display:block;line-height:1.1}
-.fh i{font-family:'Source Serif 4',serif;font-size:23px;opacity:.9}
+.fh i{font-family:UAFSerif,serif;font-size:23px;opacity:.9}
 .fb{flex:1;min-height:0;padding:26px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .ff{background:#fff;color:var(--ink);padding:20px 56px 24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:21px;font-weight:600;z-index:3;border-top:8px solid var(--red)}
 .ff div{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
@@ -58,14 +71,14 @@ textarea{min-height:76px;resize:vertical}
 /* quotation A: did you know */
 .qa{background:#f4f4f4;color:var(--ink)}.qa .fh{color:var(--navy)}
 .br{border:12px solid var(--ink);border-right:0;border-radius:90px 0 0 90px;padding:50px 40px 50px 60px;margin:50px 80px 50px 0;position:relative}
-.br:before,.br:after{position:absolute;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--ink);font:900 90px/124px 'Source Serif 4',serif;text-align:center}
+.br:before,.br:after{position:absolute;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--ink);font:900 90px/124px UAFSerif,serif;text-align:center}
 .br:before{content:"“";top:-64px;left:70px}.br:after{content:"”";right:-80px;bottom:-64px}
 .qa h1{font-size:92px;line-height:1;font-weight:900}.qa .q{font-size:44px;line-height:1.3;margin-top:22px;font-weight:500}
 .qa .by{font-size:38px;font-weight:900;color:var(--red);margin-top:24px}
 /* quotation B: refine */
 .qb{background:#fff;color:var(--ink)}.qb:before{content:"";position:absolute;width:1500px;height:1500px;border-radius:50%;background:var(--navy);left:-210px;top:-1020px}
 .card{background:#fff;border-radius:44px;padding:40px 52px 46px;text-align:center;box-shadow:0 24px 60px #0b2a8a50;border:3px solid #dfe6fb}
-.card .qm{font:900 180px/1 'Source Serif 4',serif;color:var(--navy);height:100px}
+.card .qm{font:900 180px/1 UAFSerif,serif;color:var(--navy);height:100px}
 .card .q{font-size:54px;line-height:1.28;font-weight:600}.card .by{font-size:36px;font-weight:900;color:var(--red);margin-top:26px}
 /* announcement */
 .ann{background:#efefef;color:var(--ink)}.ann .fh{color:var(--navy)}
@@ -76,8 +89,8 @@ textarea{min-height:76px;resize:vertical}
 .cta{background:var(--red);color:#fff;border-radius:60px;padding:26px 44px;font-size:38px;margin-top:34px;font-weight:600;border-left:16px solid var(--gold)}
 /* birthday */
 .bd,.cg,.qc{background:var(--red) repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 46px)}
-.bd .tx{width:500px}.bd .nm{font-size:62px;color:var(--gold);font-weight:900;margin-top:16px;line-height:1.05}.bd p{font-size:34px;line-height:1.35;margin-top:26px}
-.arch{position:absolute;right:56px;bottom:0;width:500px;height:720px;border-radius:250px 250px 0 0;overflow:hidden;background:#fff;border:12px solid #fff;border-bottom:0;color:#e5252a50}
+.bd .tx{width:430px}.bd .nm{font-size:62px;color:var(--gold);font-weight:900;margin-top:16px;line-height:1.05}.bd p{font-size:30px;line-height:1.35;margin-top:26px}
+.arch{position:absolute;right:56px;bottom:0;width:470px;height:720px;border-radius:235px 235px 0 0;overflow:hidden;background:#fff;border:12px solid #fff;border-bottom:0;color:#e5252a50}
 .arch img,.kid img,.circp img{width:100%;height:100%;object-fit:cover;display:block}
 /* NIC */
 .nic.b{background:var(--navy)}.nic.g{background:var(--red)}.nic.g .tag{background:var(--navy)}
@@ -92,7 +105,7 @@ textarea{min-height:76px;resize:vertical}
 .ord .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ord:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b2a8acc,#0b2a8a55 50%,#000000aa);z-index:1}
 .w1{font-size:150px;font-weight:900;line-height:1;border-left:14px solid var(--gold);padding-left:34px}
-.w2{font:500 150px/1 'Source Serif 4',serif;padding-left:48px}
+.w2{font:500 150px/1 UAFSerif,serif;padding-left:48px}
 .ord p{font-size:40px;line-height:1.4;margin-top:50px;max-width:820px}.ord .by{font-size:38px;font-weight:900;margin-top:28px}
 /* product */
 .prod{background:#fff;color:var(--ink)}.prod .fh{color:var(--navy)}
@@ -115,24 +128,18 @@ textarea{min-height:76px;resize:vertical}
 .bars{display:flex;gap:30px;margin-top:28px}.bars i{flex:1;height:8px;background:#fff}.bars i+i{background:var(--red)}.par .p{font-size:30px}
 /* volunteer update */
 .vol{background:#fff;color:var(--ink)}.vol .fh{color:var(--navy)}
-.vol:before{content:"";position:absolute;right:-220px;top:-250px;width:620px;height:520px;border-radius:50%;background:var(--navy)}
-.vol:after{content:"";position:absolute;left:-200px;bottom:170px;width:480px;height:420px;border-radius:50%;background:var(--red)}
-.vol .w1,.vol .w2{font:900 132px/1 Archivo,sans-serif;padding:0;border:0}.vol .w1{color:var(--navy)}.vol .w2{color:var(--red)}
+.vol:before{content:"";position:absolute;right:-230px;top:-250px;width:500px;height:420px;border-radius:50%;background:var(--navy)}
+.vol:after{content:"";position:absolute;right:-190px;bottom:190px;width:400px;height:340px;border-radius:50%;background:var(--red)}
+.vol .w1,.vol .w2{font:900 110px/1 UAFSans,sans-serif;padding:0;border:0}.vol .w1{color:var(--navy)}.vol .w2{color:var(--red)}
 .pill{background:var(--red);color:#fff;border-radius:50px;padding:14px 44px;font-size:42px;font-weight:800;align-self:flex-start;margin-top:26px;border-bottom:6px solid var(--gold)}
-.tg{font:italic 500 42px 'Source Serif 4',serif;color:var(--navy);margin-top:24px}.vol p{font-size:34px;margin-top:20px;line-height:1.35;max-width:780px}
+.tg{font:italic 500 42px UAFSerif,serif;color:var(--navy);margin-top:24px}.vol p{font-size:34px;margin-top:20px;line-height:1.35;max-width:620px}
 /* vacancy */
 .vac{background:var(--navy)}.vac .fb{background:#fff;color:var(--ink);margin:26px 56px;border-radius:28px;padding:44px}
 .gt{background:var(--gold);color:var(--ink);padding:8px 22px;border-radius:6px;font-weight:900;font-size:30px;align-self:flex-start}
 .vac .h1{color:var(--navy);font-size:90px;margin-top:20px}.vac .h2{color:var(--red);font-weight:800;font-size:52px}.vac .p{font-size:34px}
 
-/* gallery */
-.full{grid-column:1/-1}.full h3{font-size:14px;margin-bottom:8px}
-.gal{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
-.gi{flex:none;width:156px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:3px;cursor:pointer;font:inherit;text-align:left}
-.gi.on{border-color:var(--red)}.gi span{display:block;font-size:13px;font-weight:800;margin-top:6px;color:var(--navy)}.gi small{font-size:11px;color:#666}
-.th{width:150px;overflow:hidden;border-radius:6px;position:relative}.th .tf{transform-origin:0 0}
 /* quote story */
-.qc .qm{font:900 260px/1 'Source Serif 4',serif;color:var(--gold);height:140px}.qc .q{font:italic 500 76px/1.25 'Source Serif 4',serif}
+.qc .qm{font:900 260px/1 UAFSerif,serif;color:var(--gold);height:140px}.qc .q{font:italic 500 76px/1.25 UAFSerif,serif}
 .qc .by{font-size:44px;font-weight:900;margin-top:50px;border-top:6px solid var(--gold);padding-top:22px;align-self:flex-start}
 /* event invite */
 .ev .h1{font-size:90px;margin-top:20px}.ev .rows{background:#fff;color:var(--ink);border-radius:24px;padding:8px 34px;margin-top:34px}
@@ -148,18 +155,17 @@ textarea{min-height:76px;resize:vertical}
 .goal{background:var(--red);color:#fff;border-radius:22px;padding:20px 34px;margin-top:26px;font-size:34px;font-weight:700;border-left:16px solid var(--gold)}
 .goal b{font-size:72px;display:block;line-height:1.1}
 </style></head><body>
-<header><img src="logo.png" alt="UAF"><div><b>UAF Flyer Studio</b><small>Upskill Africa Foundation · Inclusive Education for All</small></div><button id="inst">Install app</button></header>
-<main>
-<section class="full"><h3>Pick a design: tap a sample</h3><div class="gal" id="gal"></div></section>
-<section class="panel">
-  <div id="size"></div>
-  <div id="fields"></div>
-  <div class="row"><button class="btn r" id="gen">Generate flyer</button></div>
-  <div class="row"><button class="btn" id="save">Save to device</button><button class="btn g" id="share">Share</button></div>
+<header class="u-top"><img src="logo.png" alt="UAF"><div><b>UAF Flyer Studio</b><small>Upskill Africa Foundation · Inclusive Education for All</small></div><button class="u-btn u-navy" id="inst">Install app</button></header>
+<div class="u-wrap">
+<section class="u-card u-pv">
+  <div class="u-bar"><select id="type" aria-label="Flyer type"></select><button class="u-btn u-out" id="samples"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Samples</button></div>
+  <div class="u-pvbox"><div class="stage" id="stage"><div id="scaler"><div id="flyer"></div></div></div></div>
+  <div class="u-meta"><span id="size"></span><div class="u-act"><button class="u-btn u-out" id="gen"><svg viewBox="0 0 24 24"><path d="M17.650 6.350A8 8 0 104 12h2a6 6 0 116.100 6 6 6 0 01-4.200-1.800L11 13H4v7l2.600-2.600A8 8 0 1017.650 6.350z"/></svg>Generate</button><button class="u-btn u-out" id="share"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 00-2.200 1l-6.500-3.300a3 3 0 000-1.400L15.800 7A3 3 0 1015 5a3 3 0 00.1.7L8.600 9A3 3 0 106 14a3 3 0 002.600-1.500l6.500 3.300A3 3 0 1018 16z"/></svg>Share</button><button class="u-btn u-red" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6L17 11l-5 5-5-5 1.400-1.400L11 13.200V3zM5 18h14v2H5z"/></svg>Save</button></div></div>
   <div id="msg"></div>
 </section>
-<section><div class="stage" id="stage"><div id="scaler"><div id="flyer"></div></div></div></section>
-</main>
+<section class="u-card"><div class="u-hd">Flyer details</div><div class="u-form" id="fields"></div></section>
+</div>
+<div class="u-sheet" id="sheet"><div class="in"><div class="u-hd">Sample designs<button class="u-btn u-out" id="closeS">Close</button></div><div class="gal" id="gal"></div></div></div>
 <script>
 const C = {web:"www.upskillafrica.org",mail:"contact@upskillafrica.org",mail2:"upskillafrica.lr@gmail.com",wa:"+231889541712",tel:"+231770044011",loc:"Booker’s Town, Paynesville, Liberia"};
 const IC = {
@@ -220,19 +226,38 @@ const defs=t=>Object.fromEntries(t.f.map(x=>[x[0],x[3]]));
 function gallery(){
   $("gal").innerHTML=keys.map(k=>{const t=T[k],o=t.r(defs(t)),s=150/t.w;
     return `<button class="gi${k===cur?" on":""}" data-k="${k}"><div class="th" style="height:${t.h*s}px"><div class="tf ${o.cls}" style="width:${t.w}px;height:${t.h}px;transform:scale(${s})">${o.html}</div></div><span>${t.name}</span><small>${t.w}×${t.h}</small></button>`}).join("");
-  $("gal").querySelectorAll(".gi").forEach(b=>b.onclick=()=>{cur=b.dataset.k;data={};buildForm();render();mark()})}
-const mark=()=>$("gal").querySelectorAll(".gi").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+  $("gal").querySelectorAll(".gi").forEach(b=>b.onclick=()=>pick(b.dataset.k))}
+function pick(k){cur=k;data={};$("type").value=k;buildForm();render();$("sheet").classList.remove("on")}
+const GROUPS=[["Quotes",["quotea","quoteb","quotec"]],["Announcements & events",["announce","event","upd","part"]],["Celebrations",["bday","bday2","cong"]],["Programs & causes",["nic","hep","don","ord"]],["Volunteers",["vol","vac"]],["Products",["prod"]]];
+function initType(){$("type").innerHTML=GROUPS.map(([g,ks])=>`<optgroup label="${g}">${ks.map(k=>`<option value="${k}">${T[k].name}  (${T[k].w}×${T[k].h})</option>`).join("")}</optgroup>`).join("");
+  $("type").value=cur;$("type").onchange=()=>pick($("type").value);
+  $("samples").onclick=()=>{gallery();$("sheet").classList.add("on")};$("closeS").onclick=()=>$("sheet").classList.remove("on");
+  $("sheet").onclick=ev=>{if(ev.target.id==="sheet")$("sheet").classList.remove("on")}}
+let tm;
 function buildForm(){
-  const v={};$("size").textContent=`${T[cur].name} · ${T[cur].w} × ${T[cur].h}px`;
-  $("fields").innerHTML=T[cur].f.map(([k,l,t,df,o])=>`<label>${l}</label>`+(t==="area"?`<textarea data-f="${k}">${e(df)}</textarea>`:t==="file"?`<input type="file" accept="image/*" data-f="${k}">`:t==="sel"?`<select data-f="${k}">${o.map(x=>{const[a,b]=x.split("|");return`<option value="${a}"${df===a?" selected":""}>${b}</option>`}).join("")}</select>`:`<input data-f="${k}" value="${e(df)}">`)).join("");
+  $("size").textContent=`${T[cur].w} × ${T[cur].h}px · PNG`;
+  $("fields").innerHTML=T[cur].f.map(([k,l,t,df,o])=>`<div class="${t==="text"||t==="sel"?"":"w"}"><label>${l}</label>`+(t==="area"?`<textarea data-f="${k}">${e(df)}</textarea>`:t==="file"?`<input type="file" accept="image/*" data-f="${k}">`:t==="sel"?`<select data-f="${k}">${o.map(x=>{const[a,b]=x.split("|");return`<option value="${a}"${df===a?" selected":""}>${b}</option>`}).join("")}</select>`:`<input data-f="${k}" value="${e(df)}">`)+`</div>`).join("");
   $("fields").querySelectorAll("input[type=file]").forEach(i=>i.onchange=()=>{const r=new FileReader();r.onload=()=>{data[i.dataset.f]=r.result;render()};r.readAsDataURL(i.files[0])});
-  $("fields").querySelectorAll("select").forEach(s=>s.onchange=render);
+  $("fields").querySelectorAll("select").forEach(x=>x.onchange=render);
+  $("fields").oninput=()=>{clearTimeout(tm);tm=setTimeout(render,150)};
 }
 function collect(){$("fields").querySelectorAll("[data-f]").forEach(i=>{if(i.type!=="file")data[i.dataset.f]=i.value});return data}
 function render(){collect();const t=T[cur],o=t.r(data),f=$("flyer");f.className="tf "+o.cls;f.style.width=t.w+"px";f.style.height=t.h+"px";f.innerHTML=o.html;fit()}
-function fit(){const t=T[cur],w=Math.min($("stage").parentElement.clientWidth,560),s=w/t.w;$("stage").style.width=w+"px";$("stage").style.height=t.h*s+"px";$("scaler").style.transform=`scale(${s})`}
+function fit(){const t=T[cur],box=$("stage").parentElement,w=box.clientWidth-28,mh=Math.max(300,innerHeight*.66),k=Math.min(w/t.w,mh/t.h);$("stage").style.width=t.w*k+"px";$("stage").style.height=t.h*k+"px";$("scaler").style.transform=`scale(${k})`}
 const msg=t=>$("msg").textContent=t;
-const snap=()=>html2canvas($("flyer"),{scale:1,useCORS:true,backgroundColor:null,width:T[cur].w,height:T[cur].h});
+// Offline PNG export: no library, no network. Draws the flyer through an SVG image with fonts and logo embedded.
+let FF="",LOGO="";
+const b64=async u=>{const b=await (await fetch(u)).blob();return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
+async function prep(){if(FF)return;
+  for(const[n,u,st,w]of[["UAFSans","fonts/sans.woff","normal","100 900"],["UAFSerif","fonts/serif.woff","normal","400 700"],["UAFSerif","fonts/serifi.woff","italic","400 700"]])
+    FF+=`@font-face{font-family:${n};font-style:${st};font-weight:${w};src:url(${await b64(u)}) format("woff")}`;
+  LOGO=await b64("logo.png")}
+async function snap(){await prep();const t=T[cur],f=$("flyer").cloneNode(true);
+  f.querySelectorAll("img").forEach(i=>{if(i.getAttribute("src")==="logo.png")i.setAttribute("src",LOGO)});
+  const xml=`<svg xmlns="http://www.w3.org/2000/svg" width="${t.w}" height="${t.h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${FF}${$("css").textContent}]]></style>${new XMLSerializer().serializeToString(f)}</div></foreignObject></svg>`;
+  const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml);await img.decode();
+  const c=document.createElement("canvas");c.width=t.w;c.height=t.h;const x=c.getContext("2d");x.drawImage(img,0,0);
+  await new Promise(r=>setTimeout(r,250));x.clearRect(0,0,t.w,t.h);x.drawImage(img,0,0);return c}
 $("gen").onclick=render;
 $("save").onclick=async()=>{render();msg("Preparing image…");try{const c=await snap(),a=document.createElement("a");a.download=`UAF-${T[cur].name.replace(/\W+/g,"-")}-${Date.now()}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();msg("Saved to your device. Check your Downloads or Photos.")}catch(x){msg("Could not save. Try Share instead.")}};
 $("share").onclick=async()=>{render();msg("Preparing image…");const c=await snap();c.toBlob(async b=>{const f=new File([b],`UAF-${cur}.png`,{type:"image/png"});
@@ -245,5 +270,5 @@ if(ios&&!standalone)$("inst").style.display="block";
 $("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$("inst").style.display="none"}else alert("On iPhone/iPad: tap Share, then Add to Home Screen.")};
 addEventListener("appinstalled",()=>$("inst").style.display="none");
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-window.onresize=fit;gallery();buildForm();render();
+window.onresize=fit;initType();buildForm();render();
 </script></body></html>
