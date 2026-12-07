@@ -7,9 +7,9 @@
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
-@font-face{font-family:UAFSans;src:url(fonts/sans.woff) format("woff");font-weight:100 900}
-@font-face{font-family:UAFSerif;src:url(fonts/serif.woff) format("woff");font-weight:400 700;font-style:normal}
-@font-face{font-family:UAFSerif;src:url(fonts/serifi.woff) format("woff");font-weight:400 700;font-style:italic}
+@font-face{font-family:UAFSans;src:url(sans.woff) format("woff");font-weight:100 900}
+@font-face{font-family:UAFSerif;src:url(serif.woff) format("woff");font-weight:400 700;font-style:normal}
+@font-face{font-family:UAFSerif;src:url(serifi.woff) format("woff");font-weight:400 700;font-style:italic}
 </style>
 <style id="css">
 :root{--navy:#0b2a8a;--red:#e5252a;--gold:#f5b800;--ink:#101828;--bg:#eef1f8;--line:#dbe0ef;--mut:#5b6478}
@@ -249,7 +249,7 @@ const msg=t=>$("msg").textContent=t;
 let FF="",LOGO="";
 const b64=async u=>{const b=await (await fetch(u)).blob();return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
 async function prep(){if(FF)return;
-  for(const[n,u,st,w]of[["UAFSans","fonts/sans.woff","normal","100 900"],["UAFSerif","fonts/serif.woff","normal","400 700"],["UAFSerif","fonts/serifi.woff","italic","400 700"]])
+  for(const[n,u,st,w]of[["UAFSans","sans.woff","normal","100 900"],["UAFSerif","serif.woff","normal","400 700"],["UAFSerif","serifi.woff","italic","400 700"]])
     FF+=`@font-face{font-family:${n};font-style:${st};font-weight:${w};src:url(${await b64(u)}) format("woff")}`;
   LOGO=await b64("logo.png")}
 async function snap(){await prep();const t=T[cur],f=$("flyer").cloneNode(true);
