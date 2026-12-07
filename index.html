@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAF Flyer Studio</title>
+<meta name="theme-color" content="#0b2a8a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Source+Serif+4:ital,wght@0,500;0,900;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#0b2a8a;--red:#e5252a;--gold:#f5b800;--ink:#101828;--bg:#f3f5fb;--line:#d9deee}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;border-bottom:4px solid var(--gold)}
+header img{width:44px;height:44px;border-radius:50%;background:#fff}
+header b{font-weight:800}header small{display:block;opacity:.8;font-size:12px}
+#inst{margin-left:auto;display:none;background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:800;cursor:pointer}
+main{display:grid;gap:16px;padding:16px;max-width:1100px;margin:auto}
+@media(min-width:860px){main{grid-template-columns:360px 1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+label{display:block;font-size:13px;font-weight:800;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats button{padding:7px 11px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:20px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.cats button.on{background:var(--navy);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{flex:1;padding:12px;border:0;border-radius:8px;font:inherit;font-weight:800;cursor:pointer;background:var(--navy);color:#fff}
+.btn.r{background:var(--red)}.btn.g{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+#msg{font-size:13px;margin-top:8px;min-height:18px}#size{font-size:12px;color:#555;margin-top:6px}
+.stage{margin:auto;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px #0b2a8a30}
+#scaler{transform-origin:0 0}
+.saved{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.saved button{padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;font-size:12px;cursor:pointer}
+
+/* ===== FLYERS ===== */
+#flyer,.tf{position:relative;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;display:flex;flex-direction:column;background:var(--navy)}
+.fh{display:flex;align-items:center;gap:20px;padding:36px 56px 0;z-index:3}
+.fh img{width:96px;height:96px;border-radius:50%;background:#fff}
+.fh b{font-size:30px;font-weight:900;display:block;line-height:1.1}
+.fh i{font-family:'Source Serif 4',serif;font-size:23px;opacity:.9}
+.fb{flex:1;min-height:0;padding:26px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.ff{background:#fff;color:var(--ink);padding:20px 56px 24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:21px;font-weight:600;z-index:3;border-top:8px solid var(--red)}
+.ff div{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.ff svg{flex:none;width:32px;height:32px;padding:6px;border-radius:50%;background:var(--navy);fill:#fff}
+.ff .loc{grid-column:1/3;justify-content:center;font-weight:800;color:var(--navy)}
+.h1{font-size:96px;font-weight:900;line-height:1;letter-spacing:-1px}
+.h2{font-size:42px;font-weight:500;margin-top:18px;line-height:1.25}
+.p{font-size:36px;line-height:1.4;margin-top:22px}
+.tag{display:inline-block;background:var(--red);color:#fff;padding:10px 26px;border-radius:40px;font-size:30px;font-weight:800;margin-top:26px;align-self:flex-start}
+.ul{list-style:none;padding:0;margin-top:18px}
+.ul li{font-size:36px;padding:9px 0 9px 52px;position:relative;line-height:1.25}
+.ul li:before{content:"✓";position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;text-align:center;line-height:36px}
+.when{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.when span{background:var(--navy);color:#fff;padding:10px 22px;border-radius:10px;font-size:30px;font-weight:800}
+.ph svg{width:100%;height:100%}
+/* quotation A: did you know */
+.qa{background:#f4f4f4;color:var(--ink)}.qa .fh{color:var(--navy)}
+.br{border:12px solid var(--ink);border-right:0;border-radius:90px 0 0 90px;padding:50px 40px 50px 60px;margin:50px 80px 50px 0;position:relative}
+.br:before,.br:after{position:absolute;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--ink);font:900 90px/124px 'Source Serif 4',serif;text-align:center}
+.br:before{content:"“";top:-64px;left:70px}.br:after{content:"”";right:-80px;bottom:-64px}
+.qa h1{font-size:92px;line-height:1;font-weight:900}.qa .q{font-size:44px;line-height:1.3;margin-top:22px;font-weight:500}
+.qa .by{font-size:38px;font-weight:900;color:var(--red);margin-top:24px}
+/* quotation B: refine */
+.qb{background:#fff;color:var(--ink)}.qb:before{content:"";position:absolute;width:1500px;height:1500px;border-radius:50%;background:var(--navy);left:-210px;top:-1020px}
+.card{background:#fff;border-radius:44px;padding:40px 52px 46px;text-align:center;box-shadow:0 24px 60px #0b2a8a50;border:3px solid #dfe6fb}
+.card .qm{font:900 180px/1 'Source Serif 4',serif;color:var(--navy);height:100px}
+.card .q{font-size:54px;line-height:1.28;font-weight:600}.card .by{font-size:36px;font-weight:900;color:var(--red);margin-top:26px}
+/* announcement */
+.ann{background:#efefef;color:var(--ink)}.ann .fh{color:var(--navy)}
+.day{font-size:290px;font-weight:900;color:var(--red);line-height:.9;letter-spacing:-6px}
+.my{font-size:78px;font-weight:900;color:var(--navy)}.tt{font-size:42px;font-weight:500;margin-top:18px}
+.ann hr{border:0;border-top:4px solid var(--red);width:560px;margin:30px 0}
+.st{font-size:50px;line-height:1.25}.st b{color:var(--red)}
+.cta{background:var(--red);color:#fff;border-radius:60px;padding:26px 44px;font-size:38px;margin-top:34px;font-weight:600;border-left:16px solid var(--gold)}
+/* birthday */
+.bd,.cg,.qc{background:var(--red) repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 46px)}
+.bd .tx{width:500px}.bd .nm{font-size:62px;color:var(--gold);font-weight:900;margin-top:16px;line-height:1.05}.bd p{font-size:34px;line-height:1.35;margin-top:26px}
+.arch{position:absolute;right:56px;bottom:0;width:500px;height:720px;border-radius:250px 250px 0 0;overflow:hidden;background:#fff;border:12px solid #fff;border-bottom:0;color:#e5252a50}
+.arch img,.kid img,.circp img{width:100%;height:100%;object-fit:cover;display:block}
+/* NIC */
+.nic.b{background:var(--navy)}.nic.g{background:var(--red)}.nic.g .tag{background:var(--navy)}
+.nic .tx{width:560px;position:relative;z-index:3}.nic .h1{font-size:118px;line-height:.95}.nic .h1 em{font-style:normal;color:var(--gold)}
+.nic .sub{background:#fff;color:var(--ink);padding:22px 28px;font-size:34px;line-height:1.3;border-left:12px solid var(--gold);margin-top:30px;border-radius:6px;font-weight:600}
+.kid{position:absolute;right:0;top:20px;width:520px;height:820px;border-radius:260px 0 0 260px;overflow:hidden;background:#ffffff26;color:#ffffff55}
+/* HEP */
+.hep{background:#fff;color:var(--ink)}.hep .fh{background:var(--navy);color:#fff;padding-bottom:28px}
+.hep .fb{background:linear-gradient(#fff,#e8eeff)}.hep .h1{color:var(--navy);font-size:80px;border-bottom:10px solid var(--gold);padding-bottom:16px}
+.hep .h2{color:var(--red)}.hep .p{color:var(--ink)}
+/* ordinary */
+.ord .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ord:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b2a8acc,#0b2a8a55 50%,#000000aa);z-index:1}
+.w1{font-size:150px;font-weight:900;line-height:1;border-left:14px solid var(--gold);padding-left:34px}
+.w2{font:500 150px/1 'Source Serif 4',serif;padding-left:48px}
+.ord p{font-size:40px;line-height:1.4;margin-top:50px;max-width:820px}.ord .by{font-size:38px;font-weight:900;margin-top:28px}
+/* product */
+.prod{background:#fff;color:var(--ink)}.prod .fh{color:var(--navy)}
+.prod .fb{padding-right:56px}.prod .tx{width:500px;position:relative;z-index:3}
+.circ{position:absolute;right:-40px;top:24px;width:520px;height:520px;border-radius:50%;background:var(--navy);border:14px solid var(--gold);z-index:1}
+.circ img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:400px;height:400px;object-fit:contain}
+.circ span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px;font-size:34px;font-weight:800;color:#fff}
+.prod .h1{color:var(--navy);font-size:78px}.prod .p{font-size:32px}
+.price{display:inline-block;background:var(--gold);color:var(--ink);font-size:64px;font-weight:900;padding:6px 26px;border-radius:14px;margin-top:22px}
+/* updates */
+.upd{background:var(--red) repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 46px)}
+.upd .k{font-size:36px;font-weight:800;color:var(--gold)}.upd .h1{font-size:150px;text-transform:uppercase}.upd .sub{font-size:56px;font-weight:800;margin-top:12px}
+.badge{position:absolute;right:50px;top:18px;width:210px;height:210px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:28px;padding:26px;border:9px solid var(--gold)}
+.info{display:flex;justify-content:space-between;gap:14px;background:#fff;color:var(--red);border-radius:26px;padding:22px 30px;margin-top:40px;font-size:30px;font-weight:800;text-align:center}
+/* partners */
+.par{background:var(--navy)}
+.call{background:var(--red);padding:14px 38px;font-size:42px;font-weight:600;align-self:flex-start;position:relative;border-radius:6px}
+.call:after{content:"";position:absolute;left:34px;bottom:-18px;border:18px solid transparent;border-top-color:var(--red);border-bottom:0}
+.par .h1{font-size:140px;margin-top:46px}.det{display:flex;gap:30px;flex-wrap:wrap;margin-top:40px;border-top:3px solid #ffffff55;padding-top:24px;font-size:34px;font-weight:800}
+.bars{display:flex;gap:30px;margin-top:28px}.bars i{flex:1;height:8px;background:#fff}.bars i+i{background:var(--red)}.par .p{font-size:30px}
+/* volunteer update */
+.vol{background:#fff;color:var(--ink)}.vol .fh{color:var(--navy)}
+.vol:before{content:"";position:absolute;right:-220px;top:-250px;width:620px;height:520px;border-radius:50%;background:var(--navy)}
+.vol:after{content:"";position:absolute;left:-200px;bottom:170px;width:480px;height:420px;border-radius:50%;background:var(--red)}
+.vol .w1,.vol .w2{font:900 132px/1 Archivo,sans-serif;padding:0;border:0}.vol .w1{color:var(--navy)}.vol .w2{color:var(--red)}
+.pill{background:var(--red);color:#fff;border-radius:50px;padding:14px 44px;font-size:42px;font-weight:800;align-self:flex-start;margin-top:26px;border-bottom:6px solid var(--gold)}
+.tg{font:italic 500 42px 'Source Serif 4',serif;color:var(--navy);margin-top:24px}.vol p{font-size:34px;margin-top:20px;line-height:1.35;max-width:780px}
+/* vacancy */
+.vac{background:var(--navy)}.vac .fb{background:#fff;color:var(--ink);margin:26px 56px;border-radius:28px;padding:44px}
+.gt{background:var(--gold);color:var(--ink);padding:8px 22px;border-radius:6px;font-weight:900;font-size:30px;align-self:flex-start}
+.vac .h1{color:var(--navy);font-size:90px;margin-top:20px}.vac .h2{color:var(--red);font-weight:800;font-size:52px}.vac .p{font-size:34px}
+
+/* gallery */
+.full{grid-column:1/-1}.full h3{font-size:14px;margin-bottom:8px}
+.gal{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.gi{flex:none;width:156px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:3px;cursor:pointer;font:inherit;text-align:left}
+.gi.on{border-color:var(--red)}.gi span{display:block;font-size:13px;font-weight:800;margin-top:6px;color:var(--navy)}.gi small{font-size:11px;color:#666}
+.th{width:150px;overflow:hidden;border-radius:6px;position:relative}.th .tf{transform-origin:0 0}
+/* quote story */
+.qc .qm{font:900 260px/1 'Source Serif 4',serif;color:var(--gold);height:140px}.qc .q{font:italic 500 76px/1.25 'Source Serif 4',serif}
+.qc .by{font-size:44px;font-weight:900;margin-top:50px;border-top:6px solid var(--gold);padding-top:22px;align-self:flex-start}
+/* event invite */
+.ev .h1{font-size:90px;margin-top:20px}.ev .rows{background:#fff;color:var(--ink);border-radius:24px;padding:8px 34px;margin-top:34px}
+.ev .rows div{display:flex;justify-content:space-between;gap:20px;font-size:32px;font-weight:600;color:var(--red);padding:16px 0;border-bottom:3px solid #e6e9f5}
+.ev .rows div:last-child{border:0}.ev .rows b{color:var(--ink);font-weight:800;text-align:right}
+/* circle photo: birthday 2 + congratulations */
+.bc,.cg{text-align:center}.bc .fb,.cg .fb{align-items:center;padding-top:14px;padding-bottom:14px}
+.circp{width:330px;height:330px;border-radius:50%;overflow:hidden;border:12px solid var(--gold);background:#fff;color:#0b2a8a40}
+.bc .h1,.cg .h1{font-size:84px;margin-top:20px}.bc .nm,.cg .nm{font-size:58px;color:var(--gold);font-weight:900;margin-top:8px}
+.bc p,.cg p{font-size:32px;line-height:1.3;margin-top:12px}
+/* donation */
+.don{background:#fff;color:var(--ink)}.don .fh{color:var(--navy)}.don .h1{color:var(--navy);font-size:84px}.don .p{color:var(--ink)}
+.goal{background:var(--red);color:#fff;border-radius:22px;padding:20px 34px;margin-top:26px;font-size:34px;font-weight:700;border-left:16px solid var(--gold)}
+.goal b{font-size:72px;display:block;line-height:1.1}
+</style></head><body>
+<header><img src="logo.png" alt="UAF"><div><b>UAF Flyer Studio</b><small>Upskill Africa Foundation · Inclusive Education for All</small></div><button id="inst">Install app</button></header>
+<main>
+<section class="full"><h3>Pick a design: tap a sample</h3><div class="gal" id="gal"></div></section>
+<section class="panel">
+  <div id="size"></div>
+  <div id="fields"></div>
+  <div class="row"><button class="btn r" id="gen">Generate flyer</button></div>
+  <div class="row"><button class="btn" id="save">Save to device</button><button class="btn g" id="share">Share</button></div>
+  <div id="msg"></div>
+</section>
+<section><div class="stage" id="stage"><div id="scaler"><div id="flyer"></div></div></div></section>
+</main>
+<script>
+const C = {web:"www.upskillafrica.org",mail:"contact@upskillafrica.org",mail2:"upskillafrica.lr@gmail.com",wa:"+231889541712",tel:"+231770044011",loc:"Booker’s Town, Paynesville, Liberia"};
+const IC = {
+ web:'<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-3a15 15 0 00-1.2-5.2A8 8 0 0118.9 11zM12 4c.8 1 1.7 3.3 2 7H10c.3-3.7 1.2-6 2-7zM9.3 5.8A15 15 0 008.1 11h-3a8 8 0 014.2-5.2zM5.1 13h3a15 15 0 001.2 5.2A8 8 0 015.1 13zM12 20c-.8-1-1.7-3.3-2-7h4c-.3 3.7-1.2 6-2 7zm2.7-1.8c.7-1.4 1.1-3.2 1.2-5.2h3a8 8 0 01-4.2 5.2z"/>',
+ mail:'<path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.5L4.5 7v.2L12 13l7.5-5.8V7L12 12.5z"/>',
+ wa:'<path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11 11 0 01-4.7-4.1c-.4-.5-1.2-1.6-1.2-3s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/>',
+ tel:'<path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.3.2 2.500.6 3.600a1 1 0 01-.25 1z"/>',
+ loc:'<path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/>'};
+const ic = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+const e = s => String(s||"").replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const br = s => e(s).replace(/\n/g,"<br>");
+const li = s => `<ul class="ul">${String(s||"").split("\n").filter(x=>x.trim()).map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const SIL = g => `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="100" cy="85" r="46"/>${g?'<circle cx="52" cy="58" r="20"/><circle cx="148" cy="58" r="20"/>':''}<path d="M20 240c0-60 35-92 80-92s80 32 80 92z"/></g></svg>`;
+const head = `<div class="fh"><img src="logo.png"><div><b>Upskill Africa Foundation</b><i>Inclusive Education for All</i></div></div>`;
+const foot = `<div class="ff"><div>${ic("web")}${C.web}</div><div>${ic("wa")}WhatsApp ${C.wa}</div><div>${ic("mail")}${C.mail}</div><div>${ic("tel")}Tel ${C.tel}</div><div>${ic("mail")}${C.mail2}</div><div class="loc">${ic("loc")}${C.loc}</div></div>`;
+const wrap = (cls,body,pre="") => ({cls,html:pre+head+`<div class="fb">${body}</div>`+foot});
+const chips = d => [d.date,d.time,d.venue].filter(Boolean).length ? `<div class="when">${[d.date,d.time,d.venue].filter(Boolean).map(x=>`<span>${e(x)}</span>`).join("")}</div>`:"";
+const DW=[["date","Date","text","Sat, 10 Jan 2027"],["time","Time","text","10:00 AM"],["venue","Venue","text","Booker’s Town, Paynesville"]];
+
+const T = {
+ quotea:{name:"Quote: Did you know",w:1080,h:1080,f:[["head","Heading","text","Did You Know?"],["quote","Quotation","area","Education can break the cycle of poverty for a child and a whole household."],["author","Name of the person quoted","text","Chris Nen Torbor"]],
+  r:d=>wrap("qa",`<div class="br"><h1>${br(d.head)}</h1><div class="q">${br(d.quote)}</div><div class="by">— ${e(d.author)}</div></div>`)},
+ quoteb:{name:"Quote: Refine",w:1080,h:1080,f:[["quote","Quotation","area","Don’t let defeats define you, let them refine you."],["author","Name of the person quoted","text","Chris Nen Torbor"]],
+  r:d=>wrap("qb",`<div class="card"><div class="qm">“</div><div class="q">${br(d.quote)}</div><div class="by">— ${e(d.author)}</div></div>`)},
+ announce:{name:"Announcement",w:1080,h:1350,f:[["day","Day","text","27"],["my","Month and year","text","JANUARY 2027"],["title","Event / occasion","area","Launch of the Households Empowerment Program"],["st","Statement","area","Together we can keep every child in school and"],["hl","Highlighted ending","text","protected."],["cta","Call to action","area","Tag five friends. Invite them to join us."]],
+  r:d=>wrap("ann",`<div class="day">${e(d.day)}</div><div class="my">${e(d.my)}</div><div class="tt">${br(d.title)}</div><hr><div class="st">${e(d.st)} <b>${e(d.hl)}</b></div><div class="cta">${br(d.cta)}</div>`)},
+ bday:{name:"Birthday",w:1080,h:1350,f:[["title","Heading","text","Happy Birthday"],["name","Person’s name","text","Name Here"],["msg","Message","area","Thank you for the leadership and impact you bring. Wishing you a year of joy and health."],["photo","Person’s photo","file",""]],
+  r:d=>wrap("bd",`<div class="tx"><div class="h1">${br(d.title)}</div><div class="nm">${e(d.name)}</div><p>${br(d.msg)}</p></div><div class="arch ph">${d.photo?`<img src="${d.photo}">`:SIL()}</div>`)},
+ nic:{name:"No Invisible Child",w:1080,h:1350,f:[["kid","Child","sel","b",["b|Boy (blue background)","g|Girl (red background)"]],["sub","Message","area","Every child deserves to be seen, schooled and protected."],["cta","Call to action","text","Sponsor a child today"],["photo","Child’s photo (optional)","file",""]],
+  r:d=>wrap("nic "+(d.kid==="g"?"g":"b"),`<div class="tx"><div class="h1">No<br>Invisible <em>Child</em></div><div class="sub">${br(d.sub)}</div><div class="tag">${e(d.cta)}</div></div><div class="kid ph">${d.photo?`<img src="${d.photo}">`:SIL(d.kid==="g")}</div>`)},
+ hep:{name:"HEP",w:1080,h:1350,f:[["title","Headline","text","Empowering households. Securing children’s futures."],["body","Intro","area","Our Households Empowerment Program supports parents so children can stay in school."],["pts","Key points (one per line)","area","Skills training\nSmall business support\nParent mentoring"],["cta","Call to action","text","Enroll your household today"]],
+  r:d=>wrap("hep",`<div class="h1">Households Empowerment Program (HEP)</div><div class="h2">${br(d.title)}</div><div class="p">${br(d.body)}</div>${li(d.pts)}<div class="tag">${e(d.cta)}</div>`)},
+ ord:{name:"Ordinary",w:1080,h:1350,f:[["w1","Word 1","text","OUR"],["w2","Word 2","text","Vision"],["body","Statement","area","A world where every child has access to inclusive education and the chance to thrive."],["by","Attribution","text","Upskill Africa Foundation"],["photo","Background photo (optional)","file",""]],
+  r:d=>wrap("ord",`<div class="w1">${e(d.w1)}</div><div class="w2">${e(d.w2)}</div><p>${br(d.body)}</p><div class="by">— ${e(d.by)}</div>`,d.photo?`<img class="bgp" src="${d.photo}">`:"")},
+ prod:{name:"Product advert",w:1080,h:1080,f:[["name","Product name","text","UAF Branded T-shirt"],["desc","Description","area","Wear the mission. Every purchase supports a child’s education."],["price","Price","text","$10"],["cta","Call to action","text","Order on WhatsApp"],["photo","Product image","file",""]],
+  r:d=>wrap("prod",`<div class="circ">${d.photo?`<img src="${d.photo}">`:"<span>Upload product image</span>"}</div><div class="tx"><div class="h1">${br(d.name)}</div><div class="p">${br(d.desc)}</div><div class="price">${e(d.price)}</div><br><div class="tag">${e(d.cta)}</div></div>`)},
+ upd:{name:"Updates",w:1080,h:1080,f:[["k","Small heading","text","Upskill Africa Foundation"],["title","Title","text","Updates"],["sub","Subtitle","text","Program progress report"],["badge","Badge","text","Open to all supporters"],...DW],
+  r:d=>wrap("upd",`<div class="badge">${e(d.badge)}</div><div class="k">${e(d.k)}</div><div class="h1">${e(d.title)}</div><div class="sub">${br(d.sub)}</div><div class="info"><span>${e(d.venue)}</span><span>${e(d.date)}</span><span>${e(d.time)}</span></div>`)},
+ part:{name:"Partners",w:1080,h:1080,f:[["call","Call-out","text","Calling all partners"],["title","Title","text","Partners Meeting"],["note","Note (optional)","area","Join us as we plan the next steps together."],...DW],
+  r:d=>wrap("par",`<div class="call">${e(d.call)}</div><div class="h1">${br(d.title)}</div><div class="p">${br(d.note)}</div><div class="det"><span>${e(d.date)}</span><span>${e(d.time)}</span><span>${e(d.venue)}</span></div><div class="bars"><i></i><i></i></div>`)},
+ vol:{name:"Volunteer update",w:1080,h:1080,f:[["w1","Word 1","text","VOLUNTEER"],["w2","Word 2","text","UPDATE"],["pill","Banner","text","Meeting this Saturday"],["tg","Tagline","text","Serve • Learn • Create Impact"],["body","Details","area","All UAF volunteers are asked to report at 10:00 AM, Booker’s Town."]],
+  r:d=>wrap("vol",`<div class="w1">${e(d.w1)}</div><div class="w2">${e(d.w2)}</div><div class="pill">${e(d.pill)}</div><div class="tg">${e(d.tg)}</div><p>${br(d.body)}</p>`)},
+ vac:{name:"Volunteer vacancy",w:1080,h:1350,f:[["role","Role","text","Community Outreach Volunteer"],["intro","Intro","area","Help us reach underprivileged children and their families."],["reqs","Requirements (one per line)","area","Passion for children’s education\nGood communication skills\nAvailable weekends"],["date","Deadline","text","Apply by 31 Jan 2027"],["apply","How to apply","text","WhatsApp +231889541712"]],
+  r:d=>wrap("vac",`<div class="gt">We are hiring</div><div class="h1">Volunteer Vacancy</div><div class="h2">${br(d.role)}</div><div class="p">${br(d.intro)}</div>${li(d.reqs)}<div class="when"><span>${e(d.date)}</span><span>${e(d.apply)}</span></div>`)},
+ quotec:{name:"Quote story",w:1080,h:1920,f:[["quote","Quotation","area","Don’t let defeats define you, let them refine you."],["author","Name of the person quoted","text","Chris Nen Torbor"]],
+  r:d=>wrap("qc",`<div class="qm">“</div><div class="q">${br(d.quote)}</div><div class="by">${e(d.author)}</div>`)},
+ event:{name:"Event invite",w:1080,h:1350,f:[["tag","Tag","text","You are invited"],["title","Event name","area","Community Learning Day"],["body","Details","area","Come, learn and stand with every underprivileged child."],...DW,["cta","Call to action","text","RSVP on WhatsApp +231889541712"]],
+  r:d=>wrap("ev",`<div class="gt">${e(d.tag)}</div><div class="h1">${br(d.title)}</div><div class="p">${br(d.body)}</div><div class="rows"><div>Date<b>${e(d.date)}</b></div><div>Time<b>${e(d.time)}</b></div><div>Venue<b>${e(d.venue)}</b></div></div><div class="tag">${e(d.cta)}</div>`)},
+ bday2:{name:"Birthday (circle)",w:1080,h:1080,f:[["title","Heading","text","Happy Birthday"],["name","Person’s name","text","Name Here"],["msg","Message","area","Wishing you a year full of joy, health and impact."],["photo","Person’s photo","file",""]],
+  r:d=>wrap("bc",`<div class="circp ph">${d.photo?`<img src="${d.photo}">`:SIL()}</div><div class="h1">${br(d.title)}</div><div class="nm">${e(d.name)}</div><p>${br(d.msg)}</p>`)},
+ cong:{name:"Congratulations",w:1080,h:1080,f:[["title","Heading","text","Congratulations"],["name","Person’s name","text","Name Here"],["msg","Achievement","area","On completing the Advocates Development Training."],["photo","Person’s photo","file",""]],
+  r:d=>wrap("cg",`<div class="circp ph">${d.photo?`<img src="${d.photo}">`:SIL()}</div><div class="h1">${br(d.title)}</div><div class="nm">${e(d.name)}</div><p>${br(d.msg)}</p>`)},
+ don:{name:"Donation appeal",w:1080,h:1350,f:[["title","Headline","text","Give a child a chance to learn"],["body","Message","area","Your gift keeps children in school and families strong."],["goal","Goal","text","Your target amount"],["pts","What a gift does (one per line)","area","Buys school supplies\nSupports a household\nSponsors a child"],["cta","How to give","text","WhatsApp +231889541712"]],
+  r:d=>wrap("don",`<div class="h1">${br(d.title)}</div><div class="p">${br(d.body)}</div><div class="goal">Our goal<b>${e(d.goal)}</b></div>${li(d.pts)}<div class="tag">${e(d.cta)}</div>`)}
+};
+const keys=Object.keys(T);let cur="quotea",data={};const $=id=>document.getElementById(id);
+const defs=t=>Object.fromEntries(t.f.map(x=>[x[0],x[3]]));
+function gallery(){
+  $("gal").innerHTML=keys.map(k=>{const t=T[k],o=t.r(defs(t)),s=150/t.w;
+    return `<button class="gi${k===cur?" on":""}" data-k="${k}"><div class="th" style="height:${t.h*s}px"><div class="tf ${o.cls}" style="width:${t.w}px;height:${t.h}px;transform:scale(${s})">${o.html}</div></div><span>${t.name}</span><small>${t.w}×${t.h}</small></button>`}).join("");
+  $("gal").querySelectorAll(".gi").forEach(b=>b.onclick=()=>{cur=b.dataset.k;data={};buildForm();render();mark()})}
+const mark=()=>$("gal").querySelectorAll(".gi").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+function buildForm(){
+  const v={};$("size").textContent=`${T[cur].name} · ${T[cur].w} × ${T[cur].h}px`;
+  $("fields").innerHTML=T[cur].f.map(([k,l,t,df,o])=>`<label>${l}</label>`+(t==="area"?`<textarea data-f="${k}">${e(df)}</textarea>`:t==="file"?`<input type="file" accept="image/*" data-f="${k}">`:t==="sel"?`<select data-f="${k}">${o.map(x=>{const[a,b]=x.split("|");return`<option value="${a}"${df===a?" selected":""}>${b}</option>`}).join("")}</select>`:`<input data-f="${k}" value="${e(df)}">`)).join("");
+  $("fields").querySelectorAll("input[type=file]").forEach(i=>i.onchange=()=>{const r=new FileReader();r.onload=()=>{data[i.dataset.f]=r.result;render()};r.readAsDataURL(i.files[0])});
+  $("fields").querySelectorAll("select").forEach(s=>s.onchange=render);
+}
+function collect(){$("fields").querySelectorAll("[data-f]").forEach(i=>{if(i.type!=="file")data[i.dataset.f]=i.value});return data}
+function render(){collect();const t=T[cur],o=t.r(data),f=$("flyer");f.className="tf "+o.cls;f.style.width=t.w+"px";f.style.height=t.h+"px";f.innerHTML=o.html;fit()}
+function fit(){const t=T[cur],w=Math.min($("stage").parentElement.clientWidth,560),s=w/t.w;$("stage").style.width=w+"px";$("stage").style.height=t.h*s+"px";$("scaler").style.transform=`scale(${s})`}
+const msg=t=>$("msg").textContent=t;
+const snap=()=>html2canvas($("flyer"),{scale:1,useCORS:true,backgroundColor:null,width:T[cur].w,height:T[cur].h});
+$("gen").onclick=render;
+$("save").onclick=async()=>{render();msg("Preparing image…");try{const c=await snap(),a=document.createElement("a");a.download=`UAF-${T[cur].name.replace(/\W+/g,"-")}-${Date.now()}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();msg("Saved to your device. Check your Downloads or Photos.")}catch(x){msg("Could not save. Try Share instead.")}};
+$("share").onclick=async()=>{render();msg("Preparing image…");const c=await snap();c.toBlob(async b=>{const f=new File([b],`UAF-${cur}.png`,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Upskill Africa Foundation",text:"Upskill Africa Foundation – Inclusive Education for All "+C.web});msg("Shared.")}catch(x){msg("Share cancelled.")}}
+  else{window.open("https://wa.me/?text="+encodeURIComponent("Upskill Africa Foundation – Inclusive Education for All\n"+C.web));msg("Save the PNG first, then attach it in WhatsApp.")}},"image/png")};
+// PWA install
+let dp;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();dp=ev;$("inst").style.display="block"});
+if(ios&&!standalone)$("inst").style.display="block";
+$("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$("inst").style.display="none"}else alert("On iPhone/iPad: tap Share, then Add to Home Screen.")};
+addEventListener("appinstalled",()=>$("inst").style.display="none");
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+window.onresize=fit;gallery();buildForm();render();
+</script></body></html>
