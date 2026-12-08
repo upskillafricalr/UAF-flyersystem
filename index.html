@@ -23,7 +23,7 @@ body{font-family:UAFSans,system-ui,sans-serif;background:var(--bg);color:var(--i
 .u-btn svg{width:15px;height:15px;fill:currentColor;flex:none}
 .u-btn.u-red{background:var(--red);color:#fff}.u-btn.u-navy{background:var(--navy);color:#fff}.u-btn.u-out{background:#fff;color:var(--navy);border-color:#b9c3e6}
 .u-btn:active{transform:translateY(1px)}
-#inst{margin-left:auto;display:none}
+#prev,#next{padding:0 12px;font-size:18px;line-height:1}#inst{margin-left:auto;display:none}
 .u-wrap{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px}
 @media(min-width:900px){.u-wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.u-pv{position:sticky;top:12px}}
 .u-card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0b2a8a14;overflow:hidden}
@@ -58,7 +58,7 @@ textarea{min-height:58px;resize:vertical}input[type=file]{padding:5px;font-size:
 .ff{background:#fff;color:var(--ink);padding:20px 56px 24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:21px;font-weight:600;z-index:3;border-top:8px solid var(--red)}
 .ff div{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
 .ff svg{flex:none;width:32px;height:32px;padding:6px;border-radius:50%;background:var(--navy);fill:#fff}
-.ff .loc{grid-column:1/3;justify-content:center;font-weight:800;color:var(--navy)}
+.ff .loc{}
 .h1{font-size:96px;font-weight:900;line-height:1;letter-spacing:-1px}
 .h2{font-size:42px;font-weight:500;margin-top:18px;line-height:1.25}
 .p{font-size:36px;line-height:1.4;margin-top:22px}
@@ -174,14 +174,27 @@ textarea{min-height:58px;resize:vertical}input[type=file]{padding:5px;font-size:
 .rv{background:var(--navy)}.wk{background:linear-gradient(160deg,#0b2a8a,#1d44c9)}
 .pm{background:#f2f4ff;color:var(--ink)}.tc{background:#fdf5f3;color:var(--ink)}.sv{background:#dfe9fb}.lc{background:#e9f1fd;color:var(--ink)}
 .pt .h1{color:var(--navy);font-size:84px;text-align:center}.pt .h2{color:var(--red);text-align:center}.pt .p{color:var(--ink);text-align:center}.pt .tag{align-self:center}
+
+.ef{--oc:11,42,138;background:rgb(var(--oc)) repeating-linear-gradient(135deg,#ffffff14 0 3px,transparent 3px 42px)}.ef.r{--oc:200,30,35}.ef.g{--oc:150,110,15}
+.qa2{background:radial-gradient(circle at 80% 40%,#1c46b0,#06155a 70%)}
+.editing #flyer{touch-action:none;cursor:move;user-select:none}
+.editing #flyer>.fb>*:hover,.editing #flyer>.fh:hover{outline:2px dotted #0b2a8a;outline-offset:4px}
+#flyer .sel{outline:4px dashed #e5252a!important;outline-offset:6px}
+.u-nudge{display:flex;gap:6px;flex-wrap:wrap}.u-nudge .u-btn{padding:0 11px}
 </style></head><body>
 <header class="u-top"><img src="logo.png" alt="UAF"><div><b>UAF Flyer Studio</b><small>Upskill Africa Foundation · Inclusive Education for All</small></div><button class="u-btn u-navy" id="inst">Install app</button></header>
 <div class="u-wrap">
 <section class="u-card u-pv">
-  <div class="u-bar"><select id="type" aria-label="Flyer type"></select><button class="u-btn u-out" id="samples"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Samples</button></div>
-  <div class="u-pvbox"><div class="stage" id="stage"><div id="scaler"><div id="flyer"></div></div></div></div>
-  <div class="u-meta"><span id="size"></span><div id="vidbox" style="display:none;gap:6px;align-items:center"><select id="dur" style="width:auto;height:32px"><option value="60">60 s</option><option value="30">30 s</option><option value="15">15 s</option></select><button class="u-btn u-navy" id="vid">Video</button></div><div class="u-act"><button class="u-btn u-out" id="gen"><svg viewBox="0 0 24 24"><path d="M17.650 6.350A8 8 0 104 12h2a6 6 0 116.100 6 6 6 0 01-4.200-1.800L11 13H4v7l2.600-2.600A8 8 0 1017.650 6.350z"/></svg>Generate</button><button class="u-btn u-out" id="share"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 00-2.200 1l-6.500-3.300a3 3 0 000-1.400L15.800 7A3 3 0 1015 5a3 3 0 00.1.7L8.600 9A3 3 0 106 14a3 3 0 002.600-1.500l6.500 3.300A3 3 0 1018 16z"/></svg>Share</button><button class="u-btn u-red" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6L17 11l-5 5-5-5 1.400-1.400L11 13.200V3zM5 18h14v2H5z"/></svg>Save</button></div></div>
-  <div id="msg"></div>
+  <div class="u-bar"><button class="u-btn u-out" id="prev" title="Previous style">‹</button><select id="type" aria-label="Flyer type"></select><button class="u-btn u-out" id="next" title="Next style">›</button><button class="u-btn u-out" id="samples"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Samples</button></div>
+  <div style="padding:0 12px 8px;font-size:11px;color:var(--mut)">Use ‹ › to try your text, photos and logo in other styles.</div><div class="u-pvbox"><div class="stage" id="stage"><div id="scaler"><div id="flyer"></div></div></div></div>
+  <div class="u-meta"><span id="size"></span><div id="vidbox" style="display:none;gap:6px;align-items:center"><select id="dur" style="width:auto;height:32px"><option value="60">60 s</option><option value="30">30 s</option><option value="15">15 s</option></select><button class="u-btn u-navy" id="vid">Video</button></div><div class="u-act"><button class="u-btn u-out" id="edit">Edit layout</button><button class="u-btn u-out" id="gen"><svg viewBox="0 0 24 24"><path d="M17.650 6.350A8 8 0 104 12h2a6 6 0 116.100 6 6 6 0 01-4.200-1.800L11 13H4v7l2.600-2.600A8 8 0 1017.650 6.350z"/></svg>Generate</button><button class="u-btn u-out" id="share"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 00-2.200 1l-6.500-3.300a3 3 0 000-1.400L15.800 7A3 3 0 1015 5a3 3 0 00.1.7L8.600 9A3 3 0 106 14a3 3 0 002.600-1.500l6.500 3.300A3 3 0 1018 16z"/></svg>Share</button><button class="u-btn u-red" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6L17 11l-5 5-5-5 1.400-1.400L11 13.200V3zM5 18h14v2H5z"/></svg>Save</button></div></div>
+  <div id="adj" style="display:none;padding:0 12px 12px"><div id="adjn" style="font-size:12px;color:var(--mut);margin-bottom:8px"></div><div class="u-form" style="padding:0">
+<div><label>Size</label><input type="range" id="a-s" min="30" max="250" value="100"></div>
+<div class="ap"><label>Photo zoom</label><input type="range" id="a-z" min="100" max="300" value="100"></div>
+<div class="ap"><label>Photo left / right</label><input type="range" id="a-px" min="0" max="100" value="50"></div>
+<div class="ap"><label>Photo up / down</label><input type="range" id="a-py" min="0" max="100" value="50"></div>
+<div class="w u-nudge"><button class="u-btn u-out" data-n="-1,0">←</button><button class="u-btn u-out" data-n="0,-1">↑</button><button class="u-btn u-out" data-n="0,1">↓</button><button class="u-btn u-out" data-n="1,0">→</button><button class="u-btn u-out" id="a-r">Reset item</button><button class="u-btn u-out" id="a-ra">Reset all</button></div></div></div>
+<div id="msg"></div>
 </section>
 <div style="display:grid;gap:12px"><section class="u-card"><div class="u-hd">Flyer details</div><div class="u-form" id="fields"></div></section>
 <section class="u-card"><div class="u-hd">Branding</div><div class="u-form">
@@ -208,7 +221,7 @@ const br = s => e(s).replace(/\n/g,"<br>");
 const li = s => `<ul class="ul">${String(s||"").split("\n").filter(x=>x.trim()).map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
 const SIL = g => `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="100" cy="85" r="46"/>${g?'<circle cx="52" cy="58" r="20"/><circle cx="148" cy="58" r="20"/>':''}<path d="M20 240c0-60 35-92 80-92s80 32 80 92z"/></g></svg>`;
 const footF = `<div class="ff"><div>${ic("web")}${C.web}</div><div>${ic("wa")}WhatsApp ${C.wa}</div><div>${ic("mail")}${C.mail}</div><div>${ic("tel")}Tel ${C.tel}</div><div>${ic("mail")}${C.mail2}</div><div class="loc">${ic("loc")}${C.loc}</div></div>`;
-let D={},G={};
+let D={},G={},GU={},POOL={},SEED={};
 const LG={uaf:"logo.png",litrich:"litrich.png"};
 const lsrc=()=>D.lg==="up"?D.lgFile:D.lg==="none"?"":LG[D.lg];
 const hname=()=>D.hn||(D.lg==="uaf"?"Upskill Africa Foundation":D.lg==="litrich"?"LITRICH":"");
@@ -296,35 +309,53 @@ Object.assign(T,{
  pt:{name:"Partnership",w:1080,h:1350,nh:1,f:[["title","Headline","text","Official Partnership"],["body","Message","area","Together we are building a future where every child can learn and thrive."],["pts","What we do together (one per line)","area","Education access\nChild protection\nHousehold empowerment"],["cta","Call to action","text","Partner with us today"],["plogo","Partner logo (upload)","file",""]],
   r:d=>wrap("pt",`<div style="display:flex;align-items:center;justify-content:center;gap:34px;margin-bottom:34px">${lb(lsrc()||"logo.png")}<b style="font-size:90px;color:var(--gold)">×</b>${lb(d.plogo)}</div><div class="h1">${br(d.title)}</div><div class="h2" style="font-size:36px">${br(d.body)}</div>${li(d.pts)}<div class="tag">${e(d.cta)}</div>`)}
 });
+Object.assign(T,{
+ qeye:{name:"Quote: photo background",w:1080,h:1350,lg:"none",ft:"slim",f:[["ov","Overlay color","sel","n",["n|Blue","r|Red","g|Gold"]],["quote","Quotation","area","The eye of faith sees with the heart. It sees what the physical eye, common sense and impossibilities do not see."],["name","Name","text","Name Here"],["role","Title / role","text","Founder, Upskill Africa Foundation"],["side","Side text","text","UPSKILL AFRICA FOUNDATION"],["photo","Background photo (upload)","file",""]],
+  r:d=>wrap("ef "+d.ov,A("left:56px;right:56px;top:20px;bottom:40px;overflow:hidden;box-shadow:0 20px 50px #0006;background:rgb(var(--oc))",bx("inset:0;background:transparent;color:#ffffff40",ph(d.photo))+`<div class="ov" style="background:linear-gradient(rgba(var(--oc),0) 18%,rgba(var(--oc),.6) 42%,rgb(var(--oc)) 66%)"></div>`+A("left:60px;right:60px;bottom:56px;color:#fff",`<div style="font:900 130px/.6 UAFSerif;color:var(--gold)">“</div><div style="font-size:50px;font-weight:800;line-height:1.15;margin-top:10px">${br(d.quote)}</div><div style="margin-top:26px;font-size:28px;font-weight:900;letter-spacing:.04em;text-transform:uppercase">${e(d.name)}</div><div style="font-size:20px;opacity:.9;margin-top:4px">${e(d.role)}</div><div style="width:200px;height:4px;background:#fff;margin-top:12px"></div>`))+A("left:14px;top:60px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.35em;font-size:17px;font-weight:600;color:#ffffffb0",e(d.side)),"",1)},
+ qarch:{name:"Quote: arch portrait",w:1080,h:1080,lg:"none",ft:"slim",f:[["quote","Quotation","area","He chose to serve, knowing it would cost everything, because every child was worth everything."],["name","Name","text","NAME HERE"],["role","Title / role","area","Founder\nUpskill Africa Foundation"],["photo","Portrait photo (upload)","file",""]],
+  r:d=>wrap("qa2",A("left:300px;right:56px;top:60px;bottom:60px;background:#f1f2f4;border-radius:36px;box-shadow:0 20px 50px #0005")+bx("left:56px;top:70px;width:330px;height:866px;border-radius:165px;background:linear-gradient(160deg,#f0494d,#b81a20);color:#ffffff66",ph(d.photo))+A("left:426px;right:96px;top:100px;color:var(--ink)",`<div style="font:900 150px/.7 UAFSerif;color:var(--navy);height:80px">“</div><div style="font-size:40px;line-height:1.28;font-weight:500;margin-top:30px">${br(d.quote)}</div><div style="margin-top:36px;font-size:30px;font-weight:900;text-transform:uppercase">${e(d.name)}</div><div style="font-size:26px;line-height:1.3">${br(d.role)}</div>`),"",1)}
+});
 const keys=Object.keys(T);let cur="quotea",data={};const $=id=>document.getElementById(id);
 
+const brandU=t=>{const b=brand(t);for(const k of["lg","lgFile","hn","ft"])if(k in GU)b[k]=GU[k];if(t.bg)for(const k of["bg","bgFile"])if(k in GU)b[k]=GU[k];return b};
+const RG={photo:"photo",photo2:"photo2",plogo:"plogo",quote:"quote",author:"name",name:"name",role:"role",by:"name",title:"title",head:"title",body:"body",msg:"body",desc:"body",intro:"body",note:"body",sub:"sub",pts:"list",reqs:"list",cta:"cta",apply:"cta",date:"date",time:"time",venue:"venue"};
+const RO={announce:{st:"body"},nic:{sub:"body"},prod:{name:"title"},hello:{word:"title",note:null},hook:{l1:"title",sub:"body"},thanks:{l1:"title",line:"sub"},ord:{w1:"title"},vol:{w1:"title",pill:"sub"},sun:{w1:"title"},pills:{big1:"title"},wk:{big:"title"},lc:{t1:"title",t2:"sub",sub:null},tc:{t1:"title"},sv:{h1:"title",service:"sub"},pm:{note:null},quotea:{head:"title"},vac:{role:"title"}};
+const roleOf=(t,k)=>{const o=RO[t];return o&&k in o?o[k]:RG[k]};
+const CH={quote:["quote","body","sub"],body:["body","quote","sub"],sub:["sub","body"]};
+const chain=r=>(CH[r]||[r]).map(x=>POOL[x]).find(Boolean);
+function poolUp(){const seen=new Set();for(const[k,l,t,df]of T[cur].f){if(t==="sel")continue;const r=roleOf(cur,k);if(!r||seen.has(r))continue;seen.add(r);const v=data[k];if(v&&v!==df)POOL[r]=v;else delete POOL[r]}}
 const brand=t=>({lg:t.lg||"uaf",ft:t.ft||"full",bg:t.bg||"",lgFile:"",bgFile:"",hn:"",nh:!!t.nh});
 function syncB(){["lg","ft","hn"].forEach(k=>$("g-"+k).value=G[k]);$("g-bg").value=G.bg||"bg1";document.querySelectorAll(".bgc").forEach(x=>x.style.display=T[cur].bg?"":"none");$("g-lgf").value="";$("g-bgf").value="";$("vidbox").style.display=T[cur].anim?"flex":"none"}
-function bindB(){["lg","ft","hn","bg"].forEach(k=>$("g-"+k).oninput=()=>{G[k]=$("g-"+k).value;render()});
- [["lgf","lgFile","lg"],["bgf","bgFile","bg"]].forEach(([i,f,k])=>$("g-"+i).onchange=()=>{const r=new FileReader();r.onload=()=>{G[f]=r.result;G[k]="up";$("g-"+k).value="up";render()};r.readAsDataURL($("g-"+i).files[0])})}
+function bindB(){["lg","ft","hn","bg"].forEach(k=>$("g-"+k).oninput=()=>{G[k]=GU[k]=$("g-"+k).value;render()});
+ [["lgf","lgFile","lg"],["bgf","bgFile","bg"]].forEach(([i,f,k])=>$("g-"+i).onchange=()=>{const r=new FileReader();r.onload=()=>{G[f]=GU[f]=r.result;G[k]=GU[k]="up";$("g-"+k).value="up";render()};r.readAsDataURL($("g-"+i).files[0])})}
 const defs=t=>Object.fromEntries(t.f.map(x=>[x[0],x[3]]));
 function gallery(){
   $("gal").innerHTML=keys.map(k=>{const t=T[k];D=brand(t);const o=t.r(defs(t)),s=150/t.w;
     return `<button class="gi${k===cur?" on":""}" data-k="${k}"><div class="th" style="height:${t.h*s}px"><div class="tf ${o.cls}" style="width:${t.w}px;height:${t.h}px;transform:scale(${s})">${o.html}</div></div><span>${t.name}</span><small>${t.w}×${t.h}</small></button>`}).join("");
   D=G;
   $("gal").querySelectorAll(".gi").forEach(b=>b.onclick=()=>pick(b.dataset.k))}
-function pick(k){cur=k;data={};G=brand(T[k]);$("type").value=k;buildForm();syncB();render();$("sheet").classList.remove("on")}
-const GROUPS=[["Quotes",["quotea","quoteb","quotec","qphoto","qbub"]],["Announcements & events",["announce","event","upd","part","lc"]],["Partnership",["pt"]],["Celebrations & greetings",["bday","bday2","cong","nweek","hello","pills","rv","sun","wk","thanks"]],["Programs & causes",["nic","hep","don","ord","vol","vac"]],["Promos & services",["prod","hook","cta","pm","tc","sv"]]];
+function pick(k){cur=k;ADJ={};SEL=null;G=brandU(T[k]);SEED={};data={};
+  const seen=new Set();for(const[key,l,t,df]of T[k].f){if(t==="sel")continue;const r=roleOf(k,key);if(!r||seen.has(r))continue;const v=chain(r);if(v){seen.add(r);if(t==="file")data[key]=v;else SEED[key]=v}}
+  if(k==="announce"&&SEED.st&&!SEED.hl)SEED.hl="";
+  $("type").value=k;buildForm();syncB();render();showAdj();$("sheet").classList.remove("on")}
+const step=d=>pick(ORDER[(ORDER.indexOf(cur)+d+ORDER.length)%ORDER.length]);
+const GROUPS=[["Quotes",["quotea","quoteb","quotec","qphoto","qbub","qeye","qarch"]],["Announcements & events",["announce","event","upd","part","lc"]],["Partnership",["pt"]],["Celebrations & greetings",["bday","bday2","cong","nweek","hello","pills","rv","sun","wk","thanks"]],["Programs & causes",["nic","hep","don","ord","vol","vac"]],["Promos & services",["prod","hook","cta","pm","tc","sv"]]];
+const ORDER=GROUPS.flatMap(g=>g[1]);
 function initType(){$("type").innerHTML=GROUPS.map(([g,ks])=>`<optgroup label="${g}">${ks.map(k=>`<option value="${k}">${T[k].name}  (${T[k].w}×${T[k].h})</option>`).join("")}</optgroup>`).join("");
-  $("type").value=cur;$("type").onchange=()=>pick($("type").value);
+  $("type").value=cur;$("type").onchange=()=>pick($("type").value);$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
   $("samples").onclick=()=>{gallery();$("sheet").classList.add("on")};$("closeS").onclick=()=>$("sheet").classList.remove("on");
   $("sheet").onclick=ev=>{if(ev.target.id==="sheet")$("sheet").classList.remove("on")}}
 let tm;
 function buildForm(){
-  $("size").textContent=`${T[cur].w} × ${T[cur].h}px · PNG`;
-  $("fields").innerHTML=T[cur].f.map(([k,l,t,df,o])=>`<div class="${t==="text"||t==="sel"?"":"w"}"><label>${l}</label>`+(t==="area"?`<textarea data-f="${k}">${e(df)}</textarea>`:t==="file"?`<input type="file" accept="image/*" data-f="${k}">`:t==="sel"?`<select data-f="${k}">${o.map(x=>{const[a,b]=x.split("|");return`<option value="${a}"${df===a?" selected":""}>${b}</option>`}).join("")}</select>`:`<input data-f="${k}" value="${e(df)}">`)+`</div>`).join("");
+  $("size").textContent=`${ORDER.indexOf(cur)+1}/${ORDER.length} · ${T[cur].w} × ${T[cur].h}px · PNG`;
+  $("fields").innerHTML=T[cur].f.map(([k,l,t,df,o])=>`<div class="${t==="text"||t==="sel"?"":"w"}"><label>${l}</label>`+(t==="area"?`<textarea data-f="${k}">${e(SEED[k]??df)}</textarea>`:t==="file"?`<input type="file" accept="image/*" data-f="${k}">`:t==="sel"?`<select data-f="${k}">${o.map(x=>{const[a,b]=x.split("|");return`<option value="${a}"${df===a?" selected":""}>${b}</option>`}).join("")}</select>`:`<input data-f="${k}" value="${e(SEED[k]??df)}">`)+`</div>`).join("");
   $("fields").querySelectorAll("input[type=file]").forEach(i=>i.onchange=()=>{const r=new FileReader();r.onload=()=>{data[i.dataset.f]=r.result;render()};r.readAsDataURL(i.files[0])});
   $("fields").querySelectorAll("select").forEach(x=>x.onchange=render);
   $("fields").oninput=()=>{clearTimeout(tm);tm=setTimeout(render,150)};
 }
-function collect(){$("fields").querySelectorAll("[data-f]").forEach(i=>{if(i.type!=="file")data[i.dataset.f]=i.value});return data}
-function render(){collect();D=G;const t=T[cur],o=t.r(data),f=$("flyer");f.className="tf "+o.cls;f.style.width=t.w+"px";f.style.height=t.h+"px";f.innerHTML=o.html;fit()}
-function fit(){const t=T[cur],box=$("stage").parentElement,w=box.clientWidth-28,mh=Math.max(300,innerHeight*.66),k=Math.min(w/t.w,mh/t.h);$("stage").style.width=t.w*k+"px";$("stage").style.height=t.h*k+"px";$("scaler").style.transform=`scale(${k})`}
+function collect(){$("fields").querySelectorAll("[data-f]").forEach(i=>{if(i.type!=="file")data[i.dataset.f]=i.value});poolUp();return data}
+function render(){collect();D=G;const t=T[cur],o=t.r(data),f=$("flyer");f.className="tf "+o.cls;f.style.width=t.w+"px";f.style.height=t.h+"px";f.innerHTML=o.html;fit();applyAdj()}
+function fit(){const t=T[cur],box=$("stage").parentElement,w=box.clientWidth-28,mh=Math.max(300,innerHeight*.66),k=Math.min(w/t.w,mh/t.h);K=k;$("stage").style.width=t.w*k+"px";$("stage").style.height=t.h*k+"px";$("scaler").style.transform=`scale(${k})`}
 const msg=t=>$("msg").textContent=t;
 // Offline PNG export: no library, no network. Draws the flyer through an SVG image with fonts and logo embedded.
 let FF="",LOGO="";
@@ -334,7 +365,7 @@ async function prep(){if(FF)return;
     FF+=`@font-face{font-family:${n};font-style:${st};font-weight:${w};src:url(${await b64(u)}) format("woff")}`;
   LOGO=await b64("logo.png")}
 const IMG={};
-async function snap(frame,W,wait=250){await prep();const t=T[cur],live=$("flyer"),f=live.cloneNode(true);
+async function snap(frame,W,wait=250){await prep();const t=T[cur],live=$("flyer"),f=live.cloneNode(true);f.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));
   const A1=[...live.querySelectorAll(".an")];[...f.querySelectorAll(".an")].forEach((n,i)=>{n.style.animation="none";if(frame){const c=getComputedStyle(A1[i]);n.style.transform=c.transform;n.style.opacity=c.opacity}else n.style.transform="none"});
   for(const i of f.querySelectorAll("img")){const q=i.getAttribute("src");if(q&&!q.startsWith("data:"))i.setAttribute("src",IMG[q]||(IMG[q]=await b64(q)))}
   const xml=`<svg xmlns="http://www.w3.org/2000/svg" width="${t.w}" height="${t.h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${FF}${$("css").textContent}]]></style>${new XMLSerializer().serializeToString(f)}</div></foreignObject></svg>`;
@@ -359,6 +390,31 @@ $("save").onclick=async()=>{render();msg("Preparing image…");try{const c=await
 $("share").onclick=async()=>{render();msg("Preparing image…");const c=await snap();c.toBlob(async b=>{const f=new File([b],`UAF-${cur}.png`,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Upskill Africa Foundation",text:"Upskill Africa Foundation – Inclusive Education for All "+C.web});msg("Shared.")}catch(x){msg("Share cancelled.")}}
   else{window.open("https://wa.me/?text="+encodeURIComponent("Upskill Africa Foundation – Inclusive Education for All\n"+C.web));msg("Save the PNG first, then attach it in WhatsApp.")}},"image/png")};
+// ----- Edit layout: tap an item on the flyer, drag to move, sliders to resize / zoom photo
+let ADJ={},SEL=null,K=1,EDIT=false,drag=null;
+const parts=()=>{const f=$("flyer");return{h:f.querySelector(":scope > .fh"),b:f.querySelector(":scope > .fb")}};
+const elOf=k=>{const{h,b}=parts();return k==="h"?h:b&&b.children[+k]};
+function keyOf(el){const{h,b}=parts();if(el===h)return"h";return b&&el.parentElement===b?String([...b.children].indexOf(el)):null}
+function applyAdj(){for(const[k,v]of Object.entries(ADJ)){const el=elOf(k);if(!el)continue;el.style.translate=`${v.x||0}px ${v.y||0}px`;el.style.scale=(v.s||100)/100;
+  const im=el.querySelector("img.im");if(im){im.style.transform=`scale(${(v.z||100)/100})`;im.style.objectPosition=`${v.px??50}% ${v.py??50}%`}}
+  document.querySelectorAll("#flyer .sel").forEach(n=>n.classList.remove("sel"));if(EDIT&&SEL!==null){const el=elOf(SEL);el&&el.classList.add("sel")}}
+function showAdj(){$("adj").style.display=EDIT?"block":"none";if(!EDIT)return;const el=SEL!==null?elOf(SEL):null,v=(SEL!==null&&ADJ[SEL])||{};
+  $("adjn").textContent=el?"Selected: "+((el.textContent||"").trim().slice(0,30)||"photo / shape")+". Drag it on the flyer.":"Tap an item on the flyer, then drag it.";
+  $("a-s").value=v.s||100;$("a-z").value=v.z||100;$("a-px").value=v.px??50;$("a-py").value=v.py??50;
+  document.querySelectorAll(".ap").forEach(x=>x.style.display=el&&el.querySelector("img.im")?"":"none")}
+$("stage").addEventListener("pointerdown",ev=>{if(!EDIT)return;const f=$("flyer"),{h,b}=parts();let el=ev.target;
+  while(el&&el!==f&&el!==h&&el.parentElement!==b)el=el.parentElement;
+  if(!el||el===f){SEL=null;applyAdj();showAdj();return}
+  const k=keyOf(el);if(k===null)return;SEL=k;const v=ADJ[k]=ADJ[k]||{};drag={k,x:ev.clientX,y:ev.clientY,ox:v.x||0,oy:v.y||0};ev.preventDefault();applyAdj();showAdj()});
+addEventListener("pointermove",ev=>{if(!drag)return;const v=ADJ[drag.k];v.x=Math.round(drag.ox+(ev.clientX-drag.x)/K);v.y=Math.round(drag.oy+(ev.clientY-drag.y)/K);applyAdj()});
+addEventListener("pointerup",()=>drag=null);
+const setA=(p,val)=>{if(SEL===null)return;(ADJ[SEL]=ADJ[SEL]||{})[p]=val;applyAdj()};
+$("a-s").oninput=()=>setA("s",+$("a-s").value);$("a-z").oninput=()=>setA("z",+$("a-z").value);$("a-px").oninput=()=>setA("px",+$("a-px").value);$("a-py").oninput=()=>setA("py",+$("a-py").value);
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{if(SEL===null)return;const[dx,dy]=b.dataset.n.split(",").map(Number),v=ADJ[SEL]=ADJ[SEL]||{};v.x=(v.x||0)+dx*8;v.y=(v.y||0)+dy*8;applyAdj()});
+$("a-r").onclick=()=>{if(SEL===null)return;const el=elOf(SEL);delete ADJ[SEL];if(el){el.style.translate="";el.style.scale="";const im=el.querySelector("img.im");if(im){im.style.transform="";im.style.objectPosition=""}}applyAdj();showAdj()};
+$("a-ra").onclick=()=>{ADJ={};SEL=null;render();showAdj()};
+$("edit").onclick=()=>{EDIT=!EDIT;document.body.classList.toggle("editing",EDIT);$("edit").classList.toggle("u-navy",EDIT);$("edit").classList.toggle("u-out",!EDIT);if(!EDIT)SEL=null;applyAdj();showAdj()};
+addEventListener("keydown",ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;if(ev.key==="ArrowRight")step(1);if(ev.key==="ArrowLeft")step(-1)});
 // PWA install
 let dp;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();dp=ev;$("inst").style.display="block"});
