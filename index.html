@@ -233,15 +233,82 @@ body.ph .canv{order:1;padding:8px}
 body.ph .lp{width:100%;max-height:46vh;border-right:0;border-top:1px solid var(--ln);order:2}
 body.ph .mb{padding:7px 8px}body.ph .sbar .opt{display:none}
 .tf{font-family:UAFSans,Arial,sans-serif}
+
+/* Placeholder Slots (in-place upload) */
+.ph-logo-slot, .ph-photo-slot, .ph-bg-slot {
+  border: 3px dashed rgba(255,255,255,0.82);
+  background: rgba(11, 42, 138, 0.28);
+  color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 800 15px UAFPop, sans-serif; text-align: center; cursor: pointer;
+  user-select: none; box-sizing: border-box;
+}
+.ph-logo-slot { width: 96px; height: 96px; border-radius: 50%; flex: none; letter-spacing: .04em; }
+.ph-photo-slot { width: 100%; height: 100%; border-radius: 12px; position: relative; overflow: hidden; }
+.ph-photo-slot span { position: absolute; bottom: 12px; background: var(--navy); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; }
+.ph-bg-slot { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; z-index: 0; font-size: 22px; background: rgba(15,23,42,0.18); }
+
+/* Center Delta (∆) Handle & Multi-Select Box */
+#sel .center-delta {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: calc(var(--hz, 14px) * 1.9); height: calc(var(--hz, 14px) * 1.9);
+  background: var(--navy); color: #fff; border: var(--bw, 2px) solid #fff;
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--hz, 14px) * 1.25); font-weight: 900; line-height: 1;
+  cursor: move; pointer-events: auto; user-select: none; box-shadow: 0 2px 6px #0007;
+}
+#marquee {
+  position: absolute; border: 1.5px dashed var(--navy); background: rgba(11, 42, 138, 0.14);
+  pointer-events: none; display: none; z-index: 50;
+}
+.msel-box {
+  position: absolute; outline: 1.5px dashed #1f4fd1; pointer-events: none;
+}
+
+/* Rulers */
+.canv-wrap { position: relative; flex: 1; display: flex; min-width: 0; min-height: 0; padding: 22px 0 0 22px; background: #7b7b7b; }
+.ruler-corner { position: absolute; left: 0; top: 0; width: 22px; height: 22px; background: #e2e8f0; border-right: 1px solid #94a3b8; border-bottom: 1px solid #94a3b8; z-index: 15; font-size: 9px; display: flex; align-items: center; justify-content: center; color: #334155; font-weight: 700; }
+#ruler-h { position: absolute; left: 22px; top: 0; width: calc(100% - 22px); height: 22px; background: #f8fafc; border-bottom: 1px solid #94a3b8; z-index: 14; pointer-events: none; }
+#ruler-v { position: absolute; left: 0; top: 22px; width: 22px; height: calc(100% - 22px); background: #f8fafc; border-right: 1px solid #94a3b8; z-index: 14; pointer-events: none; }
+
+/* Multi-page bar near zoom */
+.page-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 45vw; }
+.pg-btn { padding: 2px 9px; border: 1px solid #aaa; background: #fff; border-radius: 3px; cursor: pointer; font: inherit; white-space: nowrap; color: #222; }
+.pg-btn.on { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; }
+
+/* Interactive Fill Overlay */
+#hfill { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 45; }
+#hfill .hf-node { position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 5px #000; transform: translate(-50%, -50%); pointer-events: auto; cursor: grab; }
+#hfill svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* Print View & Print Document: Only the design prints (no URL, date, or system title) */
+@media print {
+  @page { size: auto; margin: 0mm !important; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 100% !important; height: 100% !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mbar, .cbar, .tbox, .lp, .sbar, .menu, .dlg, .ruler-corner, #ruler-h, #ruler-v, #selw, #marquee, #hfill, .ph-logo-slot, .ph-bg-slot { display: none !important; }
+  .work, .canv-wrap, .canv, .sizer { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; background: none !important; overflow: visible !important; }
+  #page { position: fixed !important; left: 0 !important; top: 0 !important; transform: none !important; box-shadow: none !important; margin: 0 !important; }
+}
+
 </style>
 </head><body class="pc">
+<svg width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="tex-etching"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.35" numOctaves="3" result="n"/><feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="2.5"><feDistantLight azimuth="45" elevation="55"/></feDiffuseLighting><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="tex-plastic"><feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="n"/><feSpecularLighting in="n" surfaceScale="4" specularConstant="0.8" specularExponent="25" lighting-color="#ffffff"><fePointLight x="-100" y="-100" z="200"/></feSpecularLighting><feComposite in2="SourceGraphic" operator="atop"/></filter>
+    <filter id="tex-stone"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="5" result="n"/><feColorMatrix type="saturate" values="0.2"/><feBlend in="SourceGraphic" in2="n" mode="multiply"/></filter>
+    <filter id="tex-wood"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.18" numOctaves="4" result="n"/><feColorMatrix type="matrix" values="0.6 0 0 0 0.2  0.4 0 0 0 0.1  0.2 0 0 0 0.05  0 0 0 1 0"/><feBlend in="SourceGraphic" in2="n" mode="overlay"/></filter>
+    <filter id="tex-canvas"><feTurbulence type="turbulence" baseFrequency="0.25" numOctaves="2" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.2"><feDistantLight azimuth="135" elevation="60"/></feDiffuseLighting><feBlend in="SourceGraphic" in2="n" mode="soft-light"/></filter>
+    <filter id="tex-metal"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.25" numOctaves="2" result="n"/><feColorMatrix type="saturate" values="0"/><feBlend in="SourceGraphic" in2="n" mode="hard-light"/></filter>
+  </defs>
+</svg>
 <div class="mbar"><img src="icon-192.png" alt="LICH"><b>LICH DESIGNERS</b>
-<button class="mb" data-m="file">File</button><button class="mb" data-m="edit">Edit</button><button class="mb" data-m="insert">Insert</button><button class="mb" data-m="designs">Designs</button><button class="mb" data-m="page">Page Setup</button><button class="mb" data-m="reel">Reel It</button><button class="mb" data-m="bg">Backgrounds</button><button class="mb" data-m="dl">Download ▾</button><button class="mb" id="print">Print</button><button class="mb" data-m="set">Settings</button><button class="mb" id="inst" style="display:none;color:#e5252a;font-weight:700">Install</button></div>
+<button class="mb" data-m="file">File</button><button class="mb" data-m="projects">Projects ▾</button><button class="mb" data-m="edit">Edit</button><button class="mb" data-m="insert">Insert</button><button class="mb" data-m="designs">Designs</button><button class="mb" data-m="texture">Texture ▾</button><button class="mb" data-m="page">Page Setup</button><button class="mb" data-m="reel">Reel It</button><button class="mb" data-m="bg">Backgrounds</button><button class="mb" data-m="dl">Export ▾</button><button class="mb" id="print">Print</button><button class="mb" data-m="online">Online Services ▾</button><button class="mb" data-m="set">Settings</button><button class="mb" id="inst" style="display:none;color:#e5252a;font-weight:700">Install</button></div>
 <div class="cbar" id="cbar"></div>
 <div class="work"><div class="tbox" id="tbox"></div>
 <div class="lp"><div class="tabs"><button data-t="opt" class="on">Tool Options</button><button data-t="ph">Placeholders</button><button data-t="ly">Layers</button></div><div class="lpc"><div id="props"></div><div id="ph" style="display:none"></div><div id="layers" style="display:none"></div></div></div>
-<div class="canv" id="canv"><div class="sizer" id="sizer"><div id="page"></div><div id="selw"></div></div></div></div>
-<div class="sbar"><span id="sb-info"></span><span class="sp"></span><span class="opt">Zoom</span><select id="zoom"><option value="fit">Fit</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select><span class="opt">© 2026 LITRICH</span></div>
+<div class="canv-wrap"><div class="ruler-corner">px</div><canvas id="ruler-h"></canvas><canvas id="ruler-v"></canvas><div class="canv" id="canv"><div class="sizer" id="sizer"><div id="page"></div><div id="selw"></div><div id="hfill"><svg><line id="hf-line" stroke="#e5252a" stroke-width="2" stroke-dasharray="4"/></svg><div class="hf-node" id="hf-n1" style="background:#0b2a8a"></div><div class="hf-node" id="hf-n2" style="background:#f5b800"></div></div><div id="marquee"></div></div></div></div></div>
+<div class="sbar"><span id="sb-info"></span><span class="sp"></span><div class="page-tabs" id="page-tabs"></div><span class="opt">Zoom</span><select id="zoom"><option value="fit">Fit</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select><span class="opt">© 2026 LITRICH</span></div>
 <div class="menu" id="menu" style="display:none"></div>
 <div class="dlg" id="dlg"><div class="dbox"><div class="dh"><b id="dt"></b><button id="dx">✕</button></div><div class="db" id="db"></div></div></div>
 <input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fproj" accept=".lich,application/json" hidden>
@@ -254,7 +321,7 @@ const SIZES={"A4":[794,1123],"A3":[1123,1587],"Legal":[816,1344],"Letter":[816,1
 let PG={w:794,h:1123,bg:"#ffffff",name:"A4"},OBJ=[],SEL=null,Z=1,CLIP=null,HIST=[],HI=-1,UID=1,TARGET="c",OPS=null,EDITING=null,PEND=null,TAB="opt",MODE="pc";
 const uid=()=>"o"+(UID++),byId=id=>OBJ.find(o=>o.id===id),nodeOf=id=>Q(`#page .obj[data-id="${id}"]`),num=(v,d=0)=>isFinite(+v)&&v!==""?+v:d;
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const brandD=t=>({lg:t.lg||"uaf",ft:t.ft||"full",bg:t.bg||"",bl:25,lgFile:"",bgFile:"",hn:"",nh:!!t.nh}),defs=t=>Object.fromEntries(t.f.map(x=>[x[0],x[3]]));
+const brandD=t=>({lg:"none",ft:t.ft||"full",bg:"",bl:25,lgFile:"",bgFile:"",hn:"",nh:!!t.nh}),defs=t=>Object.fromEntries(t.f.map(x=>[x[0],x[3]]));
 const PAL=["#000000","#101828","#ffffff","#0b2a8a","#1f4fd1","#4d7cff","#e5252a","#a8161c","#ff7377","#f5b800","#ffd877","#ff9a1a","#16a34a","#0f4c5c","#6d4be0","#f58220","#d9d9d9","#888888","#f6efdc","#fdf5f3"];
 /* ---------- history ---------- */
 const snapState=()=>JSON.stringify({PG,OBJ,UID});
@@ -262,18 +329,19 @@ function push(){const s=snapState();if(HIST[HI]===s)return;HIST=HIST.slice(0,HI+
 function loadState(s){const o=JSON.parse(s);PG=o.PG;OBJ=o.OBJ;UID=o.UID;SEL=null;renderPage();drawProps()}
 const undo=()=>{if(HI>0){HI--;loadState(HIST[HI])}},redo=()=>{if(HI<HIST.length-1){HI++;loadState(HIST[HI])}};
 /* ---------- page + objects ---------- */
-const filt=o=>{const f=o.fl||{},a=[];if(f.br!=null&&f.br!==100)a.push(`brightness(${f.br}%)`);if(f.co!=null&&f.co!==100)a.push(`contrast(${f.co}%)`);if(f.sa!=null&&f.sa!==100)a.push(`saturate(${f.sa}%)`);if(f.bl)a.push(`blur(${f.bl}px)`);if(o.sh)a.push("drop-shadow(0 8px 12px #0008)");return a.join(" ")};
+const filt=o=>{const f=o.fl||{},a=[];if(f.br!=null&&f.br!==100)a.push(`brightness(${f.br}%)`);if(f.co!=null&&f.co!==100)a.push(`contrast(${f.co}%)`);if(f.sa!=null&&f.sa!==100)a.push(`saturate(${f.sa}%)`);if(f.bl)a.push(`blur(${f.bl}px)`);if(o.sh)a.push("drop-shadow(0 8px 12px #0008)");if(o.tex)a.push(o.tex);return a.join(" ")};
 const inner=o=>o.type==="shell"?o.html:`<div class="${o.cls||"tf"}" style="display:contents">${o.html}</div>`;
 function mk(o){const d=document.createElement("div");d.className="obj";d.dataset.id=o.id;d.innerHTML=`<div class="oi">${inner(o)}</div>`;upd(o,d);return d}
 function upd(o,d){d=d||nodeOf(o.id);if(!d)return;const s=d.style;s.left=o.x+"px";s.top=o.y+"px";s.width=o.nw*o.k+"px";s.height=o.nh*o.k+"px";s.transform=`rotate(${o.rot||0}deg) scaleX(${o.flip?-1:1})`;s.opacity=o.op==null?1:o.op;s.filter=filt(o);s.display=o.hide?"none":"";s.overflow=o.clip?"hidden":"";d.classList.toggle("lk",!!o.lock);const i=d.firstChild;i.style.width=o.nw+"px";i.style.height=o.nh+"px";i.style.transform=`scale(${o.k})`}
 const rootOf=n=>{const i=n&&n.querySelector(".oi"),c=i&&i.firstElementChild;return c&&c.style.display==="contents"?c.firstElementChild:c};
 function autoFit(o){if(!o.auto)return;const n=nodeOf(o.id),r=n&&rootOf(n);if(!r)return;o.nh=Math.max(10,Math.ceil(r.offsetHeight));upd(o,n)}
-function refresh(o){const n=nodeOf(o.id);if(!n)return;n.querySelector(".oi").innerHTML=inner(o);autoFit(o);drawSel()}
+function refresh(o){const n=nodeOf(o.id);if(!n)return;n.querySelector(".oi").innerHTML=inner(o);autoFit(o);drawSel();if(typeof drawRulers==="function")drawRulers();if(typeof updateInteractiveFillOverlay==="function")updateInteractiveFillOverlay()}
 function renderPage(){const pg=$("page");pg.style.width=PG.w+"px";pg.style.height=PG.h+"px";pg.style.background=PG.bg;pg.innerHTML="";OBJ.forEach(o=>pg.appendChild(mk(o)));OBJ.forEach(autoFit);applyZoom();$("sb-info").textContent=`${PG.name} · ${PG.w} × ${PG.h}px · ${(PG.w/96).toFixed(1)} × ${(PG.h/96).toFixed(1)} in`;listLayers()}
-function applyZoom(){const sz=$("sizer");$("page").style.transform=`scale(${Z})`;$("selw").style.transform=`scale(${Z})`;sz.style.width=PG.w*Z+"px";sz.style.height=PG.h*Z+"px";const v=Math.round(Z*100);if(![...$("zoom").options].some(x=>x.value==="fit"&&x.selected))$("zoom").value=[...$("zoom").options].some(x=>x.value==v)?v:"fit";drawSel()}
+function applyZoom(){const sz=$("sizer");$("page").style.transform=`scale(${Z})`;$("selw").style.transform=`scale(${Z})`;sz.style.width=PG.w*Z+"px";sz.style.height=PG.h*Z+"px";const v=Math.round(Z*100);if(![...$("zoom").options].some(x=>x.value==="fit"&&x.selected))$("zoom").value=[...$("zoom").options].some(x=>x.value==v)?v:"fit";drawSel();if(typeof drawRulers==="function")drawRulers();if(typeof updateInteractiveFillOverlay==="function")updateInteractiveFillOverlay()}
 function fitZoom(){const c=$("canv");Z=Math.max(.04,Math.min((c.clientWidth-30)/PG.w,(c.clientHeight-30)/PG.h));$("zoom").value="fit";applyZoom()}
-function drawSel(){const w=$("selw");let s=$("sel");if(!s){s=document.createElement("div");s.id="sel";s.innerHTML='<i data-h="se"></i><i data-h="e"></i><i data-h="s"></i><i data-h="rot"></i>';w.appendChild(s)}
-  const o=byId(SEL);if(!o||o.hide){s.style.display="none";return}s.style.display="block";s.style.left=o.x+"px";s.style.top=o.y+"px";s.style.width=o.nw*o.k+"px";s.style.height=o.nh*o.k+"px";s.style.transform=`rotate(${o.rot||0}deg)`;s.style.setProperty("--hz",Math.max(8,(MODE==="ph"?22:12)/Z)+"px");s.style.setProperty("--bw",Math.max(1,2/Z)+"px");s.querySelector('[data-h="rot"]').style.display=o.lock?"none":"";QA("i",s).forEach(i=>i.style.display=o.lock?"none":"")}
+function drawSel(){const w=$("selw");QA(".msel-box",w).forEach(x=>x.remove());let s=$("sel");if(!s){s=document.createElement("div");s.id="sel";s.innerHTML='<i data-h="se"></i><i data-h="e"></i><i data-h="s"></i><i data-h="rot"></i><div class="center-delta" data-h="move" title="Hold ∆ to move object">∆</div>';w.appendChild(s)}
+  if(typeof MULTI_SEL!=="undefined"&&MULTI_SEL.size>1){MULTI_SEL.forEach(mid=>{const mo=byId(mid);if(!mo||mo.hide)return;const b=document.createElement("div");b.className="msel-box";b.style.left=mo.x+"px";b.style.top=mo.y+"px";b.style.width=mo.nw*mo.k+"px";b.style.height=mo.nh*mo.k+"px";b.style.transform=`rotate(${mo.rot||0}deg)`;w.appendChild(b)})}
+  const o=byId(SEL);if(!o||o.hide){s.style.display="none";return}s.style.display="block";s.style.left=o.x+"px";s.style.top=o.y+"px";s.style.width=o.nw*o.k+"px";s.style.height=o.nh*o.k+"px";s.style.transform=`rotate(${o.rot||0}deg)`;s.style.setProperty("--hz",Math.max(8,(MODE==="ph"?22:12)/Z)+"px");s.style.setProperty("--bw",Math.max(1,2/Z)+"px");s.querySelector('[data-h="rot"]').style.display=o.lock?"none":"";QA("i,.center-delta",s).forEach(i=>i.style.display=o.lock?"none":"")}
 function select(id){SEL=id;drawSel();drawProps();listLayers()}
 /* ---------- pointer: move / resize / rotate ---------- */
 $("page").addEventListener("pointerdown",ev=>{if(EDITING&&EDITING.n.contains(ev.target))return;const ob=ev.target.closest(".obj");if(!ob){select(null);return}select(ob.dataset.id);const o=byId(SEL);if(o&&!o.lock)beginOp(ev,"move")});
@@ -292,7 +360,7 @@ function posInputs(o){["x","y","nw","nh"].forEach(p=>{const i=Q(`[data-p="${p}"]
 $("page").addEventListener("dblclick",ev=>{const ob=ev.target.closest(".obj");if(!ob)return;const o=byId(ob.dataset.id);if(!o||o.lock&&o.type==="shell")return;let el=ev.target;if(el.closest("svg")){return}
   const root=rootOf(ob);while(el&&el!==root&&!ownText(el))el=el.parentElement;if(!el||!root.contains(el)&&el!==root)return;if(!ownText(el)&&el!==root)return;startEdit(el,o,ob)});
 const ownText=x=>[...x.childNodes].some(c=>c.nodeType===3&&c.textContent.trim());
-function startEdit(el,o,n){endEdit();EDITING={el,o,n};el.contentEditable="true";el.style.outline="none";el.focus();const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);el.addEventListener("input",()=>{autoFit(o);drawSel()});el.addEventListener("blur",endEdit,{once:true})}
+function startEdit(el,o,n){endEdit();EDITING={el,o,n};el.contentEditable="true";el.style.outline="none";el.focus();const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);el.addEventListener("input",()=>{autoFit(o);drawSel();if(typeof drawRulers==="function")drawRulers();if(typeof updateInteractiveFillOverlay==="function")updateInteractiveFillOverlay()});el.addEventListener("blur",endEdit,{once:true})}
 function endEdit(){if(!EDITING)return;const{el,o}=EDITING;EDITING=null;el.removeAttribute("contenteditable");syncHtml(o);autoFit(o);drawSel();push();drawPH()}
 function syncHtml(o){const n=nodeOf(o.id);if(!n)return;const c=n.querySelector(".oi").cloneNode(true);QA("[contenteditable]",c).forEach(x=>x.removeAttribute("contenteditable"));o.html=o.type==="shell"?c.innerHTML:c.firstElementChild.innerHTML}
 /* ---------- adding objects ---------- */
@@ -304,7 +372,7 @@ const readFile=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.resu
 function pickFile(cb){const i=$("fimg");i.value="";i.onchange=async()=>{if(i.files[0])cb(await readFile(i.files[0]))};i.click()}
 function addImage(){pickFile(u=>{const im=new Image();im.onload=()=>{const w=Math.min(PG.w*.7,im.width),h=w*im.height/im.width;addObj({type:"img",name:"Image",nw:Math.round(w),nh:Math.round(h),x:(PG.w-w)/2,y:(PG.h-h)/3,html:`<img class="im" src="${u}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">`})};im.src=u})}
 function addRef(){pickFile(u=>{const im=new Image();im.onload=()=>{const k=Math.min(PG.w/im.width,PG.h/im.height);addObj({type:"img",name:"Reference (hide before export)",nw:im.width,nh:im.height,k,op:.4,x:(PG.w-im.width*k)/2,y:(PG.h-im.height*k)/2,html:`<img class="im" src="${u}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill">`})};im.src=u})}
-function addBar(top){const h=100;addObj({type:"obj",name:top?"Header":"Footer",nw:PG.w,nh:h,x:0,y:top?0:PG.h-h,html:`<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:#0b2a8a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;font:700 ${top?36:26}px UAFSans">${top?"Your header text":"www.upskillafrica.org · +231 889 541 712 · contact@upskillafrica.org"}</div>`})}
+function addBar(top){const h=100;addObj({type:"obj",name:top?"Header":"Footer",nw:PG.w,nh:h,x:0,y:top?0:PG.h-h,html:`<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:#0b2a8a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;font:700 ${top?36:26}px UAFSans">${top?"Your header text":"www.yourwebsite.com · +000 000 000 000 · contact@yourdomain.com"}</div>`})}
 function addWatermark(t){addObj({type:"text",name:"Watermark",nw:PG.w*.9,nh:100,auto:1,x:PG.w*.05,y:PG.h*.45,rot:-28,op:.22,html:`<div style="position:absolute;left:0;top:0;width:100%;text-align:center;font:900 ${Math.round(PG.w/7)}px UAFSans;color:#101828;white-space:nowrap">${esc(t)}</div>`})}
 /* ---------- selection tools ---------- */
 function z(m){const i=OBJ.findIndex(o=>o.id===SEL);if(i<0)return;const[o]=OBJ.splice(i,1);const j=m==="front"?OBJ.length:m==="bottom"?0:m==="fwd"?Math.min(OBJ.length,i+1):Math.max(0,i-1);OBJ.splice(j,0,o);renderPage();drawSel();push()}
@@ -326,7 +394,7 @@ function mutate(o,p,v){const n=nodeOf(o.id),r=rootOf(n);if(!r)return;const all=[
   else if(p==="i"){const i=getComputedStyle(primText(r)).fontStyle==="italic";all.forEach(x=>x.style&&(x.style.fontStyle=i?"normal":"italic"))}
   else if(p==="u"){const u=getComputedStyle(primText(r)).textDecorationLine.includes("underline");all.forEach(x=>x.style&&(x.style.textDecoration=u?"none":"underline"))}
   else if(p==="al"){r.style.textAlign=v;all.forEach(x=>x.style&&x.style.textAlign&&(x.style.textAlign=v))}
-  syncHtml(o);autoFit(o);drawSel()}
+  syncHtml(o);autoFit(o);drawSel();if(typeof drawRulers==="function")drawRulers();if(typeof updateInteractiveFillOverlay==="function")updateInteractiveFillOverlay()}
 function setProp(p,v,fin){const o=byId(SEL);if(!o)return;
   if(p==="x")o.x=num(v);else if(p==="y")o.y=num(v);else if(p==="nw"){o.nw=Math.max(10,num(v))}else if(p==="nh"){o.nh=Math.max(4,num(v));o.auto=0}else if(p==="k")o.k=Math.max(.05,num(v)/100);else if(p==="rot")o.rot=num(v);else if(p==="op")o.op=num(v)/100;
   else if(["br","co","sa","bl"].includes(p))(o.fl=o.fl||{})[p]=num(v);else if(p==="sh")o.sh=!!v;else if(p==="flip")o.flip=!o.flip;else if(p==="lock")o.lock=!o.lock;else if(p==="hide")o.hide=!o.hide;
@@ -359,11 +427,14 @@ $("props").addEventListener("click",ev=>{const b=ev.target.closest("button");if(
   const o=byId(SEL);({page:()=>dlgPage(),bg:()=>dlgBg(),text:()=>addText(),img:addImage,rect:()=>addShape("rect"),chimg:()=>o&&changeImg(o.id),front:()=>z("front"),fwd:()=>z("fwd"),back:()=>z("back"),bottom:()=>z("bottom"),cenh:()=>cen("h"),cenv:()=>cen("v"),copy,paste,dup,del})[a]?.()});
 /* placeholders tab */
 function leafs(t){return QA("*",t).filter(el=>!el.closest("defs,clipPath")&&el.tagName!=="STYLE"&&(el.children.length===0||[...el.children].every(c=>c.tagName==="BR"))&&(el.textContent||"").trim())}
-const toTxt=el=>{const c=el.cloneNode(true);QA("br",c).forEach(b=>b.replaceWith("\n"));return c.textContent};
+const toTxt=el=>{const c=el.cloneNode(true);QA("br",c).forEach(b=>b.replaceWith("
+"));return c.textContent};
 function drawPH(){const box=$("ph");if(!box)return;if(document.activeElement&&box.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;let h="";const imgs=[];
-  OBJ.forEach(o=>{if(o.type==="shell"||o.bgmain||o.hide)return;const t=document.createElement("div");t.innerHTML=o.html;const L=leafs(t);L.forEach((el,i)=>{const v=toTxt(el),big=v.length>34||v.includes("\n");h+=`<div class="phi"><label>${esc(labelOf(o))}</label>${big?`<textarea data-o="${o.id}" data-i="${i}">${esc(v)}</textarea>`:`<input data-o="${o.id}" data-i="${i}" value="${esc(v)}">`}</div>`});if(hasImg(o))imgs.push(o)});
+  OBJ.forEach(o=>{if(o.type==="shell"||o.bgmain||o.hide)return;const t=document.createElement("div");t.innerHTML=o.html;const L=leafs(t);L.forEach((el,i)=>{const v=toTxt(el),big=v.length>34||v.includes("
+");h+=`<div class="phi"><label>${esc(labelOf(o))}</label>${big?`<textarea data-o="${o.id}" data-i="${i}">${esc(v)}</textarea>`:`<input data-o="${o.id}" data-i="${i}" value="${esc(v)}">`}</div>`});if(hasImg(o))imgs.push(o)});
   box.innerHTML=(imgs.length?`<h4>Images</h4>`+imgs.map(o=>`<div class="u-rrow"><span>${esc(labelOf(o))}</span><button class="bt p" data-ci="${o.id}">Upload</button></div>`).join(""):"")+`<h4>Texts</h4>`+(h||`<div class="hint">No text yet. Use Insert → Text.</div>`)}
-$("ph").addEventListener("input",ev=>{const t=ev.target,o=byId(t.dataset.o);if(!o)return;const d=document.createElement("div");d.innerHTML=o.html;const el=leafs(d)[+t.dataset.i];if(!el)return;el.innerHTML="";t.value.split("\n").forEach((s,i,a)=>{el.append(document.createTextNode(s));if(i<a.length-1)el.append(document.createElement("br"))});o.html=d.innerHTML;refresh(o)});
+$("ph").addEventListener("input",ev=>{const t=ev.target,o=byId(t.dataset.o);if(!o)return;const d=document.createElement("div");d.innerHTML=o.html;const el=leafs(d)[+t.dataset.i];if(!el)return;el.innerHTML="";t.value.split("
+").forEach((s,i,a)=>{el.append(document.createTextNode(s));if(i<a.length-1)el.append(document.createElement("br"))});o.html=d.innerHTML;refresh(o)});
 $("ph").addEventListener("change",push);
 $("ph").addEventListener("click",ev=>{const b=ev.target.closest("[data-ci]");if(b)changeImg(b.dataset.ci)});
 function listLayers(){const L=$("layers");if(!L)return;L.innerHTML=[...OBJ].reverse().map(o=>`<div class="u-rrow" style="background:${o.id===SEL?"#dfe6fb":""}"><span data-sl="${o.id}" style="cursor:pointer;flex:1">${o.hide?"🚫 ":""}${o.lock?"🔒 ":""}${esc(labelOf(o))}</span></div>`).join("")}
@@ -380,17 +451,19 @@ const closeDlg=()=>$("dlg").classList.remove("on");$("dx").onclick=closeDlg;$("d
 function menu(btn,items){const m=$("menu");m.innerHTML=items.map((x,i)=>x==="-"?"<hr>":`<button data-i="${i}">${x[0]}</button>`).join("");const r=btn.getBoundingClientRect();m.style.display="block";m.style.left=Math.min(r.left,innerWidth-200)+"px";m.style.top=r.bottom+"px";m.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;m.style.display="none";items[+b.dataset.i][1]()}}
 addEventListener("pointerdown",ev=>{if(!ev.target.closest("#menu")&&!ev.target.closest(".mb"))$("menu").style.display="none"});
 const MENUS={
- file:()=>[["New blank page",newPage],["Open project…",openProj],["Save project",saveProj],"-",["Quick form mode (fill-in forms)",()=>location.href="quick.html"]],
- edit:()=>[["Undo",undo],["Redo",redo],"-",["Copy",copy],["Paste",paste],["Duplicate",dup],["Delete",del],"-",["Bring to front",()=>z("front")],["Move forward",()=>z("fwd")],["Move backward",()=>z("back")],["Send to back",()=>z("bottom")],"-",["Mirror whole page",mirrorPage],["Center horizontally",()=>cen("h")],["Center vertically",()=>cen("v")]],
+ file:()=>[["New blank page",newPage],["Open project (.lich)…",openProj],["Save project (.lich)  Ctrl+S",()=>saveProjectToLibrary(true)],"-",["Quick form mode (fill-in forms)",()=>location.href="quick.html"]],
+ edit:()=>[["Undo",undo],["Redo",redo],"-",["Copy",copy],["Paste",paste],["Duplicate",dup],["Delete",del],"-",["Group selected objects",groupSelected],["Ungroup object",ungroupSelected],"-",["Bring to front",()=>z("front")],["Move forward",()=>z("fwd")],["Move backward",()=>z("back")],["Send to back",()=>z("bottom")],"-",["Mirror whole page",mirrorPage],["Center horizontally",()=>cen("h")],["Center vertically",()=>cen("v")]],
  insert:()=>[["Text",()=>addText()],["Heading",()=>addText("HEADING",{html:`<div style="position:absolute;left:0;top:0;width:100%;font:900 90px/1 UAFSans;color:#0b2a8a">HEADING</div>`})],"-",["Rectangle",()=>addShape("rect")],["Rounded rectangle",()=>addShape("round")],["Circle",()=>addShape("circle")],["Triangle",()=>addShape("tri")],["Star",()=>addShape("star")],["Line",()=>addShape("line")],["Dashed line",()=>addShape("dash")],"-",["Image…",addImage],["Reference image (to trace)…",addRef],["Watermark…",dlgWm],["Header bar",()=>addBar(1)],["Footer bar",()=>addBar(0)]],
- dl:()=>[["PNG image…",()=>dlgDl("png")],["JPG image…",()=>dlgDl("jpg")],["PDF document…",()=>dlgDl("pdf")]]};
-QA(".mb[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MENUS[m])menu(b,MENUS[m]());else({designs:dlgDesigns,page:dlgPage,reel:dlgReel,bg:dlgBg,set:dlgSet})[m]()});
+ texture:()=>TEXTURES.map(([lbl,flt])=>[lbl,()=>applyTexture(flt)]),
+ online:()=>ONLINE_SERVICES.map(([lbl,url])=>url?[lbl,()=>window.open(url,"_blank","noopener")]:"-"),
+ dl:()=>[["Export PNG image…",()=>dlgDl("png")],["Export JPG image…",()=>dlgDl("jpg")],["Export PDF document…",()=>dlgDl("pdf")]]};
+QA(".mb[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MENUS[m])menu(b,MENUS[m]());else({projects:dlgProjects,designs:dlgDesigns,page:dlgPage,reel:dlgReel,bg:dlgBg,set:dlgSet})[m]()});
 $("print").onclick=doPrint;
 /* ---------- designs ---------- */
-const GROUPS=[["Reference styles (new)",["intro","trust","next","tolu","sdg","sticky","days","leaders","pensa","swk","jpi","mandela"]],["Quotes",["quotea","quoteb","quotec","qphoto","qbub","qeye","qarch"]],["Announcements & events",["announce","event","upd","part","lc","launch2","countdown"]],["Partnership",["pt"]],["Celebrations & greetings",["bday","bday2","cong","nweek","hello","pills","rv","sun","wk","thanks"]],["Programs & causes",["nic","hep","don","ord","vol","vac","join","aware","statement","dayq","bignum"]],["Promos & services",["prod","hook","cta","pm","tc","sv","collage","fourgrid","cover"]],["Soap packs & bottles",["pkg1","pkg2","pkg3","pkg4"]]];
-function dlgDesigns(){dlg("Designs",`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="dq" placeholder="Search designs…" style="flex:1;min-width:140px"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="duaf" style="width:auto"> UAF colors</label><select id="dfit" style="width:auto"><option value="own">Open at design size</option><option value="page">Fit on current page</option></select></div><div id="dgal"></div>`,b=>{
+const GROUPS=[["Attached Designs Gallery (203)",typeof ATTACHED_KEYS!=="undefined"?ATTACHED_KEYS:[]],["Reference styles",["intro","trust","next","tolu","sdg","sticky","days","leaders","pensa","swk","jpi","mandela"]],["Quotes",["quotea","quoteb","quotec","qphoto","qbub","qeye","qarch"]],["Announcements & events",["announce","event","upd","part","lc","launch2","countdown"]],["Partnership",["pt"]],["Celebrations & greetings",["bday","bday2","cong","nweek","hello","pills","rv","sun","wk","thanks"]],["Programs & causes",["nic","hep","don","ord","vol","vac","join","aware","statement","dayq","bignum"]],["Promos & services",["prod","hook","cta","pm","tc","sv","collage","fourgrid","cover"]],["Soap packs & bottles",["pkg1","pkg2","pkg3","pkg4"]]];
+function dlgDesigns(){dlg("Designs",`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="dq" placeholder="Search designs…" style="flex:1;min-width:140px"><select id="dfit" style="width:auto"><option value="own">Open at design size</option><option value="page">Fit on current page</option></select></div><div id="dgal"></div>`,b=>{
   const g=$("dgal");g.innerHTML=GROUPS.map(([n,ks])=>`<div class="gh" data-g>${n}</div><div class="gal">${ks.filter(k=>T[k]).map(k=>{const t=T[k];D=brandD(t);const o=t.r(defs(t)),s=142/t.w;return `<button class="gi" data-k="${k}" data-n="${t.name.toLowerCase()}"><div class="th" style="height:${t.h*s}px"><div class="tf ${o.cls}" style="width:${t.w}px;height:${t.h}px;transform:scale(${s})">${o.html}</div></div><span>${t.name}</span></button>`}).join("")}</div>`).join("");
-  g.onclick=ev=>{const c=ev.target.closest(".gi");if(c){closeDlg();loadDesign(c.dataset.k,{uaf:$("duaf").checked,own:$("dfit").value==="own"})}};
+  g.onclick=ev=>{const c=ev.target.closest(".gi");if(c){closeDlg();loadDesign(c.dataset.k,{uaf:false,own:$("dfit").value==="own"})}};
   $("dq").oninput=()=>{const q=$("dq").value.toLowerCase();QA(".gi",g).forEach(x=>x.style.display=x.dataset.n.includes(q)?"":"none")}})}
 function measure(el,host){if(el.offsetWidth!=null&&typeof el.offsetLeft==="number"){let x=0,y=0,n=el;while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}const r=el.getBoundingClientRect(),h=host.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
 const looksText=el=>(el.textContent||"").trim()&&!el.querySelector("img,svg,.shp")&&el.tagName!=="svg"&&el.tagName!=="IMG";
@@ -412,10 +485,10 @@ function setPageSize(w,h,name,scale){const ow=PG.w,oh=PG.h;if(scale&&OBJ.length)
 function dlgPage(){dlg("Page Setup",`<div class="g2"><div><label>Page size</label><select id="psz">${Object.keys(SIZES).map(k=>`<option>${k}</option>`).join("")}<option value="feet">Feet (enter size)</option><option value="inch">Custom (inches)</option></select></div><div><label>Orientation</label><select id="por"><option value="p">Portrait</option><option value="l">Landscape</option></select></div></div><div class="g2" id="pcu" style="display:none"><div><label id="pcl1">Width (in)</label><input type="number" id="pcw" value="8.5" step="0.1" min="1"></div><div><label id="pcl2">Height (in)</label><input type="number" id="pch" value="11" step="0.1" min="1"></div></div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="psc" checked style="width:auto"> Scale my design to fit the new page</label><div class="row"><button class="bt p" id="pok">Apply</button></div><div class="hint">Sizes are shown at 96 px per inch. A4 210×297 mm · A3 297×420 mm · Legal 8.5×14 in · Letter 8.5×11 in · Envelope DL 110×220 mm · Half Yard 55×50 cm · One Yard 55×100 cm.</div>`,b=>{const sel=$("psz");sel.onchange=()=>{const u=sel.value==="feet"||sel.value==="inch";$("pcu").style.display=u?"grid":"none";if(u){const f=sel.value==="feet";$("pcl1").textContent=f?"Width (feet)":"Width (in)";$("pcl2").textContent=f?"Height (feet)":"Height (in)";$("pcw").value=f?3:8.5;$("pch").value=f?4:11}};
   $("pok").onclick=()=>{let w,h,n=sel.value;if(n==="feet"){w=num($("pcw").value,3)*12*96;h=num($("pch").value,4)*12*96;n=`${$("pcw").value} × ${$("pch").value} ft`}else if(n==="inch"){w=num($("pcw").value,8.5)*96;h=num($("pch").value,11)*96;n=`${$("pcw").value} × ${$("pch").value} in`}else[w,h]=SIZES[n];if($("por").value==="l")[w,h]=[Math.max(w,h),Math.min(w,h)];else[w,h]=[Math.min(w,h),Math.max(w,h)];w=Math.min(w,12000);h=Math.min(h,12000);closeDlg();setPageSize(w,h,n,$("psc").checked)}})}
 /* ---------- backgrounds ---------- */
-const BGN=["Blue bokeh","Red glow","Gold sunrise","White silk","Mountains","Navy waves","Children smiling","Children outdoors","Training 1","Training 2","Training 3","Training 4"],GRAD=["linear-gradient(160deg,#0b2a8a,#06155a)","linear-gradient(160deg,#e5252a,#a8161c)","linear-gradient(160deg,#ffffff,#dfe5f5)","linear-gradient(160deg,#f5b800,#e5252a)","linear-gradient(160deg,#0b2a8a,#e5252a)","linear-gradient(160deg,#101828,#0b2a8a)"];
+const GRAD=["linear-gradient(160deg,#0b2a8a,#06155a)","linear-gradient(160deg,#e5252a,#a8161c)","linear-gradient(160deg,#ffffff,#dfe5f5)","linear-gradient(160deg,#f5b800,#e5252a)","linear-gradient(160deg,#0b2a8a,#e5252a)","linear-gradient(160deg,#101828,#0b2a8a)"];
 function setBgColor(v){OBJ=OBJ.filter(o=>!o.bgmain);OBJ.forEach(o=>{if(o.type==="shell")o.hide=true});PG.bg=v;renderPage();drawSel();push()}
-function setBgImg(src,bl){OBJ=OBJ.filter(o=>!o.bgmain);OBJ.forEach(o=>{if(o.type==="shell")o.hide=true});const px=Math.round(bl*.18),i=OBJ.findIndex(o=>o.type!=="shell");const o={id:uid(),type:"obj",bgmain:1,lock:1,clip:1,name:"Background picture",nw:PG.w,nh:PG.h,k:1,x:0,y:0,cls:"tf",html:`<img class="bgp" src="${src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;${px?`filter:blur(${px}px);transform:scale(1.1)`:""}">`};OBJ.unshift(o);renderPage();drawSel();push()}
-function dlgBg(){dlg("Backgrounds",`<div class="g2"><div><label>Blur (so the picture shows a bit)</label><select id="bbl"><option value="0">None (sharp)</option><option value="25" selected>25%</option><option value="50">50%</option><option value="75">75%</option></select></div><div><label>Your own picture</label><button class="bt n" id="bup">Upload from device…</button></div></div><div class="gh">Pictures</div><div class="gal">${BGN.map((n,i)=>`<div class="bgt" data-b="${i+1}" style="background-image:url(bg${i+1}.jpg)">${n}</div>`).join("")}</div><div class="gh">Gradients</div><div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))">${GRAD.map((g,i)=>`<div class="bgt" data-g="${i}" style="height:50px;background:${g}"></div>`).join("")}</div><div class="gh">Solid colors</div><div class="row">${PAL.map(c=>`<button class="cs" data-s="${c}" style="background:${c}"></button>`).join("")}<input type="color" id="bcol" value="#ffffff" style="width:40px"></div><div class="row"><button class="bt" id="brest">Restore design background</button></div>`,b=>{b.onclick=ev=>{const t=ev.target.closest("[data-b],[data-g],[data-s]");if(!t)return;if(t.dataset.b){setBgImg(`bg${t.dataset.b}.jpg`,+$("bbl").value);closeDlg()}else if(t.dataset.g){setBgColor(GRAD[+t.dataset.g]);closeDlg()}else{setBgColor(t.dataset.s);closeDlg()}};$("bcol").onchange=()=>{setBgColor($("bcol").value);closeDlg()};$("bup").onclick=()=>pickFile(u=>{setBgImg(u,+$("bbl").value);closeDlg()});$("brest").onclick=()=>{OBJ=OBJ.filter(o=>!o.bgmain);OBJ.forEach(o=>{if(o.type==="shell")o.hide=false});renderPage();push();closeDlg()}})}
+function setBgImg(src,bl){OBJ=OBJ.filter(o=>!o.bgmain);OBJ.forEach(o=>{if(o.type==="shell")o.hide=true});const px=Math.round(bl*.18);const o={id:uid(),type:"obj",bgmain:1,lock:1,clip:1,name:"Background picture",nw:PG.w,nh:PG.h,k:1,x:0,y:0,cls:"tf",html:`<img class="bgp" src="${src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;${px?`filter:blur(${px}px);transform:scale(1.1)`:""}">`};OBJ.unshift(o);renderPage();drawSel();push()}
+function dlgBg(){dlg("Backgrounds",`<div class="g2"><div><label>Blur (so the picture shows a bit)</label><select id="bbl"><option value="0">None (sharp)</option><option value="25" selected>25%</option><option value="50">50%</option><option value="75">75%</option></select></div><div><label>Background Image Placeholder</label><button class="bt n" id="bup">Upload Background Image…</button></div></div><div class="gh">Gradients</div><div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))">${GRAD.map((g,i)=>`<div class="bgt" data-g="${i}" style="height:50px;background:${g}"></div>`).join("")}</div><div class="gh">Solid colors</div><div class="row">${PAL.map(c=>`<button class="cs" data-s="${c}" style="background:${c}"></button>`).join("")}<input type="color" id="bcol" value="#ffffff" style="width:40px"></div><div class="row"><button class="bt" id="brest">Restore design background</button></div>`,b=>{b.onclick=ev=>{const t=ev.target.closest("[data-g],[data-s]");if(!t)return;if(t.dataset.g){setBgColor(GRAD[+t.dataset.g]);closeDlg()}else{setBgColor(t.dataset.s);closeDlg()}};$("bcol").onchange=()=>{setBgColor($("bcol").value);closeDlg()};$("bup").onclick=()=>pickFile(u=>{setBgImg(u,+$("bbl").value);closeDlg()});$("brest").onclick=()=>{OBJ=OBJ.filter(o=>!o.bgmain);OBJ.forEach(o=>{if(o.type==="shell")o.hide=false});renderPage();push();closeDlg()}})}
 /* ---------- watermark ---------- */
 const dlgWm=()=>dlg("Watermark",`<label>Watermark text</label><input id="wmt" value="LICH DESIGNERS"><div class="row"><button class="bt p" id="wmok">Add watermark</button></div>`,b=>{$("wmok").onclick=()=>{addWatermark($("wmt").value||"WATERMARK");closeDlg()}});
 /* ---------- export ---------- */
@@ -430,19 +503,38 @@ async function snapPage(sc=1,mod,wait=250,jpg){await prep();const f=$("page").cl
   const img=new Image();img.src="data:image/svg+xml;base64,"+btoa(bs);await img.decode();
   const cw=Math.round(W*sc),ch=Math.round(H*sc),c=document.createElement("canvas");c.width=cw;c.height=ch;const x=c.getContext("2d"),dr=()=>{if(jpg){x.fillStyle="#fff";x.fillRect(0,0,cw,ch)}else x.clearRect(0,0,cw,ch);x.drawImage(img,0,0,cw,ch)};dr();if(wait){await new Promise(r=>setTimeout(r,wait));dr()}return c}
 const saveBlob=(b,n)=>{const a=document.createElement("a");a.download=n;a.href=URL.createObjectURL(b);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-function makePdf(jpg,iw,ih,wp,hp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=b=>{const u=typeof b==="string"?enc.encode(b):b;parts.push(u);len+=u.length},ob=(n,body)=>{offs[n]=len;put(`${n} 0 obj\n`);body.forEach(put);put("\nendobj\n")};
-  put("%PDF-1.4\n");ob(1,["<< /Type /Catalog /Pages 2 0 R >>"]);ob(2,["<< /Type /Pages /Kids [3 0 R] /Count 1 >>"]);ob(3,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wp} ${hp}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`]);
-  ob(4,[`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,jpg,"\nendstream"]);const cs=`q ${wp} 0 0 ${hp} 0 0 cm /Im0 Do Q`;ob(5,[`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`]);
-  const xr=len;put("xref\n0 6\n0000000000 65535 f \n");for(let i=1;i<=5;i++)put(String(offs[i]).padStart(10,"0")+" 00000 n \n");put(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})}
-async function doExport(fmt,sc){try{SEL!==null&&0;const keep=SEL;const c=await snapPage(sc,null,250,fmt!=="png"),nm=`LICH-design-${Date.now()}`;
-  if(fmt==="png")c.toBlob(b=>saveBlob(b,nm+".png"),"image/png");else if(fmt==="jpg")c.toBlob(b=>saveBlob(b,nm+".jpg"),"image/jpeg",.93);
-  else{const u=c.toDataURL("image/jpeg",.93).split(",")[1],bin=atob(u),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);saveBlob(makePdf(by,c.width,c.height,Math.round(PG.w*.75),Math.round(PG.h*.75)),nm+".pdf")}return true}catch(x){alert("Could not export on this browser: "+x.message);return false}}
-function dlgDl(fmt){dlg("Download "+fmt.toUpperCase(),`<label>Quality</label><select id="dq1"><option value="1">Standard (1×)</option><option value="2" selected>High (2×)</option><option value="3">Ultra (3×)</option></select><div class="hint">Very large pages are reduced automatically to fit the browser's limit. Saved to your device.</div><div class="row"><button class="bt p" id="dgo">Download ${fmt.toUpperCase()}</button></div><div id="dmsg" class="hint"></div>`,b=>{$("dgo").onclick=async()=>{$("dmsg").textContent="Preparing…";const ok=await doExport(fmt,+$("dq1").value);$("dmsg").textContent=ok?"Saved to your device.":"";if(ok)setTimeout(closeDlg,600)}})}
-async function doPrint(){try{const c=await snapPage(2),u=c.toDataURL("image/png"),f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(`<html><head><style>@page{size:${PG.w}px ${PG.h}px;margin:0}html,body{margin:0}img{width:${PG.w}px;height:${PG.h}px;display:block}</style></head><body><img src="${u}"></body></html>`);d.close();const im=d.querySelector("img"),go=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};im.complete?go():im.onload=go}catch(x){alert("Print failed: "+x.message)}}
+function makePdf(jpg,iw,ih,wp,hp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=b=>{const u=typeof b==="string"?enc.encode(b):b;parts.push(u);len+=u.length},ob=(n,body)=>{offs[n]=len;put(`${n} 0 obj
+`);body.forEach(put);put("
+endobj
+")};
+  put("%PDF-1.4
+");ob(1,["<< /Type /Catalog /Pages 2 0 R >>"]);ob(2,["<< /Type /Pages /Kids [3 0 R] /Count 1 >>"]);ob(3,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wp} ${hp}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`]);
+  ob(4,[`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>
+stream
+`,jpg,"
+endstream"]);const cs=`q ${wp} 0 0 ${hp} 0 0 cm /Im0 Do Q`;ob(5,[`<< /Length ${cs.length} >>
+stream
+${cs}
+endstream`]);
+  const xr=len;put("xref
+0 6
+0000000000 65535 f 
+");for(let i=1;i<=5;i++)put(String(offs[i]).padStart(10,"0")+" 00000 n 
+");put(`trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+${xr}
+%%EOF`);return new Blob(parts,{type:"application/pdf"})}
+const openBlobInTab=(b,n)=>{const a=document.createElement("a");a.download=n||"LICH-export";a.href=URL.createObjectURL(b);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+async function doExport(fmt,sc){try{const c=await snapPage(sc,null,250,fmt!=="png");
+  if(fmt==="png")c.toBlob(b=>openBlobInTab(b, nm + "." + fmt),"image/png");else if(fmt==="jpg")c.toBlob(b=>openBlobInTab(b, nm + "." + fmt),"image/jpeg",.93);
+  else{const u=c.toDataURL("image/jpeg",.93).split(",")[1],bin=atob(u),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);openBlobInTab(makePdf(by,c.width,c.height,Math.round(PG.w*.75),Math.round(PG.h*.75)), nm + ".pdf")}return true}catch(x){alert("Could not open export on this browser: "+x.message);return false}}
+function dlgDl(fmt){dlg("Export "+fmt.toUpperCase(),`<label>Quality</label><select id="dq1"><option value="1">Standard (1×)</option><option value="2" selected>High (2×)</option><option value="3">Ultra (3×)</option></select><div class="hint">Very large pages are reduced automatically to fit the browser's limit. Opened in a new tab.</div><div class="row"><button class="bt p" id="dgo">Export ${fmt.toUpperCase()}</button></div><div id="dmsg" class="hint"></div>`,b=>{$("dgo").onclick=async()=>{$("dmsg").textContent="Preparing…";const ok=await doExport(fmt,+$("dq1").value);$("dmsg").textContent=ok?"Opened in a new tab.":"";if(ok)setTimeout(closeDlg,600)}})}
+async function doPrint(){const prevSel=SEL;SEL=null;drawSel();try{const c=await snapPage(2),u=c.toDataURL("image/png"),f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(`<!DOCTYPE html><html><head><title></title><style>@page{size:${PG.w}px ${PG.h}px;margin:0mm !important;}html,body{margin:0 !important;padding:0 !important;overflow:hidden;}img{width:${PG.w}px;height:${PG.h}px;display:block;object-fit:contain;}</style></head><body><img src="${u}"></body></html>`);d.close();const im=d.querySelector("img"),go=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>{f.remove();SEL=prevSel;drawSel();},60000)};im.complete?go():im.onload=go}catch(x){SEL=prevSel;drawSel();window.print();}}
 /* ---------- projects ---------- */
 function newPage(){if(OBJ.length&&!confirm("Start a new blank page? Unsaved work will be lost."))return;PG={w:794,h:1123,bg:"#ffffff",name:"A4"};OBJ=[];SEL=null;renderPage();fitZoom();drawProps();drawPH();push()}
-const saveProj=()=>saveBlob(new Blob([snapState()],{type:"application/json"}),`LICH-project-${Date.now()}.lich`);
-function openProj(){const i=$("fproj");i.value="";i.onchange=async()=>{try{loadState(await i.files[0].text());fitZoom();push()}catch(x){alert("Not a valid LICH project file.")}};i.click()}
+const saveProj=()=>saveProjectToLibrary(true);
+function openProj(){const i=$("fproj");i.value="";i.onchange=async()=>{try{const data=JSON.parse(await i.files[0].text());loadFullProjectPayload(data)}catch(x){alert("Not a valid LICH project file.")}};i.click()}
 /* ---------- Reel It ---------- */
 let RL=[];
 function dlgReel(){RL=OBJ.filter(o=>o.type!=="shell"&&!o.bgmain&&!o.hide&&o.type!=="bg").map(o=>{const t=document.createElement("div");t.innerHTML=o.html;return{id:o.id,on:!!((t.textContent||"").trim()||t.querySelector("img,svg"))}});
@@ -462,13 +554,13 @@ async function makeReel(o={}){const sel=RL.filter(x=>x.on).slice(0,16),M=$("r-ms
    rec.start(500);if(ast){ast.src.start();ast.gain.gain.setValueAtTime(1,ac.currentTime+len-1.2);ast.gain.gain.linearRampToValueAtTime(0,ac.currentTime+len)}
    const t0=performance.now();await new Promise(res=>{const tick=()=>{const el=(performance.now()-t0)/1000;if(el>=len)return res();x.drawImage(at(el),0,0);M.textContent=`Recording ${Math.round(el)} / ${len} s. Keep this screen open.`;requestAnimationFrame(tick)};tick()});
    const done=new Promise(r=>rec.onstop=r);rec.stop();await done;ast&&ast.src.stop();const type=(mt||"video/webm").split(";")[0],blob=new Blob(ch,{type});
-   if(!o.test){saveBlob(blob,`LICH-reel-${Date.now()}.${type.includes("mp4")?"mp4":"webm"}`);M.textContent="Reel saved to your device."}return blob}finally{$("r-go").disabled=false;ac.close&&ac.close()}}
+   if(!o.test){saveBlob(blob,`LICH-reel-${Date.now()}.${type.includes("mp4")?"mp4":"webm"}`);M.textContent="Reel opened in a new tab."}return blob}finally{$("r-go").disabled=false;ac.close&&ac.close()}}
 /* ---------- settings ---------- */
 function setMode(m){MODE=m;document.body.className=m==="ph"?"ph":"pc";try{localStorage.setItem("lich_mode",m)}catch(x){}fitZoom();setTab(m==="ph"?"ph":"opt")}
 function dlgSet(){dlg("Settings",`<label>How do you use this app?</label><div class="row"><button class="bt ${MODE==="pc"?"on":""}" data-md="pc">PC use · full tools</button><button class="bt ${MODE==="ph"?"on":""}" data-md="ph">Phone use · fits small screens</button></div><div class="hint">Phone use puts the page on top and the text and image placeholders below it, so you can edit by typing and uploading.</div><div class="cprt"><b>© LICH DESIGNERS</b><br>This app is developed by the LITRICH BUSINESS team and must be used solely for its business purposes. Anyone who takes this app and uses it for any purpose without LITRICH permission will face legal action.<br><br>© 2026 Dec 13<br>Chris Nen Torbor<br>Litrice M. Browne<br><br><i>LITRI from Litrice and CH from Chris form the business name LITRICH.</i></div>`,b=>{b.onclick=ev=>{const t=ev.target.closest("[data-md]");if(t){setMode(t.dataset.md);closeDlg()}}})}
 /* ---------- toolbox + keys + start ---------- */
-$("tbox").innerHTML=[["↖","Select",()=>select(null)],["T","Text",()=>addText()],["▭","Rectangle",()=>addShape("rect")],["◯","Circle",()=>addShape("circle")],["╱","Line",()=>addShape("line")],["▲","Triangle",()=>addShape("tri")],["🖼","Image",addImage],["↶","Undo",undo],["↷","Redo",redo],["⧉","Duplicate",dup],["🗑","Delete",del]].map((x,i)=>`<button class="tb" data-ti="${i}" title="${x[1]}">${x[0]}</button>`).join("");
-const TOOLS=[["↖",0,()=>select(null)],["T",0,()=>addText()],["",0,()=>addShape("rect")],["",0,()=>addShape("circle")],["",0,()=>addShape("line")],["",0,()=>addShape("tri")],["",0,addImage],["",0,undo],["",0,redo],["",0,dup],["",0,del]];
+$("tbox").innerHTML=[["↖","Select",()=>select(null)],["T","Text",()=>addText()],["▭","Rectangle",()=>addShape("rect")],["◯","Circle",()=>addShape("circle")],["╱","Line",()=>addShape("line")],["▲","Triangle",()=>addShape("tri")],["🖼","Image",addImage],["💧","Color Eyedropper",pickColorEyedropper],["◩","Interactive Fill",toggleInteractiveFill],["↶","Undo",undo],["↷","Redo",redo],["⧉","Duplicate",dup],["🗑","Delete",del]].map((x,i)=>`<button class="tb" data-ti="${i}" title="${x[1]}">${x[0]}</button>`).join("");
+const TOOLS=[["↖",0,()=>select(null)],["T",0,()=>addText()],["",0,()=>addShape("rect")],["",0,()=>addShape("circle")],["",0,()=>addShape("line")],["",0,()=>addShape("tri")],["",0,()=>addImage],["",0,pickColorEyedropper],["",0,toggleInteractiveFill],["",0,undo],["",0,redo],["",0,dup],["",0,del]];
 $("tbox").addEventListener("click",ev=>{const b=ev.target.closest("[data-ti]");if(b)TOOLS[+b.dataset.ti][2]()});
 addEventListener("keydown",ev=>{const t=ev.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)return;const c=ev.ctrlKey||ev.metaKey,k=ev.key.toLowerCase();
   if(c&&k==="z"){ev.preventDefault();undo()}else if(c&&(k==="y"||(ev.shiftKey&&k==="z"))){ev.preventDefault();redo()}else if(c&&k==="c")copy();else if(c&&k==="v")paste();else if(c&&k==="d"){ev.preventDefault();dup()}
@@ -477,5 +569,184 @@ $("zoom").onchange=()=>{const v=$("zoom").value;if(v==="fit")fitZoom();else{Z=+v
 let dp;addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();dp=ev;$("inst").style.display="inline-block"});$("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$("inst").style.display="none"}};addEventListener("appinstalled",()=>$("inst").style.display="none");
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 (async()=>{await loadFonts();let m;try{m=localStorage.getItem("lich_mode")}catch(x){}MODE=m||(innerWidth<820?"ph":"pc");document.body.className=MODE==="ph"?"ph":"pc";D=brandD({});OBJ=[];renderPage();await document.fonts.ready;fitZoom();drawProps();setTab(MODE==="ph"?"ph":"opt");push()})();
+
+
+let PROJ_ID = "proj_" + Date.now();
+let PROJ_NAME = "Untitled Project";
+let PAGES = [{ name: "Page 1", PG: { w: 794, h: 1123, bg: "#ffffff", name: "A4" }, OBJ: [], UID: 1 }];
+let CUR_PG = 0;
+
+function syncCurrentPageToArray() {
+  PAGES[CUR_PG] = { name: PAGES[CUR_PG]?.name || `Page ${CUR_PG + 1}`, PG: JSON.parse(JSON.stringify(PG)), OBJ: JSON.parse(JSON.stringify(OBJ)), UID };
+}
+function renderPageTabs() {
+  const bar = $("page-tabs"); if (!bar) return;
+  bar.innerHTML = PAGES.map((p, i) => `<button class="pg-btn ${i === CUR_PG ? "on" : ""}" data-pgi="${i}">${esc(p.name)}</button>`).join("") + `<button class="pg-btn" id="add-pg-btn" title="Add another page inside this project">+ Page</button>`;
+  bar.onclick = ev => { const b = ev.target.closest("[data-pgi]"); if (b) switchPage(+b.dataset.pgi); else if (ev.target.id === "add-pg-btn") addNewProjectPage(); };
+}
+function switchPage(idx) {
+  if (idx === CUR_PG || !PAGES[idx]) return;
+  syncCurrentPageToArray(); CUR_PG = idx; const target = PAGES[CUR_PG];
+  PG = JSON.parse(JSON.stringify(target.PG)); OBJ = JSON.parse(JSON.stringify(target.OBJ)); UID = target.UID || 1;
+  SEL = null; MULTI_SEL.clear(); renderPage(); drawSel(); drawProps(); drawPH(); renderPageTabs();
+}
+function addNewProjectPage() {
+  syncCurrentPageToArray(); const nextNum = PAGES.length + 1;
+  PAGES.push({ name: `Page ${nextNum}`, PG: { w: PG.w, h: PG.h, bg: "#ffffff", name: PG.name }, OBJ: [], UID: 1 });
+  CUR_PG = PAGES.length - 1; PG = JSON.parse(JSON.stringify(PAGES[CUR_PG].PG)); OBJ = []; UID = 1; SEL = null; MULTI_SEL.clear();
+  renderPage(); drawSel(); drawProps(); drawPH(); renderPageTabs(); saveProjectToLibrary(false);
+}
+function getFullProjectPayload() {
+  syncCurrentPageToArray();
+  return { format: "LICH-MULTI-PAGE-V2", id: PROJ_ID, name: PROJ_NAME, updatedAt: Date.now(), activePage: CUR_PG, pages: PAGES };
+}
+function loadFullProjectPayload(data) {
+  if (data.pages && Array.isArray(data.pages)) {
+    PROJ_ID = data.id || ("proj_" + Date.now()); PROJ_NAME = data.name || "Opened Project"; PAGES = data.pages;
+    CUR_PG = Math.min(data.activePage || 0, PAGES.length - 1);
+    PG = JSON.parse(JSON.stringify(PAGES[CUR_PG].PG)); OBJ = JSON.parse(JSON.stringify(PAGES[CUR_PG].OBJ)); UID = PAGES[CUR_PG].UID || 1;
+  } else if (data.PG && data.OBJ) {
+    PROJ_ID = "proj_" + Date.now(); PROJ_NAME = "Imported Project";
+    PAGES = [{ name: "Page 1", PG: data.PG, OBJ: data.OBJ, UID: data.UID || 1 }];
+    CUR_PG = 0; PG = data.PG; OBJ = data.OBJ; UID = data.UID || 1;
+  }
+  SEL = null; MULTI_SEL.clear(); renderPage(); fitZoom(); drawProps(); drawPH(); renderPageTabs(); push();
+}
+function saveProjectToLibrary(downloadFile = true) {
+  const payload = getFullProjectPayload();
+  try {
+    let lib = JSON.parse(localStorage.getItem("lich_projects_v2") || "[]");
+    lib = lib.filter(x => x.id !== payload.id); lib.unshift(payload);
+    localStorage.setItem("lich_projects_v2", JSON.stringify(lib.slice(0, 30)));
+  } catch (err) {}
+  if (downloadFile) {
+    saveBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `${(PROJ_NAME || "LICH-project").replace(/[^a-z0-9_-]/gi, "_")}.lich`);
+  }
+}
+window.addEventListener("keydown", ev => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") {
+    ev.preventDefault(); const nm = prompt("Save Project (.lich) Name:", PROJ_NAME);
+    if (nm !== null) { PROJ_NAME = nm.trim() || PROJ_NAME; saveProjectToLibrary(true); }
+  }
+});
+function dlgProjects() {
+  let lib = []; try { lib = JSON.parse(localStorage.getItem("lich_projects_v2") || "[]"); } catch (e) {}
+  dlg("Projects (Recent First)", `<div class="row" style="margin-bottom:8px"><button class="bt n" id="proj-save-now">Save Current Project (.lich)</button><button class="bt" id="proj-open-disk">Open .lich File from Device…</button></div><div id="proj-list">${lib.length ? lib.map((p, idx) => `<div class="u-rrow"><span data-openp="${idx}" style="cursor:pointer;flex:1"><b>${esc(p.name)}</b> <small style="color:#555">(${p.pages ? p.pages.length : 1} page(s) · ${new Date(p.updatedAt).toLocaleString()})</small></span><span><button class="bt" data-mvup="${idx}" title="Move up">↑</button><button class="bt" data-mvdn="${idx}" title="Move down">↓</button><button class="bt p" data-delp="${idx}" title="Delete from list">✕</button></span></div>`).join("") : `<div class="hint">No saved projects yet. Press Ctrl+S to save your project (.lich).</div>`}</div>`, b => {
+    $("proj-save-now").onclick = () => { saveProjectToLibrary(true); closeDlg(); };
+    $("proj-open-disk").onclick = () => { closeDlg(); openProj(); };
+    b.onclick = ev => {
+      const openBtn = ev.target.closest("[data-openp]"); if (openBtn) { loadFullProjectPayload(lib[+openBtn.dataset.openp]); closeDlg(); return; }
+      const upBtn = ev.target.closest("[data-mvup]"); if (upBtn) { const i = +upBtn.dataset.mvup; if (i > 0) { [lib[i - 1], lib[i]] = [lib[i], lib[i - 1]]; localStorage.setItem("lich_projects_v2", JSON.stringify(lib)); dlgProjects(); } return; }
+      const dnBtn = ev.target.closest("[data-mvdn]"); if (dnBtn) { const i = +dnBtn.dataset.mvdn; if (i < lib.length - 1) { [lib[i + 1], lib[i]] = [lib[i], lib[i + 1]]; localStorage.setItem("lich_projects_v2", JSON.stringify(lib)); dlgProjects(); } return; }
+      const delBtn = ev.target.closest("[data-delp]"); if (delBtn) { lib.splice(+delBtn.dataset.delp, 1); localStorage.setItem("lich_projects_v2", JSON.stringify(lib)); dlgProjects(); }
+    };
+  });
+}
+let MULTI_SEL = new Set(), MARQ = null;
+$("page").addEventListener("pointerdown", ev => {
+  const slot = ev.target.closest(".inplace-up");
+  if (slot) { ev.stopPropagation(); const ob = ev.target.closest(".obj"); pickFile(u => { if (ob) { const o = byId(ob.dataset.id); if (o) replaceImg(o, u); } }); return; }
+  if (ev.target.closest(".obj")) return;
+  MULTI_SEL.clear(); const r = $("page").getBoundingClientRect();
+  MARQ = { sx: (ev.clientX - r.left) / Z, sy: (ev.clientY - r.top) / Z };
+  const mq = $("marquee"); mq.style.display = "block"; mq.style.left = MARQ.sx + "px"; mq.style.top = MARQ.sy + "px"; mq.style.width = "0px"; mq.style.height = "0px";
+});
+addEventListener("pointermove", ev => {
+  if (!MARQ) return; const r = $("page").getBoundingClientRect();
+  const cx = (ev.clientX - r.left) / Z, cy = (ev.clientY - r.top) / Z;
+  const x = Math.min(MARQ.sx, cx), y = Math.min(MARQ.sy, cy), w = Math.abs(cx - MARQ.sx), h = Math.abs(cy - MARQ.sy);
+  const mq = $("marquee"); mq.style.left = x + "px"; mq.style.top = y + "px"; mq.style.width = w + "px"; mq.style.height = h + "px"; MARQ.box = { x, y, w, h };
+});
+addEventListener("pointerup", () => {
+  if (!MARQ) return; $("marquee").style.display = "none";
+  if (MARQ.box && MARQ.box.w > 6 && MARQ.box.h > 6) {
+    const b = MARQ.box; MULTI_SEL.clear();
+    OBJ.forEach(o => { if (o.lock || o.hide || o.type === "shell") return; const ow = o.nw * o.k, oh = o.nh * o.k; if (o.x < b.x + b.w && o.x + ow > b.x && o.y < b.y + b.h && o.y + oh > b.y) MULTI_SEL.add(o.id); });
+    if (MULTI_SEL.size === 1) select([...MULTI_SEL][0]); else if (MULTI_SEL.size > 1) { SEL = [...MULTI_SEL][0]; drawSel(); drawProps(); }
+  }
+  MARQ = null;
+});
+function groupSelected() {
+  const ids = MULTI_SEL.size > 1 ? [...MULTI_SEL] : (SEL ? [SEL] : []);
+  if (ids.length < 2) { alert("Drag-select 2 or more objects on the page first to group them."); return; }
+  const items = OBJ.filter(o => ids.includes(o.id));
+  const minX = Math.min(...items.map(o => o.x)), minY = Math.min(...items.map(o => o.y));
+  const maxX = Math.max(...items.map(o => o.x + o.nw * o.k)), maxY = Math.max(...items.map(o => o.y + o.nh * o.k));
+  const gw = Math.max(10, maxX - minX), gh = Math.max(10, maxY - minY);
+  const childrenHtml = items.map(o => `<div class="grp-child" data-orig='${esc(JSON.stringify(o))}' style="position:absolute;left:${o.x - minX}px;top:${o.y - minY}px;width:${o.nw*o.k}px;height:${o.nh*o.k}px;transform:rotate(${o.rot||0}deg) scaleX(${o.flip?-1:1})"><div style="width:${o.nw}px;height:${o.nh}px;transform:scale(${o.k});transform-origin:0 0">${inner(o)}</div></div>`).join("");
+  OBJ = OBJ.filter(o => !ids.includes(o.id)); MULTI_SEL.clear();
+  addObj({ type: "group", name: "Group", x: minX, y: minY, nw: gw, nh: gh, k: 1, html: `<div style="position:absolute;inset:0;width:100%;height:100%">${childrenHtml}</div>` });
+}
+function ungroupSelected() {
+  const o = byId(SEL); if (!o || o.type !== "group") { alert("Select a grouped item first to ungroup."); return; }
+  const tmp = document.createElement("div"); tmp.innerHTML = o.html; const kids = QA(".grp-child", tmp);
+  OBJ = OBJ.filter(x => x.id !== o.id);
+  kids.forEach(kEl => {
+    const orig = JSON.parse(kEl.getAttribute("data-orig"));
+    const relX = parseFloat(kEl.style.left) || 0, relY = parseFloat(kEl.style.top) || 0;
+    orig.id = uid(); orig.x = Math.round(o.x + relX * o.k); orig.y = Math.round(o.y + relY * o.k); orig.k = orig.k * o.k; OBJ.push(orig);
+  });
+  SEL = null; renderPage(); drawSel(); drawProps(); push();
+}
+const TEXTURES = [["Clear Texture (None)", ""], ["Etching / Engraving", "url(#tex-etching)"], ["Molded Plastic", "url(#tex-plastic)"], ["Natural Stone / Granite", "url(#tex-stone)"], ["Hardwood Grain", "url(#tex-wood)"], ["Woven Canvas", "url(#tex-canvas)"], ["Brushed Metal", "url(#tex-metal)"]];
+function applyTexture(filterUrl) { const o = byId(SEL); if (!o) { alert("Select an object first to apply a texture."); return; } o.tex = filterUrl; upd(o); push(); }
+function drawRulers() {
+  const rh = $("ruler-h"), rv = $("ruler-v"), canv = $("canv"), pg = $("page"); if (!rh || !rv || !canv || !pg) return;
+  rh.width = rh.clientWidth; rh.height = 22; rv.width = 22; rv.height = rv.clientHeight;
+  const pr = pg.getBoundingClientRect(), cr = canv.getBoundingClientRect(), ox = pr.left - cr.left, oy = pr.top - cr.top;
+  const ch = rh.getContext("2d"); ch.clearRect(0, 0, rh.width, 22); ch.fillStyle = "#334155"; ch.font = "9px sans-serif";
+  const step = Z < 0.4 ? 200 : Z < 0.8 ? 100 : 50;
+  for (let p = -1000; p <= PG.w + 1000; p += step / 5) { const sx = ox + p * Z; if (sx < 0 || sx > rh.width) continue; const maj = Math.round(p) % step === 0; ch.fillRect(sx, maj ? 4 : 14, 1, maj ? 18 : 8); if (maj) ch.fillText(Math.round(p), sx + 3, 12); }
+  const cv = rv.getContext("2d"); cv.clearRect(0, 0, 22, rv.height); cv.fillStyle = "#334155"; cv.font = "9px sans-serif";
+  for (let p = -1000; p <= PG.h + 1000; p += step / 5) { const sy = oy + p * Z; if (sy < 0 || sy > rv.height) continue; const maj = Math.round(p) % step === 0; cv.fillRect(maj ? 4 : 14, sy, maj ? 18 : 8, 1); if (maj) { cv.save(); cv.translate(11, sy + 12); cv.rotate(-Math.PI / 2); cv.fillText(Math.round(p), 0, 0); cv.restore(); } }
+}
+$("canv").addEventListener("scroll", drawRulers);
+let IFILL = { on: false, x1: 0.15, y1: 0.2, x2: 0.85, y2: 0.8, c1: "#0b2a8a", c2: "#f5b800", drag: 0 };
+function toggleInteractiveFill() { const o = byId(SEL); if (!o) { alert("Select an object first to apply Interactive Fill."); return; } IFILL.on = !IFILL.on; updateInteractiveFillOverlay(); }
+function updateInteractiveFillOverlay() {
+  const box = $("hfill"), o = byId(SEL); if (!IFILL.on || !o) { if (box) box.style.display = "none"; return; }
+  box.style.display = "block"; const w = o.nw * o.k * Z, h = o.nh * o.k * Z, x0 = o.x * Z, y0 = o.y * Z;
+  const px1 = x0 + IFILL.x1 * w, py1 = y0 + IFILL.y1 * h, px2 = x0 + IFILL.x2 * w, py2 = y0 + IFILL.y2 * h;
+  $("hf-n1").style.left = px1 + "px"; $("hf-n1").style.top = py1 + "px"; $("hf-n2").style.left = px2 + "px"; $("hf-n2").style.top = py2 + "px";
+  const ln = $("hf-line"); ln.setAttribute("x1", px1); ln.setAttribute("y1", py1); ln.setAttribute("x2", px2); ln.setAttribute("y2", py2);
+  mutate(o, "fill", `linear-gradient(${Math.round(Math.atan2(py2 - py1, px2 - px1) * 180 / Math.PI + 90)}deg, ${IFILL.c1}, ${IFILL.c2})`);
+}
+$("hf-n1").onpointerdown = e => { e.stopPropagation(); IFILL.drag = 1; };
+$("hf-n2").onpointerdown = e => { e.stopPropagation(); IFILL.drag = 2; };
+addEventListener("pointermove", e => {
+  if (!IFILL.drag || !SEL) return; const o = byId(SEL), r = $("page").getBoundingClientRect();
+  const rx = Math.max(0, Math.min(1, ((e.clientX - r.left) / Z - o.x) / (o.nw * o.k))), ry = Math.max(0, Math.min(1, ((e.clientY - r.top) / Z - o.y) / (o.nh * o.k)));
+  if (IFILL.drag === 1) { IFILL.x1 = rx; IFILL.y1 = ry; } else { IFILL.x2 = rx; IFILL.y2 = ry; } updateInteractiveFillOverlay();
+});
+addEventListener("pointerup", () => { if (IFILL.drag) { IFILL.drag = 0; push(); } });
+async function pickColorEyedropper() {
+  if ("EyeDropper" in window) { try { const res = await new EyeDropper().open(); applyBar(res.sRGBHex); return; } catch (e) { return; } }
+  alert("Your browser does not support native EyeDropper. Use the custom color picker on the top bar.");
+}
+const ONLINE_SERVICES = [
+  ["— EXAMINATIONS & TESTING —", null],
+  ["Liberia WAEC Result Checker", "https://www.waecliberia.org"],
+  ["WAEC Private Candidate Registration", "https://registration.waecliberia.org"],
+  ["— GOVERNMENT & VISA APPLICATIONS —", null],
+  ["Executive Mansion Liberia (e-Mansion)", "https://www.emansion.gov.lr"],
+  ["Liberia Passport Online Registration", "https://www.mofa.gov.lr"],
+  ["Liberia National Police Clearance Application", "https://www.lnp.gov.lr"],
+  ["Liberia Revenue Authority (LRA) Portal", "https://www.lra.gov.lr"],
+  ["US Visa Application (DS-160 / CEAC)", "https://ceac.state.gov/genniv/"],
+  ["US Embassy Monrovia Visa Services", "https://lr.usembassy.gov/visas/"],
+  ["— UNIVERSITIES IN LIBERIA PORTALS —", null],
+  ["University of Liberia (UL) Portal", "https://ul.edu.lr"],
+  ["Cuttington University (CU) Portal", "https://cu.edu.lr"],
+  ["Stella Maris Polytechnic University Portal", "https://smpu.edu.lr"],
+  ["William V.S. Tubman University (TU) Portal", "https://tubmanu.edu.lr"],
+  ["African Methodist Episcopal University (AMEU)", "https://ameu.edu.lr"],
+  ["United Methodist University (UMU) Portal", "https://umu.edu.lr"],
+  ["BlueCrest University College Liberia", "https://bluecrest.edu.lr"],
+  ["Adventist University of West Africa (AUWA)", "https://auwa.edu.lr"],
+  ["Starz University Liberia Portal", "https://starzit.com"],
+  ["National Commission on Higher Education (NCHE)", "https://nche.gov.lr"]
+];
+renderPageTabs();
+drawRulers();
 
 </script></body></html>
