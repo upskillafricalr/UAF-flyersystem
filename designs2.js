@@ -2,19 +2,22 @@
    Every photo, logo and background picture is a placeholder the user uploads in place
    (double-click it on the page, or use the Placeholders tab). */
 (()=>{
-const mkH=w0=>{const K=1080/w0,s=n=>+(n*K).toFixed(1);
+let CNT={p:0,l:0,q:0};
+const mkH=(w0,d)=>{const K=1080/w0,s=n=>+(n*K).toFixed(1);let np=0,nl=0,nq=0;
  const R=(l,t,w,h,st="",inner="",c="")=>A(`left:${s(l)}px;top:${s(t)}px;width:${s(w)}px;height:${s(h)}px;min-height:${s(h)}px;${st}`,inner,c);
  const X=(l,t,w,st="",inner="",c="")=>A(`left:${s(l)}px;top:${s(t)}px;width:${s(w)}px;${st}`,inner,c);
  const F=(sz,wt=700,col="#111",fam="UAFSans",ex="")=>`font:${wt} ${s(sz)}px/1.12 ${fam};color:${col};${ex}`;
  const rd=r=>typeof r==="number"?s(r)+"px":r;
- /* photo placeholder: a picture frame the user fills in place */
- const P=(l,t,w,h,bgc="#d5dcec",ic="#98a6c8",rad=0,st="")=>R(l,t,w,h,st,bx(`inset:0;border-radius:${rd(rad)};background:${bgc};color:${ic}`,ph("")));
+ const up=k=>d&&d[k]||"";
+ /* photo placeholder: a picture frame the user fills in place (or from a form upload) */
+ const P=(l,t,w,h,bgc="#d5dcec",ic="#98a6c8",rad=0,st="")=>{const k=++np;CNT.p=Math.max(CNT.p,np);return R(l,t,w,h,st,bx(`inset:0;border-radius:${rd(rad)};background:${bgc};color:${ic}`,ph(up("pic"+k))))};
  /* logo placeholder */
- const LG=(l,t,w,h,col="#18a328",bg="transparent",st="")=>R(l,t,w,h,st,bx(`inset:0;background:${bg};color:${col}`,LGI,"lgp"));
- return{s,R,X,F,P,LG,rd}};
+ const LG=(l,t,w,h,col="#18a328",bg="transparent",st="")=>{const k=++nl;CNT.l=Math.max(CNT.l,nl);const q=up("logo"+k);return R(l,t,w,h,st,bx(`inset:0;background:${bg};color:${col}`,q?`<img class="im" src="${q}">`:LGI,"lgp"))};
+ /* QR code placeholder */
+ const QR=(l,t,w,h,col="#111",bg="#fff",st="")=>{const k=++nq;CNT.q=Math.max(CNT.q,nq);const q=up("qr"+k);return R(l,t,w,h,st,bx(`inset:0;background:${bg};color:${col}`,q?`<img class="im" src="${q}">`:QRI,"lgp"))};
+ return{s,R,X,F,P,LG,QR,rd}};
 const LGI='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path d="M50 8l36 12v26c0 24-16 40-36 48C30 86 14 70 14 46V20z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 34v30M35 49h30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>';
 const QRI='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><g fill="currentColor"><path d="M4 4h30v30H4zM10 10v18h18V10zM66 4h30v30H66zM72 10v18h18V10zM4 66h30v30H4zM10 72v18h18V72z"/><path d="M14 14h10v10H14zM76 14h10v10H76zM14 76h10v10H14zM42 6h8v8h-8zM54 14h8v8h-8zM42 22h8v8h-8zM42 42h8v8h-8zM58 42h8v8h-8zM74 42h8v8h-8zM90 42h6v8h-6zM6 42h8v8H6zM22 42h8v8h-8zM42 58h8v8h-8zM66 58h8v8h-8zM82 58h8v8h-8zM42 74h8v8h-8zM58 74h8v8h-8zM74 74h8v8h-8zM90 74h6v8h-6zM50 90h8v6h-8zM66 90h8v6h-8z"/></g></svg>';
-const QR=(l,t,w,h,col="#111",bg="#fff",st="")=>{const{R}=mkH(736);return R(l,t,w,h,st,bx(`inset:0;background:${bg};color:${col}`,QRI,"lgp"))};
 const fld=(k,l,d,t="text")=>[k,l,t,d];
 const BASE={lg:"none",ft:"none"};
 const NOPAD=(cls,body)=>wrap(cls,body,"",1);
@@ -29,7 +32,7 @@ dz1:{...BASE,name:"School admission (green)",w:1080,h:1570,f:[
  fld("c1","Class 1","NURSERY"),fld("c2","Class 2","PRIMARY"),fld("c3","Class 3","SECONDARY"),
  fld("more","More information (title)","FOR MORE INFORMATION"),fld("phones","Phone numbers","0800 000 0000, 0800 000 0001, 0800 000 0002","area"),
  fld("motto","Motto","...for Moral And Academic Excellence")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const chip=(c,bg,fc)=>`<div style="flex:1;background:${bg};color:${fc};text-align:center;line-height:${s(26)}px;font:800 ${s(10.5)}px/${s(26)}px UAFSans">${c}</div>`;
   const frame=(l,t,w,h,rot,bc,bw)=>R(l,t,w,h,`transform:rotate(${rot}deg);background:#fff;border:${s(bw)}px solid ${bc};box-shadow:0 ${s(5)}px ${s(12)}px #0005`,bx("inset:0;background:#cfd9c4;color:#8aa07c",ph("")));
   const pin=(x,y)=>R(x-17,y-17,34,34,"border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7b7b,#d3141b 70%);box-shadow:0 4px 8px #0006");
@@ -59,7 +62,7 @@ dz2:{...BASE,name:"Nursery admission + vacancy (blue)",w:1080,h:1080,f:[
  fld("enrol","Enrol line","Enrol your Child for quality and sound education!"),
  fld("vac","Vacancy tag","VACANCY"),fld("need","Vacancy text","Qualified Teachers and Helpers are needed urgently.","area"),
  fld("apply","Apply line","Apply within or call one of the telephone numbers below","area"),fld("tel","Phone numbers","0800 000 0000 | 0800 000 0001 | 0800 000 0002")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   const cell=(l,t,bg,txt)=>R(l,t,168,32,`background:${bg};display:flex;align-items:center;justify-content:center;${F(12.5,800,"#fff")}`,e(txt));
   return NOPAD("dz2",
   R(0,468,736,300,"background:#0b2ba3;border-radius:230px 0 0 0")
@@ -86,7 +89,7 @@ dz3:{...BASE,name:"Students forum (maroon + orange)",w:1080,h:1156,f:[
  fld("b","Highlights (one per line)","Meet the team\nGet answers to your questions\nConnect with fellow freshers\nGuidance on academic studies & activities","area"),
  fld("dm","Orange title","DON’T MISS THIS OPPORTUNITY TO"),fld("pts","Orange points (one per line)","- Interact with the team and fellow students\n- Address any concerns or questions you may have\n- Get valuable insights into academic and campus life","area"),
  fld("date","Date","SUNDAY, 28TH\nJULY, 2024","area"),fld("time","Time","6:00PM"),fld("join","Join line","Join us online"),fld("link","Link","https://meet.example.com/abc-defg-hij")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   return NOPAD("dz3",
   LG(208,54,52,58,"#7a6a3a")+LG(266,54,52,58,"#4a1a5a")
  +X(326,62,380,F(26,800,"#4a1a5a","UAFSerif","letter-spacing:.5px"),e(d.org))
@@ -114,7 +117,7 @@ dz4:{...BASE,name:"Conference (white + blue)",w:1080,h:1080,f:[
  fld("scan","Scan label","SCAN TO REGISTER"),fld("url","Short link","https://bit.ly/xxxxxxx"),
  fld("time","Time","10 AM"),fld("date","Date","July 20, 2024"),fld("venue","Venue","Hotel name, City."),
  fld("ig","Handle","@yourhandle"),fld("mail","Email","info@yourcompany.com"),fld("web","Website","www.yourcompany.com")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const ico=(l,t,svg)=>R(l,t,30,30,"",`<svg viewBox="0 0 24 24" style="width:100%;height:100%" fill="none" stroke="#f08a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`);
   const mini=(l,t,svg)=>R(l,t,15,15,"",`<svg viewBox="0 0 24 24" style="width:100%;height:100%" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`);
   const th=d.theme.replace(/\b([A-Z]{3,})\b/g,'<b style="color:#f08a1c">$1</b>');
@@ -147,7 +150,7 @@ dz5:{...BASE,name:"Admission open (blue + yellow)",w:1080,h:1350,f:[
  fld("c5","Course 5","PGD in Course Name Five"),fld("c6","Course 6","PGD in Course Name Six"),fld("c7","Course 7","PGD in Course Name Seven, with a longer title"),fld("c8","Course 8","PGD in Course Name Eight, with a longer title"),
  fld("enrol","Button","Enrol Now"),fld("who","Who can apply (title)","Who can apply"),fld("w1","Applicants 1","Applicant group one (ABC)"),fld("w2","Applicants 2","Applicant group two (XYZ)"),
  fld("tel","Phone numbers","0800 000 0000 | 0800 000 0001\n0800 000 0002","area"),fld("web","Website","www.yourinstitute.edu"),fld("dl1","Deadline label","Deadline is"),fld("dl2","Deadline date","15th Sept. 2025")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const cell=t=>`<div style="border-left:${s(3)}px solid #f7c400;padding:${s(2)}px 0 ${s(10)}px ${s(9)}px;margin:0 ${s(8)}px ${s(12)}px 0;border-bottom:${s(1)}px solid #5b5a47;min-height:${s(52)}px">${e(t)}</div>`;
   return NOPAD("dz5",
   R(0,760,736,170,"background:#f7c400")
@@ -181,7 +184,7 @@ dz6:{...BASE,name:"Positions open (blue + white)",w:1080,h:1262,f:[
  fld("op","Opens label","APPLICATION OPENS"),fld("opd","Opens date","SATURDAY, 20TH. SEPT. 2025"),fld("dl","Deadline label","DEADLINE"),fld("dld","Deadline date","TUESDAY, 23RD. SEPT. 2025"),
  fld("note","Notice","Notice: Late applications will not be reviewed or accepted, therefore apply or fill the forms early.","area"),
  fld("sc","Scan title","SCAN TO APPLY"),fld("or","Or","OR"),fld("fill","Pill","FILL THE GOOGLE FORMS"),fld("link","Link","https://forms.example.com/xxxxxxxx")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const lab=(l,t,w,bg,txt,sz=10)=>R(l,t,w,23,`background:${bg};display:flex;align-items:center;justify-content:center;${F(sz,800,"#fff")}`,e(txt));
   const ck=t=>t.split("\n").map(x=>"✔&nbsp; "+e(x)).join("<br>");
   return NOPAD("dz6",
@@ -214,7 +217,7 @@ dz7:{...BASE,name:"Donation details (dark blue)",w:1080,h:1080,f:[
  fld("brand","Brand name","YOUR BRAND"),fld("h1","Headline 1","CHANGING LIVES"),fld("h2","Headline 2","BUILDING FUTURES!"),fld("sub","Message","Kindly help us by sending in your donations via"),
  fld("m1","Mobile money 1","0800000000"),fld("n1","Name 1","Account Holder Name"),fld("m2","Mobile money 2","0800000001"),fld("n2","Name 2","Account Holder Name"),
  fld("bank","Bank name","YOUR BANK"),fld("an","Account label","Account number :"),fld("ac","Account number","0000000000"),fld("n3","Name 3","Account Holder Name")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const word=(t,c1)=>{const w=t.split(" ");return e(w[0])+(w[1]?` <span style="color:${c1}">${e(w.slice(1).join(" "))}</span>`:"")};
   return NOPAD("dz7",
   R(88,127,562,432,"border:2px solid #2c78d6;border-radius:26px")
@@ -236,7 +239,7 @@ dz8:{...BASE,name:"Product promo (boots, blue)",w:1080,h:1350,f:[
  fld("h","Headline","Every Goal\nBegins With\nthe Right Boots","area"),fld("sub","Message","Maximum grip. Superior comfort. Unstoppable confidence.","area"),
  fld("disc","Discount","30%"),fld("disc2","Discount word","Discount"),fld("on","Offer line","On every pair available"),
  fld("fb","Social page","Your\nPage","area"),fld("tel","Phone numbers","+000 800 000 0010\n+000 803 000 0011","area"),fld("mail","Email","yourbrand@\ngmail.com","area")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const ico=(l,t,svg)=>R(l,t,28,28,"",`<svg viewBox="0 0 24 24" style="width:100%;height:100%;fill:#fff">${svg}</svg>`);
   return NOPAD("dz8",
   R(505,0,231,150,"",'<svg viewBox="0 0 231 150" style="width:100%;height:100%" fill="none" stroke="#b9b1f0" stroke-width="10" stroke-linecap="round"><path d="M12 0C22 62 72 84 122 62 162 46 134 8 102 26 70 42 112 112 228 122"/></svg>')
@@ -265,7 +268,7 @@ dz9:{...BASE,name:"Event with five guests",w:1080,h:1234,f:[
  fld("date","Date","FRI.\n22ND\nAUG","area"),fld("year","Year","2026"),fld("big","Big word","OMEGA"),fld("t2","Event name","PRAISE NIGHT"),
  fld("time","Time","9PM"),fld("prompt","Time tag","PROMPT"),fld("dub","Dubbed tag","DUBBED"),fld("theme","Theme","AS DAVID DANCED"),
  fld("venue","Venue","CHURCH AUDITORIUM\nSTREET NAME,\nTOWN.","area"),fld("enq","Enquiries line","FOR ENQUIRIES CALL OR WHATSAPP"),fld("tel","Phone","0800 000 0000"),fld("tag","Tagline","A NIGHT OF WONDERS")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   const COL=["#f7e51c","#33b5e8","#e8252b","#9a3fd6","#f8a31a"],TX=["#222","#222","#fff","#fff","#222"],G=[d.p1,d.p2,d.p3,d.p4,d.p5];
   const panel=i=>R(i*147.2,0,147.2,400,`background:radial-gradient(circle at 50% 36%,#ffffffaa,transparent 62%),${COL[i]}`,
     `<div style="position:absolute;left:0;right:0;top:${s(8)}px;text-align:center;${F(11,800,TX[i],"UAFSans","line-height:1.1")}">${br(G[i])}</div>`
@@ -295,7 +298,7 @@ dz9:{...BASE,name:"Event with five guests",w:1080,h:1234,f:[
 dz10:{...BASE,name:"Quote: yellow speech bubble",w:1080,h:1187,f:[
  fld("church","Host name","YOUR CHURCH NAME"),fld("ghost","Big faint words","THE GLORY\nOF GOD","area"),
  fld("quote","Quotation","Isaiah 40:5: “the glory of the Lord shall be revealed, and all flesh shall see it together, for the mouth of the Lord has spoken”","area"),fld("by","Name","Rev. First Name Surname")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(736);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(736,d);
   return NOPAD("dz10",
   X(22,28,700,F(158,900,"#ffffff66","UAFSans","line-height:.92;letter-spacing:-6px"),br(d.ghost))
  +LG(331,8,28,28,"#555")+X(362,12,120,F(7,700,"#444","UAFSans","line-height:1.1"),e(d.church))
@@ -308,7 +311,7 @@ dz10:{...BASE,name:"Quote: yellow speech bubble",w:1080,h:1187,f:[
 
 /* 11 ---- quote card, diagonal dark + white */
 dz11:{...BASE,name:"Quote card (diagonal)",w:1080,h:1167,f:[fld("title","Title","QUOTE"),fld("body","Quotation","Type your quote here. Replace this sample text with your own words, and keep it short and clear.","area"),fld("by","Author","AUTHOR NAME")],
- r:d=>{const{s,R,X,F}=mkH(735);
+ r:d=>{const{s,R,X,F,QR}=mkH(735,d);
   const QO='<svg viewBox="0 0 90 62" style="width:100%;height:100%"><path d="M0 0h38v30L20 62H0zM50 0h38v30L70 62H50z" fill="currentColor"/></svg>';
   return NOPAD("dz11",
   R(62,62,611,612,`background:#3f3f42;border-radius:${s(18)}px;overflow:hidden;box-shadow:0 ${s(14)}px ${s(30)}px #0008`,`<div style="position:absolute;inset:0;background:linear-gradient(#fff,#f4f4f4);clip-path:polygon(0 11%,100% 52%,100% 100%,0 100%)"></div>`)
@@ -320,7 +323,7 @@ dz11:{...BASE,name:"Quote card (diagonal)",w:1080,h:1167,f:[fld("title","Title",
 
 /* 12 ---- fact card */
 dz12:{...BASE,name:"Fact card (white paper)",w:1080,h:1080,f:[fld("title","Title","FACT"),fld("body","Text","Type your fact here. Replace this sample text with your own words.","area")],
- r:d=>{const{s,R,X,F}=mkH(736);
+ r:d=>{const{s,R,X,F,QR}=mkH(736,d);
   const QO='<svg viewBox="0 0 90 62" style="width:100%;height:100%"><path d="M0 0h38v30L20 62H0zM50 0h38v30L70 62H50z" fill="currentColor"/></svg>';
   return NOPAD("dz12",
   R(210,60,560,560,"background:linear-gradient(135deg,#fff 0 60%,#f1f1f1);transform:rotate(45deg);box-shadow:-14px -14px 30px #00000026")
@@ -335,7 +338,7 @@ dz13:{...BASE,name:"Charity poster (green + brown)",w:1080,h:1528,f:[
  fld("h1","Headline","CHARITY\nGOODNESS\nWILL SAVE\nTHE WORLD!","area"),fld("h2","Right headline","HELP WE BRING\nGOODNESS ALL\nOVER THE WORLD.","area"),fld("h2s","Right text","To be informed about the details, register on our website now.","area"),
  fld("big","Big word","Help"),fld("desc","Description","Charity, non-profit organization established to help those in need. Buildings such as fountains, schools and hospitals built by a charity or by philanthropists.","area"),
  fld("addr","Address","Street name, Town, Country"),fld("web","Website","www.yourwebsite.org"),fld("brand","Brand","BRAND"),fld("sub","Brand line","WORLD CHARITY")],
- r:d=>{const{s,R,X,F,P,LG}=mkH(636);
+ r:d=>{const{s,R,X,F,P,LG,QR}=mkH(636,d);
   return NOPAD("dz13",
   R(-90,372,820,430,"background:#8a4a42;border-radius:50%;transform:rotate(-5deg)")
  +R(-80,676,800,300,"background:#f1ede4;border-radius:50% 50% 0 0 / 22% 22% 0 0;transform:rotate(-3deg)")
@@ -359,7 +362,7 @@ dz14:{...BASE,name:"New week (photo + blue)",w:1080,h:1365,f:[
  fld("script","Script word","It’s a"),fld("w1","Big word 1","new"),fld("w2","Big word 2","week"),fld("sub","Message","Let’s bring you closer to your real estate dreams","area"),
  fld("pri","Card title","We prioritize"),fld("p","Card list (one per line)","Integrity\nClient Satisfaction\nAdaptability\nProfessionalism","area"),
  fld("web","Website","http://www.yourcompany.com"),fld("soc","Social handle","@yourcompany"),fld("addr","Address","Suite 00, Plaza name, Town, City"),fld("mail","Email","yourcompany@gmail.com")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   return NOPAD("dz14",
   R(0,0,736,930,"overflow:hidden",bx("inset:0;background:#c7a995;color:#a98a77",ph(""))+'<div style="position:absolute;inset:0;background:linear-gradient(#0b3fa800 50%,#0b3fa8e0 80%,#0b3fa8)"></div>')
  +X(155,532,200,F(42,400,"#f5e34a","UAFSerif","font-style:italic;transform:rotate(-8deg);transform-origin:0 100%"),e(d.script))
@@ -375,7 +378,7 @@ dz14:{...BASE,name:"New week (photo + blue)",w:1080,h:1365,f:[
 dz15:{...BASE,name:"Hello Monday (green + peach)",w:1080,h:1350,f:[
  fld("hello","Greeting","Hello"),fld("m1","Day (part 1)","MON"),fld("m2","Day (part 2)","DAY"),fld("quote","Quote","“Every Monday, you get to TRY AGAIN”","area"),
  fld("note","Note","Don’t Forget To SMILE While You’re At It....","area"),fld("ig","Handle","@yourhandle"),fld("tel","Phone","0800 000 0000")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   return NOPAD("dz15",
   R(446,0,290,920,"background:#f9dcc0;clip-path:polygon(0 0,64% 0,64% 66%,100% 100%,0 100%)")
  +P(165,278,410,642,"#2f7a69","#68a998",`${s(205)}px ${s(205)}px 0 0`)
@@ -389,7 +392,7 @@ dz15:{...BASE,name:"Hello Monday (green + peach)",w:1080,h:1350,f:[
 /* 16 ---- birthday, cut-out portrait */
 dz16:{...BASE,name:"Birthday (portrait + red)",w:1080,h:1541,f:[
  fld("tl","Top strip text","HAPPY BIRTHDAY NAME SURNAME"),fld("name","Name","Name"),fld("sur","Surname","SURNAME"),fld("greet","Greeting","Happy\nbirthday","area"),fld("plus","Small tag","PLUS ONE")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   const blob=(l,t,w,h,c,rot)=>R(l,t,w,h,`background:${c};filter:blur(${s(7)}px);border-radius:${s(24)}px;transform:rotate(${rot}deg)`);
   return NOPAD("dz16",
   blob(40,205,110,46,"#e8337f66",-24)+blob(-20,430,100,70,"#f2c31c88",-10)+blob(560,226,64,96,"#7e57d366",18)+blob(572,520,70,40,"#e8337f66",-12)+blob(36,668,76,30,"#f2428866",10)+blob(428,26,50,82,"#3aa0e866",16)+blob(10,40,60,60,"#f2c31c66",0)
@@ -405,7 +408,7 @@ dz16:{...BASE,name:"Birthday (portrait + red)",w:1080,h:1541,f:[
 
 /* 17 ---- birthday one, purple */
 dz17:{...BASE,name:"Birthday “1” (purple)",w:1080,h:1080,f:[fld("hap","Small word","HAPPY"),fld("bd","Script word","Birthday"),fld("name","Name","FIRSTNAME\nSURNAME","area")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   return NOPAD("dz17",
   R(78,84,262,530,"background:linear-gradient(#6a1f9a,#a3157c);clip-path:polygon(48% 0,100% 0,100% 100%,22.5% 100%,22.5% 29%,0 29%,0 22%)")
  +P(404,40,216,236,"#ddd","#bbb",0,"opacity:.2;filter:grayscale(1)")
@@ -422,7 +425,7 @@ dz17:{...BASE,name:"Birthday “1” (purple)",w:1080,h:1080,f:[fld("hap","Small
 /* 18 ---- birthday +1, colourful */
 dz18:{...BASE,name:"Birthday +1 (colourful)",w:1080,h:1350,f:[
  fld("hb","Top line","HAPPY BIRTHDAY"),fld("name","Name","GIDEON"),fld("is","Small word","is"),fld("age","Age","+1"),fld("d","Date","FEB\n8TH","area"),fld("f","Side message","MUM &DAD\nLOVE YOU","area")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   const pal=["#a2cc3a","#ee1f77","#f5ae1b","#f5ae1b","#17b3c5","#f5ae1b","#ee1f77"];
   const nm=[...d.name].map((c,i)=>`<span style="color:${pal[i%pal.length]}">${e(c)}</span>`).join("");
   const petal=(l,t,c,rot)=>R(l,t,150,230,`background:${c};border-radius:${s(46)}px;transform:rotate(${rot}deg)`);
@@ -437,7 +440,7 @@ dz18:{...BASE,name:"Birthday +1 (colourful)",w:1080,h:1350,f:[
 /* 19 ---- birthday, framed Birth Day */
 dz19:{...BASE,name:"Birthday “Birth Day” (teal frame)",w:1080,h:1296,f:[
  fld("wish","Top line","WISHING YOU A HAPPY"),fld("w1","Big word 1","Birth"),fld("w2","Big word 2","Day"),fld("age","Age tag","+1"),fld("date","Date tag","Nov 28th"),fld("name","Name card","Celebrant\nName","area")],
- r:d=>{const{s,R,X,F,P}=mkH(736);
+ r:d=>{const{s,R,X,F,P,QR}=mkH(736,d);
   return NOPAD("dz19",
   R(0,0,736,883,"border:14px solid #0f6288")
  +X(0,80,736,F(15,500,"#0f6288","UAFSans","letter-spacing:.3em;text-align:center"),e(d.wish))
@@ -451,4 +454,10 @@ dz19:{...BASE,name:"Birthday “Birth Day” (teal frame)",w:1080,h:1296,f:[
 
 });
 
+/* every new design gets upload fields for its photo / logo / QR placeholders (used by Quick forms) */
+Object.keys(T).filter(k=>/^dz\d+$/.test(k)).forEach(k=>{const t=T[k],keep=D;D={lg:"none",ft:"none",bg:"",nh:1};CNT={p:0,l:0,q:0};
+ try{t.r(Object.fromEntries(t.f.map(x=>[x[0],x[3]])))}catch(x){}D=keep;
+ for(let i=1;i<=CNT.p;i++)t.f.push(["pic"+i,"Photo "+i+" (upload)","file",""]);
+ for(let i=1;i<=CNT.l;i++)t.f.push(["logo"+i,"Logo "+i+" (upload)","file",""]);
+ for(let i=1;i<=CNT.q;i++)t.f.push(["qr"+i,"QR code "+i+" (upload)","file",""])});
 })();

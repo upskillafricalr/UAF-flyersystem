@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>LICH DESIGNERS</title><meta name="theme-color" content="#e5252a">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LICH DESIGNERS">
 <style>@font-face{font-family:UAFSans;src:url(sans.woff) format("woff");font-weight:100 900;font-style:normal}
 @font-face{font-family:UAFSans;src:url(sansi.woff) format("woff");font-weight:100 900;font-style:italic}
@@ -179,13 +179,36 @@
 .cnd{display:inline-block;transform:scaleX(.76);transform-origin:0 0;white-space:nowrap}.cnd.c{transform-origin:50% 0}
 .lgp .im{object-fit:contain!important}
 .icn svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#0b2a8a;fill:#fff}
+/* ===== greetings & promo collection ===== */
+.cx1,.cx2{background:#f4f4f6}.cx3{background:#000}.cx4,.cx5,.cx6,.cx7,.cx8{background:#fff}.cx9{background:radial-gradient(circle at 78% 0%,#c8321a,#3a0d08 45%,#000)}
+.cx10{background:linear-gradient(90deg,#c9202c,#f4efee 50%,#1b3a9a)}.cx11{background:radial-gradient(circle at 85% 100%,#d4231a,#5a1414 55%,#2d0c0c)}
+.cx12{background:#0b1426}.cx13{background:#0e1060}.cx14,.cx15{background:#fff}.cx16{background:radial-gradient(circle at 30% 20%,#fff,#e6e6e6)}
+.cx17{background:#fff}.cx18{background:#f5f5f6}.cx19{background:radial-gradient(circle at 0 0,#f9b998,#fff 42%)}.cx20{background:#0b0f4a}
+/* ===== birthday collection (designs3.js) ===== */
+.bq1,.bq6,.bq12,.bq17{background:#fff}.bq2{background:linear-gradient(160deg,#7a1620,#5c0e18)}.bq3{background:#f3f0f8}
+.bq4{background:linear-gradient(#bfeaf0,#8fd0d8 55%,#0c4b54)}.bq5{background:#3a1a22}.bq7{background:#f4f4f6}
+.bq8{background:radial-gradient(circle at 50% 30%,#1c3cd0,#0a1c8c 60%,#06115e)}.bq9{background:#3c0b09}
+.bq10{background:radial-gradient(circle at 50% 38%,#fff,#fde7d2 55%,#f7b98a)}.bq11{background:#2a0510}.bq13{background:#c61c24}
+.bq14{background:linear-gradient(#7cc9c6,#c9e8e0 38%,#5ab08a 70%,#0f8e78)}.bq15{background:linear-gradient(#cfe0d8,#e8e3c4 45%,#59b84a)}
+.bq16{background:#1c1c1a}.bq18{background:#2a0c08}.bq19{background:radial-gradient(circle at 30% 20%,#5a3210,#1a0d05 60%,#0c0602)}
+.bq20{background:linear-gradient(120deg,#6a3a0c,#1a1008 50%,#0a0e28)}
+#pe{position:fixed;inset:0;background:#171a21f5;z-index:95;display:flex;flex-direction:column;color:#fff;font:13px Poppins,sans-serif}
+#pe .pe-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;background:#232733}#pe .pe-g{display:flex;gap:4px;align-items:center}#pe label{display:flex;gap:5px;align-items:center;font-size:12px}
+#pe button{background:#2f3547;color:#fff;border:1px solid #4a526b;border-radius:5px;padding:5px 10px;cursor:pointer;font:inherit}#pe button:hover{background:#3b4460}#pe button.on{background:#0b2a8a;border-color:#6f8cff}#pe button.pe-r{background:#e8283a;border-color:#ff6a78}#pe button.pe-ok{background:#1ea35a;border-color:#52d58b}
+#pe .pe-hint{padding:4px 10px;color:#aab;font-size:12px}#pe .pe-st{flex:1;overflow:auto;display:flex;padding:12px}#pe .pe-cw{position:relative;margin:auto;background:conic-gradient(#bbb 25%,#fff 0 50%,#bbb 0 75%,#fff 0) 0 0/20px 20px;touch-action:none;line-height:0}
+#pe .pe-cw canvas{display:block}#pe #pe-o{position:absolute;left:0;top:0;cursor:crosshair}#pe input[type=color]{width:34px;height:28px;padding:0;border:0;background:none}
+/* ===== shape tool ===== */
+#ne{position:absolute;pointer-events:none;z-index:5}#ne svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#ne .nd{position:absolute;width:var(--nz);height:var(--nz);margin:calc(var(--nz)/-2) 0 0 calc(var(--nz)/-2);background:#fff;border:calc(var(--nz)/6) solid #0b2a8a;box-sizing:border-box;pointer-events:auto;cursor:crosshair;touch-action:none}
+#ne .nd.sm{border-radius:50%}#ne .nd.on{background:#e8283a;border-color:#fff;box-shadow:0 0 0 calc(var(--nz)/10) #e8283a}
+#ne .hd{position:absolute;width:calc(var(--nz)*.8);height:calc(var(--nz)*.8);margin:calc(var(--nz)/-.4*.2) 0 0 calc(var(--nz)/-.4*.2);margin:calc(var(--nz)*-.4) 0 0 calc(var(--nz)*-.4);border-radius:50%;background:#fff;border:calc(var(--nz)/7) solid #e8283a;box-sizing:border-box;pointer-events:auto;cursor:pointer;touch-action:none}
 /* ===== v2: selection handle, marquee, pages, projects, print ===== */
 #sel i[data-h=mv]{left:50%;top:50%;width:calc(var(--hz,12px)*2.6);height:calc(var(--hz,12px)*2.6);margin:calc(var(--hz,12px)*-1.3) 0 0 calc(var(--hz,12px)*-1.3);border-radius:50%;background:var(--red);border:var(--bw,2px) solid #fff;cursor:move;display:flex;align-items:center;justify-content:center;color:#fff;font:700 calc(var(--hz,12px)*1.7)/1 Arial,sans-serif;box-shadow:0 0 0 1px #0007;user-select:none;touch-action:none}
 #mq{position:absolute;border:1px dashed #0b2a8a;background:#0b2a8a22;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:46px;transform:translateX(-50%);background:#101828;color:#fff;padding:8px 16px;border-radius:20px;z-index:90;display:none;font-size:12px;max-width:90vw;text-align:center;box-shadow:0 4px 14px #0006}
 .sbar{overflow-x:auto;white-space:nowrap}.sbar>*{flex:none}body.ph #sb-info{display:none}
 .pgc{display:flex;gap:3px;align-items:center}.sbb{border:1px solid var(--ln);background:#fff;border-radius:3px;cursor:pointer;font:inherit;padding:1px 7px;color:#222}.sbb:hover{background:#dfe6fb}.sbb.add{background:var(--navy);color:#fff;border-color:var(--navy)}.sbb:disabled{opacity:.4;cursor:default}
-.pj{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #ccc;border-radius:6px;padding:6px;cursor:pointer}.pj:hover{border-color:var(--red)}.pj img,.pj .pjt{width:54px;height:54px;object-fit:cover;background:#e3e6ee;border-radius:4px;flex:none}.pj b{display:block;color:var(--navy)}.pj small{color:var(--mut)}.pj .x{margin-left:auto;flex:none}.pj.cur{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.pj{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #ccc;border-radius:6px;padding:6px;cursor:pointer}.pj:hover{border-color:var(--red)}.pj img,.pj .pjt{width:54px;height:54px;object-fit:cover;background:#e3e6ee;border-radius:4px;flex:none}.pj b{display:block;color:var(--navy)}.pj small{color:var(--mut)}.pj .grip{cursor:grab;color:#889;font-size:18px;flex:none}.pj .pjn{min-width:0;flex:1}.pj .pjb{display:flex;gap:3px;margin-left:auto;flex:none}.pj .pjb .bt{padding:3px 8px}.pj.over{border-color:var(--red);box-shadow:0 -3px 0 var(--red)}.menu a{display:block;padding:6px 14px;color:#222;text-decoration:none}.menu a:hover{background:#dfe6fb}.menu .mh{padding:6px 14px 3px;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}.pj.cur{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
 @media print{.mbar,.cbar,.tbox,.lp,.sbar,.menu,.dlg,#toast,#selw{display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}.work{display:block!important}.canv{overflow:visible!important;padding:0!important;background:#fff!important;display:block!important}.sizer{width:auto!important;height:auto!important;margin:0!important}#page{position:relative!important;transform:none!important;box-shadow:none!important}}
 </style>
 <style>:root{--navy:#0b2a8a;--red:#e5252a;--gold:#f5b800;--ink:#101828;--pn:#ececec;--ln:#b9b9b9;--mut:#555}
@@ -217,7 +240,7 @@ body{font-family:UAFPop,Arial,sans-serif;font-size:12px;color:#222;background:#d
 .row{display:flex;gap:4px;flex-wrap:wrap}.row .bt{flex:1;min-width:56px}
 .canv{flex:1;overflow:auto;background:#7b7b7b;display:flex;padding:14px;min-width:0;min-height:0}
 .sizer{margin:auto;position:relative;flex:none}
-#page{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 14px #000a;overflow:hidden;background:#fff;touch-action:none}
+#page{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 1px #0008,0 0 14px #000a;overflow:visible;background:#fff;touch-action:none}
 #selw{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
 #sel{position:absolute;outline:var(--bw,2px) dashed var(--red);display:none}
 #sel i{position:absolute;width:var(--hz,12px);height:var(--hz,12px);background:#fff;border:var(--bw,2px) solid var(--red);pointer-events:auto;touch-action:none}
@@ -253,12 +276,12 @@ body.ph .lp{width:100%;max-height:46vh;border-right:0;border-top:1px solid var(-
 body.ph .mb{padding:7px 8px}body.ph .sbar .opt{display:none}
 .tf{font-family:UAFSans,Arial,sans-serif}
 </style>
-<style id="pgs"></style></head><body class="pc">
+<link rel="stylesheet" href="fonts2.css"><script src="fonts2.js"></script><style id="pgs"></style></head><body class="pc">
 <div class="mbar"><img src="icon-192.png" alt="LICH"><b>LICH DESIGNERS</b>
-<button class="mb" data-m="file">File</button><button class="mb" data-m="proj">Projects</button><button class="mb" data-m="edit">Edit</button><button class="mb" data-m="insert">Insert</button><button class="mb" data-m="designs">Designs</button><button class="mb" data-m="page">Page Setup</button><button class="mb" data-m="reel">Reel It</button><button class="mb" data-m="bg">Backgrounds</button><button class="mb" data-m="dl">Export ▾</button><button class="mb" id="print">Print</button><button class="mb" data-m="set">Settings</button><button class="mb" id="inst" style="display:none;color:#e5252a;font-weight:700">Install</button></div>
+<button class="mb" data-m="file">File</button><button class="mb" data-m="proj">Projects</button><button class="mb" data-m="edit">Edit</button><button class="mb" data-m="insert">Insert</button><button class="mb" data-m="designs">Designs</button><button class="mb" data-m="page">Page Setup</button><button class="mb" data-m="reel">Reel It</button><button class="mb" data-m="bg">Backgrounds</button><button class="mb" data-m="dl">Export ▾</button><button class="mb" id="print">Print</button><button class="mb" data-m="online">Online Services ▾</button><button class="mb" data-m="upd" title="Get the newest version of the app (needs internet)">Update</button><button class="mb" data-m="set">Settings</button><button class="mb" id="inst" style="display:none;color:#e5252a;font-weight:700">Install</button></div>
 <div class="cbar" id="cbar"></div>
 <div class="work"><div class="tbox" id="tbox"></div>
-<div class="lp"><div class="tabs"><button data-t="opt" class="on">Tool Options</button><button data-t="ph">Placeholders</button><button data-t="ly">Layers</button></div><div class="lpc"><div id="props"></div><div id="ph" style="display:none"></div><div id="layers" style="display:none"></div></div></div>
+<div class="lp"><div class="tabs"><button data-t="opt" class="on">Tool Options</button><button data-t="ph">Placeholders</button><button data-t="ly">Objects</button></div><div class="lpc"><div id="props"></div><div id="ph" style="display:none"></div><div id="layers" style="display:none"></div></div></div>
 <div class="canv" id="canv"><div class="sizer" id="sizer"><div id="page"></div><div id="selw"></div></div></div></div>
 <div class="sbar"><span id="sb-info"></span><span class="sp"></span><span class="pgc" id="pgc"><button class="sbb" id="pg-prev" title="Previous page">◀</button><select id="pg-sel" title="Pages in this project"></select><button class="sbb" id="pg-next" title="Next page">▶</button><button class="sbb add" id="pg-add" title="Add a new page to this project">＋ Page</button><button class="sbb" id="pg-dup" title="Duplicate this page">⧉</button><button class="sbb" id="pg-del" title="Delete this page">🗑</button></span><span class="opt">Zoom</span><select id="zoom"><option value="fit">Fit</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select><span class="opt">© 2026 LITRICH</span></div>
 <div class="menu" id="menu" style="display:none"></div><div id="toast"></div>
@@ -266,6 +289,7 @@ body.ph .mb{padding:7px 8px}body.ph .sbar .opt{display:none}
 <input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fproj" accept=".lich,application/json" hidden>
 <script src="designs.js"></script>
 <script src="designs2.js"></script>
+<script src="designs3.js"></script>
 <script>
 "use strict";
 /* LICH DESIGNERS - editor. © 2026 LITRICH BUSINESS */
@@ -279,30 +303,32 @@ const PAL=["#000000","#101828","#ffffff","#0b2a8a","#1f4fd1","#4d7cff","#e5252a"
 /* ---------- history ---------- */
 const snapState=()=>JSON.stringify({PG,OBJ,UID});
 function push(){const s=snapState();if(HIST[HI]===s)return;DIRTY=true;HIST=HIST.slice(0,HI+1);HIST.push(s);if(HIST.length>25)HIST.shift();HI=HIST.length-1}
-function loadState(s){const o=JSON.parse(s);PG=o.PG;OBJ=o.OBJ;UID=o.UID;SEL=null;MS=[];renderPage();drawProps()}
+function loadState(s){const o=JSON.parse(s);PG=o.PG;OBJ=o.OBJ;UID=o.UID;SEL=null;MS=[];NE=null;removeNE();renderPage();drawProps()}
 const undo=()=>{if(HI>0){HI--;loadState(HIST[HI])}},redo=()=>{if(HI<HIST.length-1){HI++;loadState(HIST[HI])}};
 /* ---------- page + objects ---------- */
 const filt=o=>{const f=o.fl||{},a=[];if(f.br!=null&&f.br!==100)a.push(`brightness(${f.br}%)`);if(f.co!=null&&f.co!==100)a.push(`contrast(${f.co}%)`);if(f.sa!=null&&f.sa!==100)a.push(`saturate(${f.sa}%)`);if(f.bl)a.push(`blur(${f.bl}px)`);if(o.sh)a.push("drop-shadow(0 8px 12px #0008)");return a.join(" ")};
 const inner=o=>o.type==="shell"?o.html:`<div class="${o.cls||"tf"}" style="display:contents">${o.html}</div>`;
 function mk(o){const d=document.createElement("div");d.className="obj";d.dataset.id=o.id;d.innerHTML=`<div class="oi">${inner(o)}</div>`;upd(o,d);return d}
-function upd(o,d){d=d||nodeOf(o.id);if(!d)return;const s=d.style;s.left=o.x+"px";s.top=o.y+"px";s.width=o.nw*o.k+"px";s.height=o.nh*o.k+"px";s.transform=`rotate(${o.rot||0}deg) scaleX(${o.flip?-1:1})`;s.opacity=o.op==null?1:o.op;s.filter=filt(o);s.display=o.hide?"none":"";s.overflow=o.clip?"hidden":"";d.classList.toggle("lk",!!o.lock);const i=d.firstChild;i.style.width=o.nw+"px";i.style.height=o.nh+"px";i.style.transform=`scale(${o.k})`}
+function upd(o,d){d=d||nodeOf(o.id);if(!d)return;const s=d.style;s.left=o.x+"px";s.top=o.y+"px";s.width=o.nw*o.k+"px";s.height=o.nh*o.k+"px";s.transform=`rotate(${o.rot||0}deg) scaleX(${o.flip?-1:1})`;s.opacity=o.op==null?1:o.op;s.filter=filt(o);s.display=o.hide?"none":"";s.overflow=o.clip?"hidden":"";d.classList.toggle("lk",!!o.lock);const i=d.firstChild;i.style.width=o.nw+"px";i.style.height=o.nh+"px";i.style.transform=`scale(${o.k})`;if(o.path)setPathDom(o,d)}
 const rootOf=n=>{const i=n&&n.querySelector(".oi"),c=i&&i.firstElementChild;return c&&c.style.display==="contents"?c.firstElementChild:c};
 function autoFit(o){if(!o.auto)return;const n=nodeOf(o.id),r=n&&rootOf(n);if(!r)return;o.nh=Math.max(10,Math.ceil(r.offsetHeight));upd(o,n)}
-function refresh(o){const n=nodeOf(o.id);if(!n)return;n.querySelector(".oi").innerHTML=inner(o);autoFit(o);drawSel()}
+function refresh(o){const n=nodeOf(o.id);if(!n)return;n.querySelector(".oi").innerHTML=inner(o);upd(o,n);autoFit(o);drawSel()}
 function renderPage(){const pg=$("page");pg.style.width=PG.w+"px";pg.style.height=PG.h+"px";pg.style.background=PG.bg;pg.innerHTML="";OBJ.forEach(o=>pg.appendChild(mk(o)));OBJ.forEach(autoFit);applyZoom();$("sb-info").textContent=`${PG.name} · ${PG.w} × ${PG.h}px · ${(PG.w/96).toFixed(1)} × ${(PG.h/96).toFixed(1)} in`;listLayers()}
-function applyZoom(){const sz=$("sizer");$("page").style.transform=`scale(${Z})`;$("selw").style.transform=`scale(${Z})`;sz.style.width=PG.w*Z+"px";sz.style.height=PG.h*Z+"px";const v=Math.round(Z*100);if(![...$("zoom").options].some(x=>x.value==="fit"&&x.selected))$("zoom").value=[...$("zoom").options].some(x=>x.value==v)?v:"fit";drawSel()}
-function fitZoom(){const c=$("canv");Z=Math.max(.04,Math.min((c.clientWidth-30)/PG.w,(c.clientHeight-30)/PG.h));$("zoom").value="fit";applyZoom()}
+const WM=()=>Math.max(150,Math.round(Math.max(PG.w,PG.h)*Z*.5));
+function applyZoom(){const sz=$("sizer"),M=WM();$("page").style.transform=`scale(${Z})`;$("selw").style.transform=`scale(${Z})`;$("page").style.left=$("page").style.top=$("selw").style.left=$("selw").style.top=M+"px";sz.style.width=PG.w*Z+2*M+"px";sz.style.height=PG.h*Z+2*M+"px";const v=Math.round(Z*100);if(![...$("zoom").options].some(x=>x.value==="fit"&&x.selected))$("zoom").value=[...$("zoom").options].some(x=>x.value==v)?v:"fit";drawSel()}
+function centerPage(){const c=$("canv"),M=WM(),pd=parseFloat(getComputedStyle(c).paddingLeft)||0;c.scrollLeft=Math.max(0,pd+M+PG.w*Z/2-c.clientWidth/2);c.scrollTop=Math.max(0,pd+M+PG.h*Z/2-c.clientHeight/2)}
+function fitZoom(){const c=$("canv");Z=Math.max(.04,Math.min((c.clientWidth-30)/PG.w,(c.clientHeight-30)/PG.h));$("zoom").value="fit";applyZoom();centerPage()}
 /* ---------- selection (single, multiple, groups) ---------- */
 const selList=()=>{if(!SEL)return[];const a=MS.map(byId).filter(Boolean);return a.length?a:[byId(SEL)].filter(Boolean)};
 const bbox=A=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;A.forEach(o=>{const w=o.nw*o.k,h=o.nh*o.k,cx=o.x+w/2,cy=o.y+h/2,r=(o.rot||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].forEach(([dx,dy])=>{const X=cx+dx*c-dy*s,Y=cy+dx*s+dy*c;x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)})});return{x:x0,y:y0,w:x1-x0,h:y1-y0}};
-function drawSel(){const w=$("selw");let s=$("sel");if(!s){s=document.createElement("div");s.id="sel";s.innerHTML='<i data-h="se"></i><i data-h="e"></i><i data-h="s"></i><i data-h="rot"></i><i data-h="mv" title="Hold and drag to move">∆</i>';w.appendChild(s)}
+function drawSel(){if(NE){const s0=$("sel");if(s0)s0.style.display="none";drawNE();return}const w=$("selw");let s=$("sel");if(!s){s=document.createElement("div");s.id="sel";s.innerHTML='<i data-h="se"></i><i data-h="e"></i><i data-h="s"></i><i data-h="rot"></i><i data-h="mv" title="Hold and drag to move">∆</i>';w.appendChild(s)}
   const A=selList().filter(o=>!o.hide);if(!A.length){s.style.display="none";return}
   const one=A.length===1,o=A[0],bb=one?{x:o.x,y:o.y,w:o.nw*o.k,h:o.nh*o.k}:bbox(A),lock=A.every(x=>x.lock),rot=one?(o.rot||0):0;
   s.style.display="block";s.style.left=bb.x+"px";s.style.top=bb.y+"px";s.style.width=bb.w+"px";s.style.height=bb.h+"px";s.style.transform=`rotate(${rot}deg)`;
   s.style.setProperty("--hz",Math.max(8,(MODE==="ph"?22:12)/Z)+"px");s.style.setProperty("--bw",Math.max(1,2/Z)+"px");
   QA("i",s).forEach(i=>{const h=i.dataset.h;i.style.display=lock?"none":(one||h==="se"||h==="mv")?"":"none"});
   const mv=s.querySelector('[data-h="mv"]');mv.style.transform=`rotate(${-rot}deg)`}
-function select(id,add,single){if(id==null){SEL=null;MS=[]}else{const o=byId(id);if(!o)return;const grp=o.g&&!single?OBJ.filter(x=>x.g===o.g&&!x.hide).map(x=>x.id):[id];
+function select(id,add,single){if(NE&&(id==null||NE.id!==id))endNE();if(id==null){SEL=null;MS=[]}else{const o=byId(id);if(!o)return;const grp=o.g&&!single?OBJ.filter(x=>x.g===o.g&&!x.hide).map(x=>x.id):[id];
   if(add&&SEL){const has=MS.includes(id);MS=has?MS.filter(m=>!grp.includes(m)):[...new Set([...MS,...grp])];SEL=MS.length?MS[MS.length-1]:null}else{MS=grp;SEL=id}}
   drawSel();drawProps();listLayers()}
 function selectAll(){MS=OBJ.filter(o=>!o.lock&&!o.hide).map(o=>o.id);SEL=MS.length?MS[MS.length-1]:null;drawSel();drawProps();listLayers()}
@@ -310,12 +336,13 @@ let TT;const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block
 function group(){const A=selList().filter(o=>!o.lock);if(A.length<2){toast("Drag a box around two or more objects first, then group them.");return}const g=uid();A.forEach(o=>o.g=g);push();drawProps();toast("Grouped "+A.length+" objects as one item")}
 function ungroup(){let n=0;selList().forEach(o=>{if(o.g){delete o.g;n++}});if(!n){toast("The selection is not grouped.");return}push();drawSel();drawProps();toast("Ungrouped")}
 /* ---------- pointer: marquee / move / resize / rotate ---------- */
+$("canv").addEventListener("pointerdown",ev=>{const c=$("canv");if(ev.target!==c&&ev.target!==$("sizer"))return;const r=c.getBoundingClientRect();if(ev.clientX>r.left+c.clientWidth||ev.clientY>r.top+c.clientHeight)return;if(NE)endNE();const p=toPage(ev);MQ={x0:p.x,y0:p.y,sx:ev.clientX,sy:ev.clientY,o:null,add:ev.shiftKey||ev.ctrlKey||ev.metaKey,mv:0,el:null};ev.preventDefault()});
 const toPage=ev=>{const r=$("page").getBoundingClientRect();return{x:(ev.clientX-r.left)/Z,y:(ev.clientY-r.top)/Z}};
-$("page").addEventListener("pointerdown",ev=>{if(EDITING&&EDITING.n.contains(ev.target))return;const ob=ev.target.closest(".obj"),o=ob&&byId(ob.dataset.id);
+$("page").addEventListener("pointerdown",ev=>{if(EDITING&&EDITING.n.contains(ev.target))return;if(NE){const ob0=ev.target.closest(".obj");if(ob0&&ob0.dataset.id===NE.id){neSegDown(ev);return}endNE()}const ob=ev.target.closest(".obj"),o=ob&&byId(ob.dataset.id);
   if(!o||o.lock){const p=toPage(ev);MQ={x0:p.x,y0:p.y,sx:ev.clientX,sy:ev.clientY,o,add:ev.shiftKey||ev.ctrlKey||ev.metaKey,mv:0,el:null};ev.preventDefault();return}
   if(ev.shiftKey||ev.ctrlKey||ev.metaKey){select(o.id,true);return}
   if(!MS.includes(o.id)||ev.altKey)select(o.id,false,ev.altKey);beginOp(ev,"move")});
-$("selw").addEventListener("pointerdown",ev=>{const h=ev.target.dataset&&ev.target.dataset.h;if(h)beginOp(ev,h==="mv"?"move":h)});
+$("selw").addEventListener("pointerdown",ev=>{if(NE){const nd=ev.target.closest&&ev.target.closest(".nd,.hd");if(nd)neNodeDown(ev,+nd.dataset.n,nd.dataset.w||"");return}const h=ev.target.dataset&&ev.target.dataset.h;if(h)beginOp(ev,h==="mv"?"move":h)});
 function beginOp(ev,m){const A=selList().filter(o=>!o.lock);if(!A.length)return;ev.preventDefault();const r=$("page").getBoundingClientRect(),o=A[0];
   OPS={m,sx:ev.clientX,sy:ev.clientY,B:A.map(q=>({o:q,x:q.x,y:q.y,nw:q.nw,nh:q.nh,k:q.k})),bb:bbox(A),one:A.length===1,cx:r.left+(o.x+o.nw*o.k/2)*Z,cy:r.top+(o.y+o.nh*o.k/2)*Z,ch:0}}
 function moveMQ(ev){if(!MQ.mv&&Math.hypot(ev.clientX-MQ.sx,ev.clientY-MQ.sy)<5)return;MQ.mv=1;if(!MQ.el){const d=document.createElement("div");d.id="mq";$("selw").appendChild(d);MQ.el=d}
@@ -324,22 +351,22 @@ function endMQ(){const m=MQ;MQ=null;if(m.el)m.el.remove();
   if(!m.mv){if(m.o)select(m.o.id,m.add);else if(!m.add)select(null);return}
   const r=m.r,ids=new Set(m.add&&SEL?MS:[]);OBJ.forEach(o=>{if(o.lock||o.hide)return;const b=bbox([o]);if(b.x<r.x+r.w&&b.x+b.w>r.x&&b.y<r.y+r.h&&b.y+b.h>r.y)(o.g?OBJ.filter(x=>x.g===o.g):[o]).forEach(x=>ids.add(x.id))});
   MS=[...ids];SEL=MS.length?MS[MS.length-1]:null;drawSel();drawProps();listLayers();if(MS.length>1)toast(MS.length+" objects selected. Hold the red ∆ to move them. Ctrl+G groups them.")}
-addEventListener("pointermove",ev=>{if(MQ){moveMQ(ev);return}if(!OPS)return;const dx=(ev.clientX-OPS.sx)/Z,dy=(ev.clientY-OPS.sy)/Z;OPS.ch=1;const B=OPS.B,b0=B[0],o=b0.o;
+addEventListener("pointermove",ev=>{if(NE&&NE.drag){neMove(ev);return}if(MQ){moveMQ(ev);return}if(!OPS)return;const dx=(ev.clientX-OPS.sx)/Z,dy=(ev.clientY-OPS.sy)/Z;OPS.ch=1;const B=OPS.B,b0=B[0],o=b0.o;
   if(OPS.m==="move"){B.forEach(b=>{b.o.x=Math.round(b.x+dx);b.o.y=Math.round(b.y+dy);upd(b.o)})}
   else if(OPS.m==="se"){if(OPS.one){o.k=Math.max(.05,(b0.nw*b0.k+dx)/b0.nw);upd(o)}else{const s=Math.max(.05,(OPS.bb.w+dx)/OPS.bb.w);B.forEach(b=>{const cx=b.x+b.nw*b.k/2,cy=b.y+b.nh*b.k/2,nk=b.k*s;b.o.k=nk;b.o.x=OPS.bb.x+(cx-OPS.bb.x)*s-b.nw*nk/2;b.o.y=OPS.bb.y+(cy-OPS.bb.y)*s-b.nh*nk/2;upd(b.o)})}}
   else if(OPS.m==="e"){o.nw=Math.max(20,Math.round(b0.nw+dx/b0.k));upd(o);autoFit(o)}
   else if(OPS.m==="s"){o.nh=Math.max(8,Math.round(b0.nh+dy/b0.k));o.auto=0;upd(o)}
   else if(OPS.m==="rot"){o.rot=Math.round(Math.atan2(ev.clientY-OPS.cy,ev.clientX-OPS.cx)*180/Math.PI+90);if(ev.shiftKey)o.rot=Math.round(o.rot/15)*15;upd(o)}
   drawSel();posInputs(o)});
-addEventListener("pointerup",()=>{if(MQ){endMQ();return}if(OPS&&OPS.ch)push();OPS=null});
+addEventListener("pointerup",()=>{if(NE&&NE.drag){neUp();return}if(MQ){endMQ();return}if(OPS&&OPS.ch)push();OPS=null});
 function posInputs(o){["x","y","nw","nh"].forEach(p=>{const i=Q(`[data-p="${p}"]`);if(i)i.value=Math.round(o[p])});const k=Q('[data-p="k"]');if(k)k.value=Math.round(o.k*100);const r=Q('[data-p="rot"]');if(r)r.value=o.rot||0}
 /* ---------- in-place text editing ---------- */
 function dbl(target){LASTDBL=Date.now();const ob=target.closest&&target.closest(".obj");if(!ob)return;const o=byId(ob.dataset.id);if(!o)return;
   if(hasImg(o)&&(target.tagName==="IMG"||target.closest("svg")||target.closest(".shp"))){select(o.id,false,true);changeImg(o.id);return}
   if(o.lock&&o.type==="shell")return;let el=target;if(el.closest("svg")){return}
   const root=rootOf(ob);while(el&&el!==root&&!ownText(el))el=el.parentElement;if(!el||!root.contains(el)&&el!==root)return;if(!ownText(el)&&el!==root)return;startEdit(el,o,ob)}
-$("page").addEventListener("dblclick",ev=>{if(Date.now()-LASTDBL<600)return;dbl(ev.target)});
-$("selw").addEventListener("dblclick",ev=>{if(Date.now()-LASTDBL<600)return;const el=document.elementsFromPoint(ev.clientX,ev.clientY).find(e=>e.closest&&e.closest("#page")&&e.closest(".obj")&&e.closest(".obj").dataset.id===SEL);if(el)dbl(el)});
+$("page").addEventListener("dblclick",ev=>{if(NE){neDbl(ev);return}if(Date.now()-LASTDBL<600)return;dbl(ev.target)});
+$("selw").addEventListener("dblclick",ev=>{if(NE){if(Date.now()-(NE.dt||0)<700)return;const nd=ev.target.closest&&ev.target.closest(".nd");if(nd){NE.sel=+nd.dataset.n;neDel()}else neDbl(ev);return}if(Date.now()-LASTDBL<600)return;const el=document.elementsFromPoint(ev.clientX,ev.clientY).find(e=>e.closest&&e.closest("#page")&&e.closest(".obj")&&e.closest(".obj").dataset.id===SEL);if(el)dbl(el)});
 $("page").addEventListener("pointerup",ev=>{if(ev.pointerType!=="touch")return;const ob=ev.target.closest(".obj"),t=Date.now();if(ob&&LO===ob.dataset.id&&t-LT<350&&!(OPS&&OPS.ch)){LT=0;LO=null;dbl(ev.target)}else{LT=t;LO=ob?ob.dataset.id:null}});
 const ownText=x=>[...x.childNodes].some(c=>c.nodeType===3&&c.textContent.trim());
 function startEdit(el,o,n){endEdit();EDITING={el,o,n};el.contentEditable="true";el.style.outline="none";el.focus();const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);el.addEventListener("input",()=>{autoFit(o);drawSel()});el.addEventListener("blur",endEdit,{once:true})}
@@ -348,8 +375,90 @@ function syncHtml(o){const n=nodeOf(o.id);if(!n)return;const c=n.querySelector("
 /* ---------- adding objects ---------- */
 function addObj(o,sel=true,np){o.id=uid();o.k=o.k||1;o.x=o.x==null?50:o.x;o.y=o.y==null?50:o.y;o.cls=o.cls||"tf";OBJ.push(o);$("page").appendChild(mk(o));autoFit(o);if(sel)select(o.id);if(!np)push();listLayers();return o}
 const addText=(t="Double-click to edit",x={})=>addObj({type:"text",name:"Text",nw:Math.min(520,PG.w*.8),nh:60,auto:1,x:PG.w*.1,y:PG.h/3,html:`<div style="position:absolute;left:0;top:0;width:100%;font:800 52px/1.15 UAFSans;color:#101828">${t}</div>`,...x});
-const SHP={rect:"",round:"border-radius:40px;",circle:"border-radius:50%;",tri:"clip-path:polygon(50% 0,100% 100%,0 100%);",star:"clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);",line:"",dash:"background:none!important;border-top:8px dashed #0b2a8a;"};
-function addShape(k){const ln=k==="line"||k==="dash";addObj({type:"shape",name:k==="line"?"Line":k==="dash"?"Dashed line":"Shape",nw:ln?Math.min(500,PG.w*.7):280,nh:ln?10:280,x:(PG.w-(ln?500:280))/2,y:PG.h/3,html:`<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:#0b2a8a;${SHP[k]}"></div>`})}
+/* ---------- editable shapes (path objects) + Shape tool (F10) ---------- */
+const f2=v=>+(+v).toFixed(2),KAP=.5523;
+const pathD=(p,W,H)=>{const n=p.n,X=v=>f2(v*W/100),Y=v=>f2(v*H/100);if(!n.length)return"";let d=`M${X(n[0].x)} ${Y(n[0].y)}`;
+  const seg=(a,b)=>{if(!a.o&&!b.i)return`L${X(b.x)} ${Y(b.y)}`;const c1=a.o?[a.x+a.o[0],a.y+a.o[1]]:[a.x,a.y],c2=b.i?[b.x+b.i[0],b.y+b.i[1]]:[b.x,b.y];return`C${X(c1[0])} ${Y(c1[1])} ${X(c2[0])} ${Y(c2[1])} ${X(b.x)} ${Y(b.y)}`};
+  for(let k=1;k<n.length;k++)d+=seg(n[k-1],n[k]);if(p.c&&n.length>2)d+=seg(n[n.length-1],n[0])+"Z";return d};
+const pathSvg=o=>{const p=o.path,W=o.nw,H=o.nh;return`<svg viewBox="0 0 ${f2(W)} ${f2(H)}" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible"><path d="${pathD(p,W,H)}" fill="${p.c?(p.fill||"#0b2a8a"):"none"}" stroke="${p.stroke||"none"}" stroke-width="${p.sw||0}" stroke-linejoin="round" stroke-linecap="round"${p.dash?` stroke-dasharray="${p.dash}"`:""}/></svg>`};
+const pathHTML=o=>`<div style="position:absolute;left:0;top:0;width:100%;height:100%">${pathSvg(o)}</div>`;
+function setPathDom(o,d){d=d||nodeOf(o.id);const sv=d&&d.querySelector("svg");if(!sv||!o.path)return;const pa=sv.querySelector("path");sv.setAttribute("viewBox",`0 0 ${f2(o.nw)} ${f2(o.nh)}`);pa.setAttribute("d",pathD(o.path,o.nw,o.nh))}
+const NP=(x,y,i,oo)=>({x,y,i:i||null,o:oo||null});
+const poly=a=>({n:a.map(q=>NP(q[0],q[1])),c:1});
+const ell=()=>{const k=KAP*50;return{c:1,n:[NP(50,0,[-k,0],[k,0]),NP(100,50,[0,-k],[0,k]),NP(50,100,[k,0],[-k,0]),NP(0,50,[0,k],[0,-k])]}};
+const rrP=r=>{const k=r*(1-KAP);return{c:1,kind:"round",rad:r,n:[NP(r,0,null,[100-2*r>0?0:0,0]),NP(100-r,0,null,[r-k,0]),NP(100,r,[0,-(r-k)],null),NP(100,100-r,null,[0,r-k]),NP(100-r,100,[r-k,0],null),NP(r,100,null,[-(r-k),0]),NP(0,100-r,[0,r-k],null),NP(0,r,null,[0,-(r-k)])].map((q,i)=>{if(i===0)q.o=null;return q})}};
+const rrFix=r=>{r=Math.max(0,Math.min(50,r));if(r<.5)return{c:1,kind:"rect",n:[NP(0,0),NP(100,0),NP(100,100),NP(0,100)]};const k=r-r*KAP;
+  return{c:1,kind:"round",rad:r,n:[NP(r,0),NP(100-r,0,null,null),NP(100,r),NP(100,100-r),NP(100-r,100),NP(r,100),NP(0,100-r),NP(0,r)].map((q,i)=>{
+    /* corner arcs run from node 1->2, 3->4, 5->6, 7->0 */
+    if(i===1)q.o=[k,0];if(i===2)q.i=[0,-k];if(i===3)q.o=[0,k];if(i===4)q.i=[k,0];if(i===5)q.o=[-k,0];if(i===6)q.i=[0,k];if(i===7)q.o=[0,-k];if(i===0)q.i=[-k,0];return q})}};
+const starPts=()=>{const a=[];for(let i=0;i<10;i++){const r=i%2?21:50,t=-Math.PI/2+i*Math.PI/5;a.push([50+r*Math.cos(t)*1,50+r*Math.sin(t)*1])}return a};
+const PRE={rect:()=>({...rrFix(0)}),round:()=>rrFix(14),circle:ell,tri:()=>poly([[50,0],[100,100],[0,100]]),star:()=>poly(starPts()),diamond:()=>poly([[50,0],[100,50],[50,100],[0,50]]),
+  pent:()=>poly([[50,0],[100,38],[81,100],[19,100],[0,38]]),hex:()=>poly([[25,0],[75,0],[100,50],[75,100],[25,100],[0,50]]),arrow:()=>poly([[0,30],[60,30],[60,0],[100,50],[60,100],[60,70],[0,70]]),
+  line:()=>({c:0,n:[NP(0,50),NP(100,50)],stroke:"#0b2a8a",sw:8}),dash:()=>({c:0,n:[NP(0,50),NP(100,50)],stroke:"#0b2a8a",sw:8,dash:"18 12"}),
+  curve:()=>({c:0,stroke:"#0b2a8a",sw:8,n:[NP(0,85),NP(50,15,[-28,0],[28,0]),NP(100,85)]})};
+const PNAME={rect:"Rectangle",round:"Rounded rectangle",circle:"Circle",tri:"Triangle",star:"Star",diamond:"Diamond",pent:"Pentagon",hex:"Hexagon",arrow:"Arrow",line:"Line",dash:"Dashed line",curve:"Curve"};
+function addShape(k){const p=PRE[k]();p.fill=p.fill||"#0b2a8a";const ln=!p.c,w=ln?Math.min(500,PG.w*.7):280,h=ln?(k==="curve"?160:14):(k==="arrow"?200:280),o={type:"path",name:PNAME[k]||"Shape",nw:w,nh:h,x:(PG.w-w)/2,y:PG.h/3,path:p};o.html=pathHTML(o);addObj(o)}
+const isShapeLike=o=>{if(!o||o.lock&&o.type==="shell")return false;if(o.path)return true;if(hasImg(o)||o.type==="shell")return false;const t=document.createElement("div");t.innerHTML=o.html;return !(t.textContent||"").trim()&&!t.querySelector("img,svg,.shp")&&t.children.length<=2};
+const shapeSec=o=>isShapeLike(o)?`<h4>Shape</h4><button class="bt n" data-a="nodes" style="width:100%">Edit shape nodes (F10)</button><div class="hint">Change the real outline of the shape, not just its box.</div>`:"";
+function convertToPath(o){const n=nodeOf(o.id),r=n&&rootOf(n);if(!r||(r.textContent||"").trim()||r.querySelector("img,svg")){toast("This object holds text or a picture, so it has no outline nodes. Insert a shape from Insert › shapes.");return false}
+  const cs=getComputedStyle(r),W=o.nw,H=o.nh;let fill=cs.backgroundColor;const bi=cs.backgroundImage;if(bi&&bi!=="none"){const m=bi.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/i);if(m)fill=m[0]}
+  if(!fill||fill==="rgba(0, 0, 0, 0)")fill="none";let p;const cp=(r.style.clipPath||cs.clipPath||"").match(/polygon\((.*)\)/);
+  if(cp){const pts=cp[1].split(",").map(s=>s.trim().split(/\s+/).map((v,i)=>v.endsWith("%")?parseFloat(v):parseFloat(v)/(i?H:W)*100));p=poly(pts)}
+  else{const tl=cs.borderTopLeftRadius;if(/%/.test(tl)&&parseFloat(tl)>=49)p=ell();else{const px=parseFloat(tl)||0;p=rrFix(px?Math.min(50,px/Math.min(W,H)*100):0)}}
+  p.fill=fill==="none"?"#0b2a8a":fill;if(fill==="none")p.c=1;const bw=parseFloat(cs.borderTopWidth)||0;if(bw&&cs.borderTopStyle!=="none"){p.stroke=cs.borderTopColor;p.sw=bw}
+  o.path=p;o.type="path";o.html=pathHTML(o);refresh(o);return true}
+function fitPath(o){const p=o.path,n=p.n;if(!n.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const pt=(x,y)=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)};
+  const N=n.length,segs=p.c?N:N-1;n.forEach(a=>pt(a.x,a.y));for(let i=0;i<segs;i++){const a=n[i],b=n[(i+1)%N];if(a.o||b.i)for(let k=1;k<20;k++){const q=bez(a,b,k/20);pt(q[0],q[1])}}
+  const w=o.nw*o.k,h=o.nh*o.k,min=12;let ex=x1-x0,ey=y1-y0;if(ex*w/100<min){const c=(x0+x1)/2,d=min/w*100/2;x0=c-d;x1=c+d;ex=x1-x0}if(ey*h/100<min){const c=(y0+y1)/2,d=min/h*100/2;y0=c-d;y1=c+d;ey=y1-y0}
+  if(Math.abs(x0)<.05&&Math.abs(y0)<.05&&Math.abs(x1-100)<.05&&Math.abs(y1-100)<.05)return;
+  const t=(o.rot||0)*Math.PI/180,dxl=((x0+x1)/2-50)/100*w*(o.flip?-1:1),dyl=((y0+y1)/2-50)/100*h,cx=o.x+w/2+dxl*Math.cos(t)-dyl*Math.sin(t),cy=o.y+h/2+dxl*Math.sin(t)+dyl*Math.cos(t);
+  const nw=o.nw*ex/100,nh=o.nh*ey/100,sx=100/ex,sy=100/ey;o.nw=nw;o.nh=nh;o.x=cx-nw*o.k/2;o.y=cy-nh*o.k/2;
+  n.forEach(q=>{q.x=(q.x-x0)*sx;q.y=(q.y-y0)*sy;if(q.i)q.i=[q.i[0]*sx,q.i[1]*sy];if(q.o)q.o=[q.o[0]*sx,q.o[1]*sy]})}
+const bctrl=(a,b)=>[a.o?[a.x+a.o[0],a.y+a.o[1]]:[a.x,a.y],b.i?[b.x+b.i[0],b.y+b.i[1]]:[b.x,b.y]];
+const bez=(a,b,t)=>{const[c1,c2]=bctrl(a,b),u=1-t;return[u*u*u*a.x+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*b.x,u*u*u*a.y+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*b.y]};
+/* --- Shape tool: node editing --- */
+let NE=null;
+const removeNE=()=>{const e=$("ne");if(e)e.remove()};
+function nodeEdit(id){const o=byId(id);if(!o)return;if(o.lock){toast("Unlock the object first.");return}if(!o.path&&!convertToPath(o))return;if(NE)endNE(true);NE={id:o.id,sel:null,drag:null,mode:"move"};SEL=o.id;MS=[o.id];drawSel();drawProps();listLayers();toast("Shape tool: drag a dot to move it. Ctrl+drag a dot to curve it, Shift+drag curves it the other way. Double-click a line to add a dot, a dot to delete it. Esc to finish.")}
+function endNE(quiet){if(!NE)return;const o=byId(NE.id);NE=null;removeNE();if(o&&o.path){fitPath(o);o.html=pathHTML(o);refresh(o);if(!quiet)push()}drawSel();drawProps()}
+function f10(){if(NE){endNE();return}const o=byId(SEL);if(!o||selList().length>1){toast("Select one shape first, then press F10.");return}nodeEdit(o.id)}
+function drawNE(){const o=byId(NE.id);if(!o||!o.path){endNE(true);return}const w=o.nw*o.k,h=o.nh*o.k,p=o.path,nz=(MODE==="ph"?24:12)/Z;let e=$("ne");if(!e){e=document.createElement("div");e.id="ne";$("selw").appendChild(e)}
+  const st=e.style;st.left=o.x+"px";st.top=o.y+"px";st.width=w+"px";st.height=h+"px";st.transform=`rotate(${o.rot||0}deg) scaleX(${o.flip?-1:1})`;st.setProperty("--nz",nz+"px");
+  const X=v=>v*w/100,Y=v=>v*h/100;let sv=`<path d="${pathD(p,w,h)}" fill="none" stroke="#1d7bff" stroke-width="${1.5/Z}"/>`,els="";
+  p.n.forEach((q,i)=>{const on=NE.sel===i;[["i",q.i],["o",q.o]].forEach(([k,hv])=>{if(hv&&(on||q.s||true)){const hx=X(q.x+hv[0]),hy=Y(q.y+hv[1]);sv+=`<line x1="${X(q.x)}" y1="${Y(q.y)}" x2="${hx}" y2="${hy}" stroke="#e8283a" stroke-width="${1/Z}"/>`;els+=`<b class="hd" data-n="${i}" data-w="${k}" style="left:${hx}px;top:${hy}px"></b>`}});
+    els+=`<i class="nd${on?" on":""}${q.s?" sm":""}" data-n="${i}" style="left:${X(q.x)}px;top:${Y(q.y)}px"></i>`});
+  e.innerHTML=`<svg viewBox="0 0 ${w} ${h}" style="overflow:visible">${sv}</svg>${els}`}
+function neLocal(ev){const o=byId(NE.id),pp=toPage(ev),w=o.nw*o.k,h=o.nh*o.k,cx=o.x+w/2,cy=o.y+h/2,t=(o.rot||0)*Math.PI/180,dx=pp.x-cx,dy=pp.y-cy;let lx=dx*Math.cos(t)+dy*Math.sin(t);const ly=-dx*Math.sin(t)+dy*Math.cos(t);if(o.flip)lx=-lx;return{x:(lx+w/2)/w*100,y:(ly+h/2)/h*100,w,h}}
+const jc=v=>JSON.parse(JSON.stringify(v));
+function neNear(l){const o=byId(NE.id),n=o.path.n,N=n.length,segs=o.path.c&&N>2?N:N-1;let best=null;for(let i=0;i<segs;i++){const a=n[i],b=n[(i+1)%N];for(let k=0;k<=40;k++){const t=k/40,P=bez(a,b,t),dd=Math.hypot((P[0]-l.x)*l.w/100,(P[1]-l.y)*l.h/100);if(!best||dd<best.d)best={d:dd,i,t,P}}}return best}
+function neNodeDown(ev,idx,hw){ev.preventDefault();ev.stopPropagation();const o=byId(NE.id),q=o.path.n[idx],now=Date.now();
+  if(!hw&&NE.li===idx&&now-NE.lt<380){NE.lt=0;NE.dt=now;NE.sel=idx;neDel();return}NE.li=idx;NE.lt=now;
+  NE.sel=idx;NE.drag={m:hw?"h":"n",idx,hw,start:neLocal(ev),sn:jc(q),sx:ev.clientX,sy:ev.clientY,ch:0};document.querySelectorAll("#ne .nd").forEach(e=>e.classList.toggle("on",+e.dataset.n===idx));drawProps()}
+function neSegDown(ev){const l=neLocal(ev),b=neNear(l);if(!b||b.d>10/Z)return false;ev.preventDefault();const o=byId(NE.id),n=o.path.n,N=n.length,a=n[b.i],c=n[(b.i+1)%N];let[c1,c2]=bctrl(a,c);if(!a.o&&!c.i){c1=[a.x+(c.x-a.x)/3,a.y+(c.y-a.y)/3];c2=[c.x-(c.x-a.x)/3,c.y-(c.y-a.y)/3]}
+  NE.drag={m:"s",i:b.i,t:Math.min(.85,Math.max(.15,b.t)),start:l,c1,c2,sx:ev.clientX,sy:ev.clientY,ch:0};return true}
+function neMove(ev){const d=NE.drag,o=byId(NE.id);if(!d||!o)return;if(!d.ch&&Math.hypot(ev.clientX-d.sx,ev.clientY-d.sy)<3)return;d.ch=1;const cur=neLocal(ev),n=o.path.n,N=n.length;
+  if(d.m==="n"){const q=n[d.idx],mod=ev.ctrlKey||ev.metaKey||NE.mode==="out",inn=ev.shiftKey||NE.mode==="in";
+    if(mod||inn){q.x=d.sn.x;q.y=d.sn.y;const sg=inn?-1:1,vx=(cur.x-q.x)*sg,vy=(cur.y-q.y)*sg;q.o=[vx,vy];q.i=[-vx,-vy];q.s=1}
+    else{const dx=cur.x-d.start.x,dy=cur.y-d.start.y;q.x=d.sn.x+dx;q.y=d.sn.y+dy;q.i=d.sn.i;q.o=d.sn.o}}
+  else if(d.m==="h"){const q=n[d.idx],vx=cur.x-q.x,vy=cur.y-q.y;if(ev.altKey)q.s=0;q[d.hw]=[vx,vy];if(q.s){const ot=d.hw==="o"?"i":"o";q[ot]=[-vx,-vy]}}
+  else if(d.m==="s"){const a=n[d.i],b=n[(d.i+1)%N],k=1/(3*d.t*(1-d.t)),dx=(cur.x-d.start.x)*k,dy=(cur.y-d.start.y)*k;a.o=[d.c1[0]+dx-a.x,d.c1[1]+dy-a.y];b.i=[d.c2[0]+dx-b.x,d.c2[1]+dy-b.y];a.s=0;b.s=0}
+  o.html=pathHTML(o);const dm=nodeOf(o.id);if(dm){setPathDom(o,dm)}drawNE()}
+function neUp(){const d=NE.drag;NE.drag=null;const o=byId(NE.id);if(d&&d.ch&&o){fitPath(o);o.html=pathHTML(o);refresh(o);push();drawNE()}}
+function neDbl(ev){const o=byId(NE.id),l=neLocal(ev),b=neNear(l);if(!b||b.d>12/Z)return;const n=o.path.n,N=n.length,a=n[b.i],c=n[(b.i+1)%N];let q;
+  if(!a.o&&!c.i)q=NP(b.P[0],b.P[1]);else{const[c1,c2]=bctrl(a,c),L=(u,v,t)=>[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t],t=b.t,p0=[a.x,a.y],p1=[c.x,c.y],q0=L(p0,c1,t),q1=L(c1,c2,t),q2=L(c2,p1,t),r0=L(q0,q1,t),r1=L(q1,q2,t),s=L(r0,r1,t);
+    q=NP(s[0],s[1],[r0[0]-s[0],r0[1]-s[1]],[r1[0]-s[0],r1[1]-s[1]]);q.s=1;a.o=[q0[0]-a.x,q0[1]-a.y];c.i=[q2[0]-c.x,q2[1]-c.y]}
+  n.splice(b.i+1,0,q);NE.sel=b.i+1;o.html=pathHTML(o);refresh(o);push();drawNE();drawProps()}
+function neDel(){const o=byId(NE.id);if(!o||NE.sel==null)return toast("Click a dot first.");const n=o.path.n,min=o.path.c?3:2;if(n.length<=min)return toast("A shape needs at least "+min+" dots.");n.splice(NE.sel,1);NE.sel=null;o.html=pathHTML(o);fitPath(o);o.html=pathHTML(o);refresh(o);push();drawNE();drawProps()}
+function neAdd(){const o=byId(NE.id);if(!o)return;const n=o.path.n,i=NE.sel==null?n.length-1:NE.sel,N=n.length,j=(i+1)%N;if(i===N-1&&!o.path.c){toast("Select a dot that has a line after it.");return}const a=n[i],c=n[j],P=bez(a,c,.5);const q=NP(P[0],P[1]);n.splice(i+1,0,q);NE.sel=i+1;o.html=pathHTML(o);refresh(o);push();drawNE()}
+function neSmooth(all){const o=byId(NE.id);if(!o)return;const n=o.path.n,N=n.length,set=i=>{const q=n[i],pr=n[(i-1+N)%N],nx=n[(i+1)%N],a=(!o.path.c&&i===0)?q:pr,b=(!o.path.c&&i===N-1)?q:nx,tx=(b.x-a.x)/5,ty=(b.y-a.y)/5;q.o=[tx,ty];q.i=[-tx,-ty];q.s=1};
+  if(all)n.forEach((_,i)=>set(i));else if(NE.sel!=null)set(NE.sel);else return toast("Click a dot first.");o.html=pathHTML(o);fitPath(o);o.html=pathHTML(o);refresh(o);push();drawNE()}
+function neCorner(all){const o=byId(NE.id);if(!o)return;const n=o.path.n;if(all)n.forEach(q=>{q.i=q.o=null;q.s=0});else if(NE.sel!=null){const q=n[NE.sel];q.i=q.o=null;q.s=0}else return toast("Click a dot first.");o.html=pathHTML(o);refresh(o);push();drawNE()}
+const neMode=m=>{NE.mode=m;drawProps()};
+const nePanel=()=>{const o=byId(NE.id),n=o?o.path.n.length:0,m=NE.mode;return`<h4>Shape tool · ${n} dots</h4><div class="hint"><b>Drag</b> a dot to move it. <b>Ctrl+drag</b> a dot to pull a curve out of it. <b>Shift+drag</b> curves it the other way. Drag a line to bend it. <b>Double-click</b> a line to add a dot, or a dot to delete it. Drag the round handles to fine-tune a curve (Alt breaks the pair).</div>
+  <label>Dragging a dot (for touch screens)</label><div class="row"><button class="bt ${m==="move"?"n":""}" data-a="neMoveM">Move</button><button class="bt ${m==="out"?"n":""}" data-a="neOutM">Curve out</button><button class="bt ${m==="in"?"n":""}" data-a="neInM">Curve in</button></div>
+  <h4>Selected dot</h4><div class="row"><button class="bt" data-a="neCorner">Make corner</button><button class="bt" data-a="neSmooth">Make smooth</button></div><div class="row" style="margin-top:4px"><button class="bt" data-a="neAdd">Add dot after it</button><button class="bt p" data-a="neDel">Delete dot</button></div>
+  <h4>Whole shape</h4><div class="row"><button class="bt" data-a="neAllCurve">Curve all</button><button class="bt" data-a="neAllStraight">Straighten all</button></div><div class="row" style="margin-top:6px"><button class="bt n" data-a="neDone" style="width:100%">Done (Esc)</button></div>`};
+
 const readFile=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
 function pickFile(cb){const i=$("fimg");i.value="";i.onchange=async()=>{if(i.files[0])cb(await readFile(i.files[0]))};i.click()}
 function addImage(){pickFile(u=>{const im=new Image();im.onload=()=>{const w=Math.min(PG.w*.7,im.width),h=w*im.height/im.width;addObj({type:"img",name:"Image",nw:Math.round(w),nh:Math.round(h),x:(PG.w-w)/2,y:(PG.h-h)/3,html:`<img class="im" src="${u}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">`})};im.src=u})}
@@ -369,7 +478,8 @@ function cen(a){const A=selList().filter(o=>!o.lock);if(!A.length)return;const b
 function mirrorPage(){OBJ.forEach(o=>{if(o.type==="shell"||o.bgmain)return;o.x=Math.round(PG.w-o.x-o.nw*o.k);o.rot=-(o.rot||0);if(/<img|class="shp"|class="im"/.test(o.html))o.flip=!o.flip});renderPage();drawSel();push()}
 /* ---------- property edits ---------- */
 const hasOwn=x=>ownText(x),primText=r=>[r,...QA("*",r)].find(hasOwn)||r;
-function mutate(o,p,v){const n=nodeOf(o.id),r=rootOf(n);if(!r)return;const all=[r,...QA("*",r)];
+function mutate(o,p,v){if(o.path&&(p==="fill"||p==="bcol"||p==="bw"||p==="rad"||p==="color")){const q=o.path;if(p==="fill"||p==="color"){if(q.c)q.fill=v==="none"?"none":v;else q.stroke=v==="none"?"none":v}else if(p==="bcol"){q.stroke=v;if(!q.sw)q.sw=4}else if(p==="bw"){q.sw=+v;if(!q.stroke||q.stroke==="none")q.stroke="#0b2a8a"}else if(p==="rad"){if(q.kind==="round"||q.kind==="rect"){const r=Math.min(50,+v/Math.min(o.nw,o.nh)*100),np=rrFix(r);np.fill=q.fill;np.stroke=q.stroke;np.sw=q.sw;o.path=np}}o.html=pathHTML(o);refresh(o);return}
+  const n=nodeOf(o.id),r=rootOf(n);if(!r)return;const all=[r,...QA("*",r)];
   if(p==="color")all.forEach(x=>x.style&&(x.style.color=v));
   else if(p==="fill")r.style.background=v==="none"?"transparent":v;
   else if(p==="bcol"){r.style.borderStyle=r.style.borderStyle||"solid";r.style.borderColor=v;if(!parseFloat(getComputedStyle(r).borderTopWidth))r.style.borderWidth="4px"}
@@ -393,17 +503,75 @@ const imgTargets=t=>{const a=QA("img.im,img.bgp",t),b=QA(".shp svg",t);return a.
 const hasImg=o=>{const t=document.createElement("div");t.innerHTML=o.html;const[a,b]=imgTargets(t);return a.length+b.length>0};
 function replaceImg(o,u){const t=document.createElement("div");t.innerHTML=o.html;const[a,b]=imgTargets(t);a.forEach(i=>i.setAttribute("src",u));b.forEach(sv=>{const im=document.createElement("img");im.className="im";im.setAttribute("src",u);sv.replaceWith(im)});o.html=t.innerHTML;refresh(o);push();drawPH()}
 const changeImg=id=>pickFile(u=>{const o=byId(id);if(o)replaceImg(o,u)});
+/* ---------- Photo editor: select parts, remove them, replace the background ---------- */
+function photoEditor(id){const o=byId(id);if(!o)return;const t0=document.createElement("div");t0.innerHTML=o.html;const im0=t0.querySelector("img[src]");if(!im0){toast("Upload a photo first, then you can select and remove parts of it.");return}
+  const img=new Image();img.crossOrigin="anonymous";img.onload=()=>start(img);img.onerror=()=>toast("This photo could not be opened for editing.");img.src=im0.getAttribute("src");
+  function start(img){const cap=1400,k=Math.min(1,cap/Math.max(img.naturalWidth,img.naturalHeight)),W=Math.max(1,Math.round(img.naturalWidth*k)),H=Math.max(1,Math.round(img.naturalHeight*k));
+    const root=document.createElement("div");root.id="pe";
+    root.innerHTML=`<div class="pe-bar"><b>Photo tools</b><span class="pe-g" id="pe-tools"><button data-tl="wand" class="on" title="Click an area of similar colour">Magic wand</button><button data-tl="lasso" title="Draw around the part you want">Lasso</button><button data-tl="rect" title="Drag a box">Box</button><button data-tl="brush" title="Rub parts out">Erase brush</button></span>
+      <label>Match <input type="range" id="pe-tol" min="1" max="100" value="30" style="width:90px"></label><label><input type="checkbox" id="pe-con" checked> Touching only</label><label>Brush <input type="range" id="pe-bs" min="4" max="120" value="30" style="width:80px"></label></div>
+      <div class="pe-bar"><button class="pe-r" id="pe-rm" title="Delete">Remove selection</button><button id="pe-auto">Select background</button><button id="pe-inv">Invert</button><button id="pe-all">Select all</button><button id="pe-none">Deselect</button><span class="pe-g"><input type="color" id="pe-col" value="#ffffff"><button id="pe-fill">Fill selection with colour</button><button id="pe-pic">Fill selection with picture…</button></span><button id="pe-un">Undo</button><button id="pe-re">Redo</button><button id="pe-rs">Reset photo</button><label>Zoom <input type="range" id="pe-z" min="10" max="300" value="100" style="width:90px"></label><span style="flex:1"></span><button id="pe-x">Cancel</button><button class="pe-ok" id="pe-ok">Apply to design</button></div>
+      <div class="pe-hint">Shift+click or Shift+drag adds to the selection, Alt subtracts. Press Remove selection (or Delete) to cut the selected part out completely. Removed parts become transparent.</div>
+      <div class="pe-st"><div class="pe-cw"><canvas id="pe-c"></canvas><canvas id="pe-o"></canvas></div></div>`;
+    document.body.appendChild(root);const $$=q=>root.querySelector(q),cv=$$("#pe-c"),ov=$$("#pe-o"),cx=cv.getContext("2d",{willReadFrequently:true}),ox=ov.getContext("2d");cv.width=ov.width=W;cv.height=ov.height=H;cx.drawImage(img,0,0,W,H);
+    let mask=new Uint8Array(W*H),tool="wand",zoom=1,hist=[cx.getImageData(0,0,W,H)],hi=0,drag=null;const orig=cx.getImageData(0,0,W,H);
+    const setZ=()=>{cv.style.width=ov.style.width=W*zoom+"px";cv.style.height=ov.style.height=H*zoom+"px";$$("#pe-z").value=Math.round(zoom*100)},fit=()=>{const st=$$(".pe-st");zoom=Math.max(.1,Math.min(1.5,(st.clientWidth-30)/W,(st.clientHeight-30)/H));setZ()};
+    const drawSel=()=>{const d=ox.createImageData(W,H),a=d.data;for(let i=0;i<mask.length;i++)if(mask[i]){const j=i*4;a[j]=30;a[j+1]=120;a[j+2]=255;a[j+3]=120}ox.putImageData(d,0,0)};
+    const commit=()=>{hist=hist.slice(0,hi+1);hist.push(cx.getImageData(0,0,W,H));if(hist.length>12)hist.shift();hi=hist.length-1};
+    const pos=ev=>{const r=cv.getBoundingClientRect();return[Math.max(0,Math.min(W-1,Math.floor((ev.clientX-r.left)/r.width*W))),Math.max(0,Math.min(H-1,Math.floor((ev.clientY-r.top)/r.height*H)))]};
+    const combine=(res,ev)=>{if(ev&&ev.altKey){for(let i=0;i<mask.length;i++)if(res[i])mask[i]=0}else if(ev&&ev.shiftKey){for(let i=0;i<mask.length;i++)if(res[i])mask[i]=1}else mask=res;drawSel()};
+    const wandRes=(x,y,tol,contig)=>{const d=cx.getImageData(0,0,W,H).data,i0=(y*W+x)*4,r=d[i0],g=d[i0+1],b=d[i0+2],a0=d[i0+3],thr=tol*2.2,t2=thr*thr,res=new Uint8Array(W*H);
+      const near=i=>{const j=i*4,dr=d[j]-r,dg=d[j+1]-g,db=d[j+2]-b,da=d[j+3]-a0;return dr*dr+dg*dg+db*db+da*da<=t2};
+      if(!contig){for(let i=0;i<res.length;i++)if(near(i))res[i]=1;return res}
+      const st=[y*W+x];res[y*W+x]=1;const go=(qx,qy)=>{if(qx<0||qy<0||qx>=W||qy>=H)return;const q=qy*W+qx;if(!res[q]&&near(q)){res[q]=1;st.push(q)}};
+      while(st.length){const p=st.pop(),px=p%W,py=(p-px)/W;go(px-1,py);go(px+1,py);go(px,py-1);go(px,py+1)}return res};
+    const fromPath=draw=>{const t=document.createElement("canvas");t.width=W;t.height=H;const c=t.getContext("2d");c.fillStyle="#000";draw(c);const d=c.getImageData(0,0,W,H).data,res=new Uint8Array(W*H);for(let i=0;i<res.length;i++)if(d[i*4+3]>127)res[i]=1;return res};
+    const edit=fn=>{const id=cx.getImageData(0,0,W,H),d=id.data;let n=0;for(let i=0;i<mask.length;i++)if(mask[i]){fn(d,i*4,i);n++}if(!n){toast("Select a part of the photo first.");return false}cx.putImageData(id,0,0);commit();mask=new Uint8Array(W*H);drawSel();return true};
+    const col=()=>{const h=$$("#pe-col").value;return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]};
+    const stroke=(x0,y0,x1,y1)=>{cx.save();cx.globalCompositeOperation="destination-out";cx.lineCap=cx.lineJoin="round";cx.lineWidth=+$$("#pe-bs").value/zoom;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();cx.restore()};
+    const sizeTool=()=>{ov.style.cursor=tool==="brush"?"cell":"crosshair"};
+    root.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>{tool=b.dataset.tl;root.querySelectorAll("[data-tl]").forEach(x=>x.classList.toggle("on",x===b));sizeTool()});
+    const surf=$$(".pe-cw");
+    surf.addEventListener("pointerdown",ev=>{if(ev.target!==ov&&ev.target!==cv)return;ev.preventDefault();surf.setPointerCapture(ev.pointerId);const[x,y]=pos(ev);
+      if(tool==="wand"){combine(wandRes(x,y,+$$("#pe-tol").value,$$("#pe-con").checked),ev);return}
+      drag={x0:x,y0:y,pts:[[x,y]],last:[x,y],ev};if(tool==="brush"){stroke(x,y,x,y)}});
+    surf.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=pos(ev);
+      if(tool==="brush"){stroke(drag.last[0],drag.last[1],x,y);drag.last=[x,y];return}
+      drag.last=[x,y];ox.clearRect(0,0,W,H);drawSel();ox.save();ox.strokeStyle="#fff";ox.setLineDash([6,4]);ox.lineWidth=2;ox.beginPath();
+      if(tool==="lasso"){drag.pts.push([x,y]);drag.pts.forEach((q,i)=>i?ox.lineTo(q[0],q[1]):ox.moveTo(q[0],q[1]))}else ox.rect(drag.x0,drag.y0,x-drag.x0,y-drag.y0);ox.stroke();ox.restore()});
+    const up=ev=>{if(!drag)return;const d=drag;drag=null;
+      if(tool==="brush"){commit();return}
+      const res=tool==="lasso"?fromPath(c=>{c.beginPath();d.pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()}):fromPath(c=>c.fillRect(Math.min(d.x0,d.last[0]),Math.min(d.y0,d.last[1]),Math.abs(d.last[0]-d.x0)+1,Math.abs(d.last[1]-d.y0)+1));combine(res,d.ev)};
+    surf.addEventListener("pointerup",up);surf.addEventListener("pointercancel",up);
+    const doRemove=()=>edit((d,j)=>{d[j+3]=0});
+    $$("#pe-rm").onclick=doRemove;
+    $$("#pe-auto").onclick=()=>{const tol=+$$("#pe-tol").value,acc=new Uint8Array(W*H);[[0,0],[W-1,0],[0,H-1],[W-1,H-1],[W>>1,0],[W>>1,H-1],[0,H>>1],[W-1,H>>1]].forEach(([x,y])=>{const r=wandRes(x,y,tol,true);for(let i=0;i<acc.length;i++)if(r[i])acc[i]=1});mask=acc;drawSel();toast("Background selected. Press Remove selection. Change “Match” if it picked too little or too much.")};
+    $$("#pe-inv").onclick=()=>{for(let i=0;i<mask.length;i++)mask[i]^=1;drawSel()};$$("#pe-all").onclick=()=>{mask.fill(1);drawSel()};$$("#pe-none").onclick=()=>{mask=new Uint8Array(W*H);drawSel()};
+    $$("#pe-fill").onclick=()=>{const[r,g,b]=col();edit((d,j)=>{d[j]=r;d[j+1]=g;d[j+2]=b;d[j+3]=255})};
+    $$("#pe-pic").onclick=()=>{if(!mask.some(v=>v)){toast("Select a part of the photo first.");return}pickFile(u=>{const im=new Image();im.onload=()=>{const t=document.createElement("canvas");t.width=W;t.height=H;const c=t.getContext("2d"),s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;c.drawImage(im,(W-w)/2,(H-h)/2,w,h);const pd=c.getImageData(0,0,W,H).data;edit((d,j)=>{d[j]=pd[j];d[j+1]=pd[j+1];d[j+2]=pd[j+2];d[j+3]=255})};im.src=u})};
+    $$("#pe-un").onclick=()=>{if(hi>0){hi--;cx.putImageData(hist[hi],0,0)}};$$("#pe-re").onclick=()=>{if(hi<hist.length-1){hi++;cx.putImageData(hist[hi],0,0)}};
+    $$("#pe-rs").onclick=()=>{cx.putImageData(orig,0,0);commit();mask=new Uint8Array(W*H);drawSel()};
+    $$("#pe-z").oninput=()=>{zoom=$$("#pe-z").value/100;setZ()};
+    const close=()=>{removeEventListener("keydown",kh,true);removeEventListener("resize",fit);root.remove()};
+    const kh=ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)&&ev.key!=="Escape")return;const c=ev.ctrlKey||ev.metaKey,k=ev.key.toLowerCase();ev.stopPropagation();
+      if(k==="delete"||k==="backspace"){ev.preventDefault();doRemove()}else if(k==="escape")close();else if(c&&k==="z"){ev.preventDefault();$$("#pe-un").click()}else if(c&&k==="y"){ev.preventDefault();$$("#pe-re").click()}else if(c&&k==="d"){ev.preventDefault();$$("#pe-none").click()}else if(c&&k==="a"){ev.preventDefault();$$("#pe-all").click()}};
+    addEventListener("keydown",kh,true);addEventListener("resize",fit);$$("#pe-x").onclick=close;
+    $$("#pe-ok").onclick=()=>{const url=cv.toDataURL("image/png"),t=document.createElement("div");t.innerHTML=o.html;t.querySelectorAll("img[src]").forEach(i=>i.setAttribute("src",url));o.html=t.innerHTML;refresh(o);push();drawPH();close();toast("Photo updated. Removed parts are transparent, so you can put any colour or picture behind it.")};
+    fit();drawSel();sizeTool()}}
 /* ---------- left panel ---------- */
-const FONTS=[["UAFSans","Montserrat"],["UAFPop","Poppins"],["UAFSerif","Lora (serif)"],["Arial","Arial"],["Verdana","Verdana"],["Georgia","Georgia"],["Times New Roman","Times"],["Trebuchet MS","Trebuchet"],["Impact","Impact"],["Courier New","Courier"]];
+const FONTS=[["UAFSans","Montserrat"],["UAFPop","Poppins"],["UAFSerif","Lora (serif)"],["GreatVibes","Great Vibes (script)"],["Allura","Allura (script)"],["SaintD","Mrs Saint Delafield (script)"],["MrDafoe","Mr Dafoe (brush)"],["Yellowtail","Yellowtail (script)"],["Kaushan","Kaushan Script"],["CaveatBrush","Caveat Brush"],["Lobster","Lobster"],["Playfair","Playfair Display"],["Marcellus","Marcellus"],["Anton","Anton (condensed)"],["Antonio","Antonio (tall)"],["ArchivoBlack","Archivo Black"],["Lilita","Lilita One"],["Rubik","Rubik"],["FiraXC","Fira Condensed"],["Arial","Arial"],["Verdana","Verdana"],["Georgia","Georgia"],["Times New Roman","Times"],["Trebuchet MS","Trebuchet"],["Impact","Impact"],["Courier New","Courier"]];
 const nm=(a,b,v,x="")=>`<div><label>${a}</label><input type="number" data-p="${b}" value="${Math.round(v)}" ${x}></div>`,rg=(a,b,v,mn,mx)=>`<div><label>${a}</label><input type="range" data-p="${b}" min="${mn}" max="${mx}" value="${v}"></div>`;
-function labelOf(o){if(o.name)return o.name;const t=document.createElement("div");t.innerHTML=o.html;const s=(t.textContent||"").trim().replace(/\s+/g," ");return s?s.slice(0,22):t.querySelector("img,svg")?"Image":"Shape"}
+function labelOf(o){if(o.name)return o.name;const t=document.createElement("div");t.innerHTML=o.html;const s=(t.textContent||"").trim().replace(/\s+/g," ");if(s)return s.slice(0,24);if(o.path)return "Shape";return t.querySelector("img,.shp")?"Photo / picture":t.querySelector("svg")?"Drawing":"Shape"}
+function uniq(o,list){const b=labelOf(o),same=(list||OBJ).filter(x=>labelOf(x)===b);return same.length>1?b+" "+(same.indexOf(o)+1):b}
+function renameObj(id){const o=byId(id);if(!o)return;const n=prompt("Give this object a name (you will see it in the Objects list and in Reel It):",labelOf(o));if(n===null)return;o.name=n.trim()||undefined;listLayers();push()}
+function flashObj(id){const n=nodeOf(id);if(!n)return;n.style.outline="4px solid #e8283a";n.style.outlineOffset="3px";setTimeout(()=>{n.style.outline="";n.style.outlineOffset=""},1400)}
 const multiPanel=A=>{const grp=A.some(o=>o.g),one=A.every(o=>o.g&&o.g===A[0].g);return `<h4>${one?"Group":"Selection"} · ${A.length} objects</h4><div class="hint">Hold the red ∆ in the middle and drag to move everything together. Drag the corner square to resize.</div><div class="row"><button class="bt n" data-a="group">Group (Ctrl+G)</button><button class="bt" data-a="ungroup" ${grp?"":"disabled"}>Ungroup</button></div><h4>Arrange</h4><div class="row"><button class="bt" data-a="front">To front</button><button class="bt" data-a="fwd">Forward</button><button class="bt" data-a="back">Backward</button><button class="bt" data-a="bottom">To back</button></div><div class="row" style="margin-top:4px"><button class="bt" data-a="cenh">Center H</button><button class="bt" data-a="cenv">Center V</button></div><div class="row" style="margin-top:4px"><button class="bt" data-a="copy">Copy</button><button class="bt" data-a="paste">Paste</button><button class="bt" data-a="dup">Duplicate</button><button class="bt p" data-a="del">Delete</button></div><div class="hint">Colour buttons above apply to every selected object.</div>`};
-function drawProps(){const p=$("props"),o=byId(SEL);let h="";const ML=selList();if(ML.length>1){p.innerHTML=multiPanel(ML);return}
+function drawProps(){const p=$("props"),o=byId(SEL);let h="";if(NE&&o){p.innerHTML=nePanel();return}const ML=selList();if(ML.length>1){p.innerHTML=multiPanel(ML);return}
   if(!o){h=`<h4>Page</h4><div class="g2"><div><label>Background</label><input type="color" id="pgc" value="${/^#/.test(PG.bg)?PG.bg:"#ffffff"}"></div><div><label>Size</label><div class="hint">${PG.w}×${PG.h}px</div></div></div><div class="row" style="margin-top:6px"><button class="bt" data-a="page">Page setup…</button><button class="bt" data-a="bg">Backgrounds…</button></div><h4>Quick add</h4><div class="row"><button class="bt" data-a="text">Text</button><button class="bt" data-a="img">Image</button><button class="bt" data-a="rect">Shape</button></div><div class="hint">Tap an item on the page to edit it, or open the Designs menu to start from a ready design.</div>`}
   else{const t=document.createElement("div");t.innerHTML=o.html;const txt=!!(t.textContent||"").trim(),f=o.fl||{},img=hasImg(o);
-   h=`<h4>${esc(labelOf(o))}${o.lock?" (locked)":""}</h4><div class="g2">${nm("X","x",o.x)}${nm("Y","y",o.y)}${nm("Width","nw",o.nw)}${nm("Height","nh",o.nh)}</div>
+   h=`<h4>${esc(labelOf(o))}${o.lock?" (locked)":""}</h4><div class="g2">${nm("X","x",o.x)}${nm("Y","y",o.y)}${nm("Width","nw",o.nw)}${nm("Height","nh",o.nh)}</div>${shapeSec(o)}
    <div class="g1">${rg("Size %","k",Math.round(o.k*100),5,400)}${rg("Rotate °","rot",o.rot||0,-180,180)}${rg("Transparency (opacity %)","op",Math.round((o.op==null?1:o.op)*100),0,100)}</div>
-   ${img?`<h4>Image</h4><div class="row"><button class="bt p" data-a="chimg">Upload / change image</button><button class="bt" data-p="flip" data-t="1">Mirror</button></div>`:""}
+   ${img?`<h4>Image</h4><div class="row"><button class="bt p" data-a="chimg">Upload / change image</button><button class="bt" data-p="flip" data-t="1">Mirror</button></div><div class="row" style="margin-top:4px"><button class="bt n" data-a="cutout" style="width:100%">✂ Select / remove / change background</button></div>`:""}
    ${txt?`<h4>Text</h4><div class="g2"><div><label>Font</label><select data-p="ff">${FONTS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join("")}</select></div><div><label>Size (px)</label><input type="number" data-p="fs" value="${Math.round(parseFloat(getComputedStyle(primText(rootOf(nodeOf(o.id))||document.body)).fontSize)||24)}"></div></div><div class="row" style="margin-top:5px"><button class="bt" data-p="b" data-t="1"><b>B</b></button><button class="bt" data-p="i" data-t="1"><i>I</i></button><button class="bt" data-p="u" data-t="1"><u>U</u></button><button class="bt" data-p="al" data-v="left">⟸</button><button class="bt" data-p="al" data-v="center">≡</button><button class="bt" data-p="al" data-v="right">⟹</button></div>`:""}
    <h4>Colors</h4><div class="g2"><div><label>Text</label><input type="color" data-p="color" value="#101828"></div><div><label>Fill</label><input type="color" data-p="fill" value="#0b2a8a"></div><div><label>Border</label><input type="color" data-p="bcol" value="#0b2a8a"></div><div><label>Border width</label><input type="number" data-p="bw" value="0" min="0"></div><div><label>Corner radius</label><input type="number" data-p="rad" value="0" min="0"></div><div><label>&nbsp;</label><button class="bt" data-p="fill" data-v="none">No fill</button></div></div>
    <h4>Lighting</h4><div class="g1">${rg("Brightness %","br",f.br??100,20,200)}${rg("Contrast %","co",f.co??100,20,200)}${rg("Saturation %","sa",f.sa??100,0,300)}${rg("Blur px","bl",f.bl||0,0,30)}<label><input type="checkbox" data-p="sh" ${o.sh?"checked":""}> Shadow</label></div>
@@ -412,7 +580,7 @@ function drawProps(){const p=$("props"),o=byId(SEL);let h="";const ML=selList();
 $("props").addEventListener("input",ev=>{const t=ev.target;if(t.id==="pgc"){PG.bg=t.value;$("page").style.background=t.value;return}const p=t.dataset.p;if(!p||t.type==="button")return;if(t.type==="checkbox")setProp(p,t.checked,1);else if(t.type==="range"||t.type==="color")setProp(p,t.value,0)});
 $("props").addEventListener("change",ev=>{const t=ev.target;if(t.id==="pgc"){push();return}const p=t.dataset.p;if(!p)return;if(t.type==="range"||t.type==="color"||t.type==="number"||t.tagName==="SELECT")setProp(p,t.value,1)});
 $("props").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a,p=b.dataset.p;if(p){setProp(p,b.dataset.v||"",1);if(p==="lock"||p==="hide")return;return}
-  const o=byId(SEL);({page:()=>dlgPage(),bg:()=>dlgBg(),text:()=>addText(),img:addImage,rect:()=>addShape("rect"),chimg:()=>o&&changeImg(o.id),group,ungroup,front:()=>z("front"),fwd:()=>z("fwd"),back:()=>z("back"),bottom:()=>z("bottom"),cenh:()=>cen("h"),cenv:()=>cen("v"),copy,paste,dup,del})[a]?.()});
+  const o=byId(SEL);({page:()=>dlgPage(),bg:()=>dlgBg(),text:()=>addText(),img:addImage,rect:()=>addShape("rect"),chimg:()=>o&&changeImg(o.id),group,ungroup,cutout:()=>o&&photoEditor(o.id),nodes:()=>o&&nodeEdit(o.id),neCorner:()=>neCorner(),neSmooth:()=>neSmooth(),neDel,neAdd,neAllCurve:()=>neSmooth(1),neAllStraight:()=>neCorner(1),neDone:()=>endNE(),neMoveM:()=>neMode("move"),neOutM:()=>neMode("out"),neInM:()=>neMode("in"),front:()=>z("front"),fwd:()=>z("fwd"),back:()=>z("back"),bottom:()=>z("bottom"),cenh:()=>cen("h"),cenv:()=>cen("v"),copy,paste,dup,del})[a]?.()});
 /* placeholders tab */
 function leafs(t){return QA("*",t).filter(el=>!el.closest("defs,clipPath")&&el.tagName!=="STYLE"&&(el.children.length===0||[...el.children].every(c=>c.tagName==="BR"))&&(el.textContent||"").trim())}
 const toTxt=el=>{const c=el.cloneNode(true);QA("br",c).forEach(b=>b.replaceWith("\n"));return c.textContent};
@@ -422,8 +590,8 @@ function drawPH(){const box=$("ph");if(!box)return;if(document.activeElement&&bo
 $("ph").addEventListener("input",ev=>{const t=ev.target,o=byId(t.dataset.o);if(!o)return;const d=document.createElement("div");d.innerHTML=o.html;const el=leafs(d)[+t.dataset.i];if(!el)return;el.innerHTML="";t.value.split("\n").forEach((s,i,a)=>{el.append(document.createTextNode(s));if(i<a.length-1)el.append(document.createElement("br"))});o.html=d.innerHTML;refresh(o)});
 $("ph").addEventListener("change",push);
 $("ph").addEventListener("click",ev=>{const b=ev.target.closest("[data-ci]");if(b)changeImg(b.dataset.ci)});
-function listLayers(){const L=$("layers");if(!L)return;L.innerHTML=[...OBJ].reverse().map(o=>`<div class="u-rrow" style="background:${(o.id===SEL||MS.includes(o.id))?"#dfe6fb":""}"><span data-sl="${o.id}" style="cursor:pointer;flex:1">${o.hide?"🚫 ":""}${o.lock?"🔒 ":""}${esc(labelOf(o))}</span></div>`).join("")}
-$("layers").addEventListener("click",ev=>{const s=ev.target.closest("[data-sl]");if(s)select(s.dataset.sl,false,true)});
+function listLayers(){const L=$("layers");if(!L)return;L.innerHTML='<div class="hint" style="padding:4px 2px">Every item on the page, top first. Click one to select it. Press ✎ to give it a name you will recognise in Reel It.</div>'+[...OBJ].reverse().map(o=>`<div class="u-rrow" style="background:${(o.id===SEL||MS.includes(o.id))?"#dfe6fb":""}"><span data-sl="${o.id}" style="cursor:pointer;flex:1"><small style="color:#889">#${OBJ.indexOf(o)+1}</small> ${o.hide?"🚫 ":""}${o.lock?"🔒 ":""}${esc(uniq(o))}</span><button class="bt" data-rn="${o.id}" title="Rename this object" style="padding:2px 7px">✎</button></div>`).join("")}
+$("layers").addEventListener("click",ev=>{const r=ev.target.closest("[data-rn]");if(r){renameObj(r.dataset.rn);return}const s=ev.target.closest("[data-sl]");if(s)select(s.dataset.sl,false,true)});$("layers").addEventListener("dblclick",ev=>{const s=ev.target.closest("[data-sl]");if(s)renameObj(s.dataset.sl)});
 function setTab(t){TAB=t;QA(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("props").style.display=t==="opt"?"":"none";$("ph").style.display=t==="ph"?"":"none";$("layers").style.display=t==="ly"?"":"none";if(t==="ph")drawPH();if(t==="ly")listLayers()}
 QA(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 /* ---------- color bar ---------- */
@@ -433,17 +601,19 @@ $("cpick").addEventListener("change",ev=>applyBar(ev.target.value));
 /* ---------- dialogs + menus ---------- */
 function dlg(title,html,mount){$("dt").textContent=title;$("db").innerHTML=html;$("dlg").classList.add("on");mount&&mount($("db"))}
 const closeDlg=()=>$("dlg").classList.remove("on");$("dx").onclick=closeDlg;$("dlg").addEventListener("pointerdown",ev=>{if(ev.target.id==="dlg")closeDlg()});
-function menu(btn,items){const m=$("menu");m.innerHTML=items.map((x,i)=>x==="-"?"<hr>":`<button data-i="${i}">${x[0]}</button>`).join("");const r=btn.getBoundingClientRect();m.style.display="block";m.style.left=Math.min(r.left,innerWidth-200)+"px";m.style.top=r.bottom+"px";m.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;m.style.display="none";items[+b.dataset.i][1]()}}
+function menu(btn,items){const m=$("menu");m.innerHTML=items.map((x,i)=>x==="-"?"<hr>":x.h?`<div class="mh">${x.h}</div>`:x[2]?`<a href="${x[2]}" target="_blank" rel="noopener" data-lk="1">${x[0]}</a>`:`<button data-i="${i}">${x[0]}</button>`).join("");const r=btn.getBoundingClientRect();m.style.display="block";m.style.left=Math.min(r.left,innerWidth-200)+"px";m.style.top=r.bottom+"px";m.onclick=ev=>{if(ev.target.closest("a")){setTimeout(()=>m.style.display="none",50);return}const b=ev.target.closest("button");if(!b)return;m.style.display="none";items[+b.dataset.i][1]()}}
 addEventListener("pointerdown",ev=>{if(!ev.target.closest("#menu")&&!ev.target.closest(".mb"))$("menu").style.display="none"});
+const OL=(h,l)=>[{h},...l.map(([t,u])=>[t,null,u])];
 const MENUS={
- file:()=>[["New project",newProject],["Projects…  (Ctrl+O)",dlgProjects],["Open project from file…",openProj],"-",["Save project  (Ctrl+S)",()=>saveProj()],["Save project as…",()=>saveProj(true)],"-",["Add page",addPage],["Duplicate page",dupPage],["Delete page",delPage],"-",["Quick form mode (fill-in forms)",()=>location.href="quick.html"]],
+ online:()=>[...OL("Education & Testing",[["Liberia WAEC Result Checker","https://www.waecliberia.org"],["WAEC Private Candidate Registration","https://registration.waecliberia.org"]]),"-",...OL("Government & Civic Applications",[["Executive Mansion Liberia","https://www.emansion.gov.lr"],["Liberia Passport Online Registration","https://www.mofa.gov.lr"],["Liberia National Police Clearance Application","https://www.lnp.gov.lr"],["Liberia Revenue Authority (LRA) Portal","https://www.lra.gov.lr"]]),"-",...OL("Visa & International Services",[["U.S. Visa Application (DS-160 / CEAC)","https://ceac.state.gov/genniv/"],["U.S. Embassy Monrovia Visa Services","https://lr.usembassy.gov/visas/"]])],
+ file:()=>[["New project",newProject],["Projects…  (Ctrl+O)",dlgProjects],["Open .lich File…",openProj],"-",["Save  (Ctrl+S)",()=>saveProj()],["Save as…  (choose Projects list or device)",()=>saveProj(true)],"-",["Add page",addPage],["Duplicate page",dupPage],["Delete page",delPage],"-",["Quick form mode (fill-in forms)",()=>location.href="quick.html"]],
  edit:()=>[["Undo",undo],["Redo",redo],"-",["Copy",copy],["Paste",paste],["Duplicate",dup],["Delete",del],"-",["Select all  (Ctrl+A)",selectAll],["Group  (Ctrl+G)",group],["Ungroup  (Ctrl+Shift+G)",ungroup],"-",["Bring to front",()=>z("front")],["Move forward",()=>z("fwd")],["Move backward",()=>z("back")],["Send to back",()=>z("bottom")],"-",["Mirror whole page",mirrorPage],["Center horizontally",()=>cen("h")],["Center vertically",()=>cen("v")]],
- insert:()=>[["Text",()=>addText()],["Heading",()=>addText("HEADING",{html:`<div style="position:absolute;left:0;top:0;width:100%;font:900 90px/1 UAFSans;color:#0b2a8a">HEADING</div>`})],"-",["Rectangle",()=>addShape("rect")],["Rounded rectangle",()=>addShape("round")],["Circle",()=>addShape("circle")],["Triangle",()=>addShape("tri")],["Star",()=>addShape("star")],["Line",()=>addShape("line")],["Dashed line",()=>addShape("dash")],"-",["Image…",addImage],["Reference image (to trace)…",addRef],["Watermark…",dlgWm],["Header bar",()=>addBar(1)],["Footer bar",()=>addBar(0)]],
+ insert:()=>[["Text",()=>addText()],["Heading",()=>addText("HEADING",{html:`<div style="position:absolute;left:0;top:0;width:100%;font:900 90px/1 UAFSans;color:#0b2a8a">HEADING</div>`})],"-",["Rectangle",()=>addShape("rect")],["Rounded rectangle",()=>addShape("round")],["Circle",()=>addShape("circle")],["Triangle",()=>addShape("tri")],["Star",()=>addShape("star")],["Diamond",()=>addShape("diamond")],["Pentagon",()=>addShape("pent")],["Hexagon",()=>addShape("hex")],["Arrow",()=>addShape("arrow")],["Curve",()=>addShape("curve")],["Line",()=>addShape("line")],["Dashed line",()=>addShape("dash")],"-",["Edit shape nodes  (F10)",f10],"-",["Image…",addImage],["Reference image (to trace)…",addRef],["Watermark…",dlgWm],["Header bar",()=>addBar(1)],["Footer bar",()=>addBar(0)]],
  dl:()=>[["PNG image…",()=>dlgDl("png")],["JPG image…",()=>dlgDl("jpg")],["PDF document…",()=>dlgDl("pdf")]]};
-QA(".mb[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MENUS[m])menu(b,MENUS[m]());else({proj:dlgProjects,designs:dlgDesigns,page:dlgPage,reel:dlgReel,bg:dlgBg,set:dlgSet})[m]()});
+QA(".mb[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MENUS[m])menu(b,MENUS[m]());else({upd:doUpdate,proj:dlgProjects,designs:dlgDesigns,page:dlgPage,reel:dlgReel,bg:dlgBg,set:dlgSet})[m]()});
 $("print").onclick=doPrint;
 /* ---------- designs ---------- */
-const GROUPS=[["New: schools & institutions",["dz1","dz2","dz5"]],["New: events & programs",["dz3","dz4","dz6","dz9"]],["New: appeals & promos",["dz7","dz8","dz13","dz14"]],["New: quotes & facts",["dz10","dz11","dz12"]],["New: greetings & birthdays",["dz15","dz16","dz17","dz18","dz19"]],["Reference styles (new)",["intro","trust","next","tolu","sdg","sticky","days","leaders","pensa","swk","jpi","mandela"]],["Quotes",["quotea","quoteb","quotec","qphoto","qbub","qeye","qarch"]],["Announcements & events",["announce","event","upd","part","lc","launch2","countdown"]],["Partnership",["pt"]],["Celebrations & greetings",["bday","bday2","cong","nweek","hello","pills","rv","sun","wk","thanks"]],["Programs & causes",["nic","hep","don","ord","vol","vac","join","aware","statement","dayq","bignum"]],["Promos & services",["prod","hook","cta","pm","tc","sv","collage","fourgrid","cover"]],["Soap packs & bottles",["pkg1","pkg2","pkg3","pkg4"]]];
+const GROUPS=[["New: Christmas, church & promo",["cx1","cx2","cx3","cx4","cx5","cx6","cx7","cx8","cx9","cx10","cx11","cx12","cx13","cx14","cx15","cx16","cx17","cx18","cx19","cx20"]],["New: birthday collection",["bq1","bq2","bq3","bq4","bq5","bq6","bq7","bq8","bq9","bq10","bq11","bq12","bq13","bq14","bq15","bq16","bq17","bq18","bq19","bq20"]],["New: schools & institutions",["dz1","dz2","dz5"]],["New: events & programs",["dz3","dz4","dz6","dz9"]],["New: appeals & promos",["dz7","dz8","dz13","dz14"]],["New: quotes & facts",["dz10","dz11","dz12"]],["New: greetings & birthdays",["dz15","dz16","dz17","dz18","dz19"]],["Reference styles (new)",["intro","trust","next","tolu","sdg","sticky","days","leaders","pensa","swk","jpi","mandela"]],["Quotes",["quotea","quoteb","quotec","qphoto","qbub","qeye","qarch"]],["Announcements & events",["announce","event","upd","part","lc","launch2","countdown"]],["Partnership",["pt"]],["Celebrations & greetings",["bday","bday2","cong","nweek","hello","pills","rv","sun","wk","thanks"]],["Programs & causes",["nic","hep","don","ord","vol","vac","join","aware","statement","dayq","bignum"]],["Promos & services",["prod","hook","cta","pm","tc","sv","collage","fourgrid","cover"]],["Soap packs & bottles",["pkg1","pkg2","pkg3","pkg4"]]];
 function dlgDesigns(){dlg("Designs",`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="dq" placeholder="Search designs…" style="flex:1;min-width:140px"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="duaf" style="width:auto"> UAF colors</label><select id="dfit" style="width:auto"><option value="own">Open at design size</option><option value="page">Fit on current page</option></select></div><div id="dgal"></div>`,b=>{
   const g=$("dgal");g.innerHTML=GROUPS.map(([n,ks])=>`<div class="gh" data-g>${n}</div><div class="gal">${ks.filter(k=>T[k]).map(k=>{const t=T[k];D=brandD(t);const o=t.r(defs(t)),s=142/t.w;return `<button class="gi" data-k="${k}" data-n="${t.name.toLowerCase()}"><div class="th" style="height:${t.h*s}px"><div class="tf ${o.cls}" style="width:${t.w}px;height:${t.h}px;transform:scale(${s})">${o.html}</div></div><span>${t.name}</span></button>`}).join("")}</div>`).join("");
   g.onclick=ev=>{const c=ev.target.closest(".gi");if(c){closeDlg();loadDesign(c.dataset.k,{uaf:$("duaf").checked,own:$("dfit").value==="own"})}};
@@ -451,6 +621,7 @@ function dlgDesigns(){dlg("Designs",`<div style="display:flex;gap:8px;flex-wrap:
 function measure(el,host){if(el.offsetWidth!=null&&typeof el.offsetLeft==="number"){let x=0,y=0,n=el;while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}const r=el.getBoundingClientRect(),h=host.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
 const looksText=el=>(el.textContent||"").trim()&&!el.querySelector("img,svg,.shp")&&el.tagName!=="svg"&&el.tagName!=="IMG";
 const FONTSET=['800 20px UAFSans','900 20px UAFSans','600 20px UAFSans','italic 800 20px UAFSans','500 20px UAFSerif','700 20px UAFSerif','italic 500 20px UAFSerif','400 20px UAFPop','500 20px UAFPop','700 20px UAFPop'];
+XF.forEach(f=>FONTSET.push(`${f[2]==="italic"?"italic ":""}${f[3]} 20px ${f[0]}`));
 const loadFonts=()=>Promise.all(FONTSET.map(f=>document.fonts.load(f))).then(()=>document.fonts.ready);
 async function loadDesign(key,opt={}){const t=T[key];await loadFonts();D=brandD(t);const vals=defs(t);if(opt.uaf&&t.f.some(x=>x[0]==="th"))vals.th="u";const o=t.r(vals);
   const host=document.createElement("div");host.className="tf "+o.cls;host.style.cssText=`position:absolute;left:-99999px;top:0;width:${t.w}px;height:${t.h}px`;host.innerHTML=o.html;document.body.appendChild(host);
@@ -477,8 +648,8 @@ const dlgWm=()=>dlg("Watermark",`<label>Watermark text</label><input id="wmt" va
 /* ---------- export ---------- */
 const IMGC={};let FF="";
 const b64=async u=>{const b=await (await fetch(u)).blob();return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
-async function prep(){if(FF)return;for(const[n,u,st,w]of[["UAFSans","sans.woff","normal","100 900"],["UAFSans","sansi.woff","italic","100 900"],["UAFSerif","serif.woff","normal","400 700"],["UAFSerif","serifi.woff","italic","400 700"],["UAFPop","pop4.woff","normal","400"],["UAFPop","pop5.woff","normal","500"],["UAFPop","pop7.woff","normal","700"]])FF+=`@font-face{font-family:${n};font-style:${st};font-weight:${w};src:url(${await b64(u)}) format("woff")}`}
-async function snapPage(sc=1,mod,wait=250,jpg){await prep();const f=$("page").cloneNode(true);f.removeAttribute("id");f.style.transform="none";f.style.boxShadow="none";f.style.position="relative";f.style.overflow="hidden";QA("[contenteditable]",f).forEach(x=>x.removeAttribute("contenteditable"));
+async function prep(){if(FF)return;for(const[n,u,st,w]of[["UAFSans","sans.woff","normal","100 900"],["UAFSans","sansi.woff","italic","100 900"],["UAFSerif","serif.woff","normal","400 700"],["UAFSerif","serifi.woff","italic","400 700"],["UAFPop","pop4.woff","normal","400"],["UAFPop","pop5.woff","normal","500"],["UAFPop","pop7.woff","normal","700"]])FF+=`@font-face{font-family:${n};font-style:${st};font-weight:${w};src:url(${await b64(u)}) format("woff")}`;for(const[n,u,st,w]of XF)FF+=`@font-face{font-family:${n};font-style:${st};font-weight:${w};src:url(${await b64(u)}) format("woff")}`;}
+async function snapPage(sc=1,mod,wait=250,jpg){await prep();const f=$("page").cloneNode(true);f.removeAttribute("id");f.style.transform="none";f.style.boxShadow="none";f.style.position="relative";f.style.left="0";f.style.top="0";f.style.overflow="hidden";QA("[contenteditable]",f).forEach(x=>x.removeAttribute("contenteditable"));
   if(mod)mod(f);for(const i of QA("img",f)){const q=i.getAttribute("src");if(q&&!q.startsWith("data:"))i.setAttribute("src",IMGC[q]||(IMGC[q]=await b64(q)))}
   const W=PG.w,H=PG.h;sc=Math.min(sc,Math.sqrt(1.6e7/(W*H)));
   const xml=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${FF}${$("css").textContent}]]></style>${new XMLSerializer().serializeToString(f)}</div></foreignObject></svg>`;
@@ -517,7 +688,7 @@ function delPage(){if(PAGES.length<2){toast("A project needs at least one page."
 $("pg-prev").onclick=()=>goPage(CUR-1);$("pg-next").onclick=()=>goPage(CUR+1);$("pg-add").onclick=addPage;$("pg-dup").onclick=dupPage;$("pg-del").onclick=delPage;$("pg-sel").onchange=()=>goPage(+$("pg-sel").value);
 /* ---------- projects (saved in this app + .lich file) ---------- */
 const projData=()=>{stash();return{v:2,name:PROJ.name,cur:CUR,UID,pages:PAGES.map(p=>({PG:p.PG,OBJ:p.OBJ}))}};
-function openData(o,meta){const pages=o.pages||[{PG:o.PG,OBJ:o.OBJ}];PAGES=pages.map(p=>({PG:p.PG,OBJ:p.OBJ,HIST:[],HI:-1}));CUR=Math.min(Math.max(o.cur||0,0),PAGES.length-1);UID=Math.max(o.UID||1,UID);PROJ=meta?{id:meta.id,name:meta.name}:{id:"",name:o.name||""};loadPageRec(PAGES[CUR]);DIRTY=false}
+function openData(o,meta){const pages=o.pages||[{PG:o.PG,OBJ:o.OBJ}];PAGES=pages.map(p=>({PG:p.PG,OBJ:p.OBJ,HIST:[],HI:-1}));CUR=Math.min(Math.max(o.cur||0,0),PAGES.length-1);UID=Math.max(o.UID||1,UID);PROJ=meta?{id:meta.id,name:meta.name,fh:meta.fh||null}:{id:"",name:o.name||"",fh:null};loadPageRec(PAGES[CUR]);DIRTY=false}
 function newProject(){if(DIRTY&&!confirm("Start a new project? Unsaved changes will be lost."))return;PROJ={id:"",name:""};PG={w:794,h:1123,bg:"#ffffff",name:"A4"};OBJ=[];HIST=[];HI=-1;CUR=0;PAGES=[{PG,OBJ,HIST,HI}];loadPageRec(PAGES[0]);DIRTY=false}
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("lich-designers",1);r.onupgradeneeded=()=>{r.result.createObjectStore("meta",{keyPath:"id"});r.result.createObjectStore("data",{keyPath:"id"})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const idbDo=async(stores,mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction(stores,mode);let q;try{q=fn(t)}catch(x){rej(x);return}t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
@@ -526,57 +697,127 @@ const idbGet=id=>idbDo(["data"],"readonly",t=>t.objectStore("data").get(id));
 const idbPut=(m,json)=>idbDo(["meta","data"],"readwrite",t=>{t.objectStore("meta").put(m);t.objectStore("data").put({id:m.id,json})});
 const idbDel=id=>idbDo(["meta","data"],"readwrite",t=>{t.objectStore("meta").delete(id);t.objectStore("data").delete(id)});
 const newId=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function saveProj(as){if(!PROJ.id||as)dlgName(as);else doSave()}
-function dlgName(as){dlg("Save project",`<label>Project name</label><input id="pjn" value="${esc(PROJ.name||"My project")}" maxlength="60"><div class="row"><button class="bt p" id="pjok">Save</button></div><div class="hint">The project is kept in the Projects menu and also downloaded as a .lich file.</div>`,()=>{const i=$("pjn");i.focus();i.select();const go=()=>{PROJ={id:(as||!PROJ.id)?newId():PROJ.id,name:i.value.trim()||"My project"};closeDlg();doSave()};$("pjok").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}})}
-async function doSave(){endEdit();const json=JSON.stringify(projData()),meta={id:PROJ.id,name:PROJ.name,t:Date.now(),n:PAGES.length,thumb:""};let ok=true;
-  try{const old=await idbGet(PROJ.id).catch(()=>0),om=(await idbList()).find(x=>x.id===PROJ.id);if(om)meta.thumb=om.thumb||"";await idbPut(meta,json)}catch(x){ok=false}
-  saveBlob(new Blob([json],{type:"application/json"}),safeName(PROJ.name)+".lich");DIRTY=false;toast(`Saved “${PROJ.name}” · ${PAGES.length} page${PAGES.length>1?"s":""}${ok?"":" (file only, the Projects list is unavailable here)"}`);
-  if(ok)snapPage(Math.min(1,150/PG.w),null,0,true).then(async c=>{meta.thumb=c.toDataURL("image/jpeg",.7);await idbPut(meta,json)}).catch(()=>{})}
+const hasFS=!!window.showSaveFilePicker,LICH_TYPES=[{description:"LICH project",accept:{"application/json":[".lich"]}}];
+async function firstThumb(){const orig=CUR;endEdit();stash();let c;try{if(orig!==0){CUR=0;loadPageRec(PAGES[0]);await sleep(150)}c=await snapPage(Math.min(1,180/PG.w),null,0,true)}finally{if(CUR!==orig){CUR=orig;loadPageRec(PAGES[orig])}}return c.toDataURL("image/jpeg",.72)}
+async function packProject(){let thumb="";try{thumb=await firstThumb()}catch(x){}const d=projData();d.thumb=thumb;return{json:JSON.stringify(d),thumb}}
+async function storeList(pk){const meta={id:PROJ.id,name:PROJ.name,updatedAt:Date.now(),t:Date.now(),n:PAGES.length,thumb:pk.thumb||"",order:await topOrder(PROJ.id)};if(PROJ.fh)meta.fh=PROJ.fh;await idbPut(meta,pk.json)}
+/* Ctrl+S: first time asks where to keep it; afterwards it only updates what was saved (no download) */
+function saveProj(as){if(as||!PROJ.id)dlgSaveAs(as);else doSave()}
+function dlgSaveAs(as){dlg(as?"Save project as":"Save project",`<label>Project name</label><input id="pjn" value="${esc(PROJ.name||"My project")}" maxlength="60"><div class="hint">Choose where to keep it:</div><div class="row"><button class="bt p" id="sv-list">Save in Projects list</button><button class="bt" id="sv-dev">${hasFS?"Save to this device…":"Save .lich file to this device"}</button></div><div class="hint">${hasFS?"“This device” lets you pick the folder and file name. ":""}After this first save, Ctrl+S only updates the saved project. Nothing is downloaded again.</div>`,()=>{
+    const i=$("pjn");i.focus();i.select();const nm=()=>i.value.trim()||"My project";
+    $("sv-list").onclick=async()=>{PROJ={id:newId(),name:nm(),fh:null};closeDlg();await doSave()};
+    $("sv-dev").onclick=async()=>{const prev=PROJ;PROJ={id:newId(),name:nm(),fh:null};closeDlg();if(!(await saveToDevice()))PROJ=prev};
+    i.onkeydown=e=>{if(e.key==="Enter")$("sv-list").click()}})}
+async function saveToDevice(){try{let fh=null;if(hasFS)fh=await showSaveFilePicker({suggestedName:safeName(PROJ.name)+".lich",types:LICH_TYPES});
+    const pk=await packProject();if(fh){const w=await fh.createWritable();await w.write(pk.json);await w.close();PROJ.fh=fh;PROJ.name=fh.name.replace(/\.lich$/i,"")||PROJ.name}else saveBlob(new Blob([pk.json],{type:"application/json"}),safeName(PROJ.name)+".lich");
+    try{await storeList(pk)}catch(x){}DIRTY=false;toast(`Saved “${PROJ.name}” ${fh?"to your device":"as a file"}. Ctrl+S now updates it.`);return true}
+  catch(x){if(x&&x.name!=="AbortError")alert("Could not save: "+x.message);return false}}
+async function doSave(){endEdit();try{const pk=await packProject();let note="";
+    if(PROJ.fh){try{if(PROJ.fh.queryPermission&&(await PROJ.fh.queryPermission({mode:"readwrite"}))!=="granted"&&(await PROJ.fh.requestPermission({mode:"readwrite"}))!=="granted")throw 0;const w=await PROJ.fh.createWritable();await w.write(pk.json);await w.close()}catch(e){note=" (the file on your device could not be updated)"}}
+    await storeList(pk);DIRTY=false;toast(`Saved “${PROJ.name}”${note||" · updated"}`)}catch(x){toast("Could not save: "+x.message)}}
 const fmtDate=t=>new Date(t).toLocaleString([],{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-async function dlgProjects(){let A=[];try{A=await idbList()}catch(x){}A.sort((a,b)=>b.t-a.t);
-  dlg("Projects",`<div class="row"><button class="bt p" id="pj-new">New project</button><button class="bt" id="pj-file">Open from file…</button></div><div id="pj-list" class="g1">${A.length?A.map(m=>`<div class="pj ${m.id===PROJ.id?"cur":""}" data-id="${m.id}">${m.thumb?`<img src="${m.thumb}">`:'<div class="pjt"></div>'}<div><b>${esc(m.name)}</b><small>${m.n} page${m.n>1?"s":""} · ${fmtDate(m.t)}</small></div><button class="bt x" data-del="${m.id}" title="Remove from this list">✕</button></div>`).join(""):'<div class="hint">No saved projects yet. Press Ctrl+S to save your design as a project.</div>'}</div><div class="hint">Most recent first. Click a project to open it. ✕ removes it from this list.</div>`,()=>{
+const orderOf=m=>m.order!=null?m.order:-(m.updatedAt||m.t||0),upAt=m=>m.updatedAt||m.t||0;
+const idbMeta=m=>idbDo(["meta"],"readwrite",t=>{t.objectStore("meta").put(m)});
+async function topOrder(ex){const A=await idbList().catch(()=>[]);return Math.min(0,...A.filter(x=>x.id!==ex).map(orderOf))-1}
+async function loadProject(id){let rec,m;try{rec=await idbGet(id);m=(await idbList()).find(x=>x.id===id)}catch(x){}
+  if(!rec||!m){toast("Could not read that project.");return}if(DIRTY&&id!==PROJ.id&&!confirm("You have unsaved changes. Open this project anyway?"))return;
+  closeDlg();openData(JSON.parse(rec.json),m);toast("Opened “"+m.name+"”")}
+async function moveProject(ids,id,to){const a=ids.filter(x=>x!==id);a.splice(Math.max(0,Math.min(a.length,to)),0,id);const A=await idbList();for(let i=0;i<a.length;i++){const m=A.find(x=>x.id===a[i]);if(m){m.order=i;await idbMeta(m)}}}
+async function dlgProjects(){let A=[];try{A=await idbList()}catch(x){}A.sort((a,b)=>orderOf(a)-orderOf(b)||upAt(b)-upAt(a));const ids=A.map(m=>m.id);
+  dlg("Projects",`<div class="row"><button class="bt p" id="pj-new">New project</button><button class="bt" id="pj-file">Open .lich File</button></div><div id="pj-list" class="g1">${A.length?A.map((m,i)=>`<div class="pj ${m.id===PROJ.id?"cur":""}" draggable="true" data-id="${m.id}"><span class="grip" title="Drag to reorder">⠿</span>${m.thumb?`<img src="${m.thumb}" draggable="false">`:'<div class="pjt"></div>'}<div class="pjn"><b>${esc(m.name)}</b><small>${m.n} page${m.n>1?"s":""} · ${fmtDate(upAt(m))}</small></div><span class="pjb"><button class="bt" data-mv="-1" ${i?"":"disabled"} title="Move up">↑</button><button class="bt" data-mv="1" ${i<A.length-1?"":"disabled"} title="Move down">↓</button><button class="bt" data-del="${m.id}" title="Remove from this list">✕</button></span></div>`).join(""):'<div class="hint">No saved projects yet. Press Ctrl+S to save your design as a project.</div>'}</div><div class="hint">Recent projects come first. Click a project to open it. Drag a row, or use ↑ ↓, to put them in your own order. ✕ removes a project from this list.</div>`,()=>{
     $("pj-new").onclick=()=>{closeDlg();newProject()};$("pj-file").onclick=()=>{closeDlg();openProj()};
-    $("pj-list").onclick=async ev=>{const dx=ev.target.closest("[data-del]");if(dx){ev.stopPropagation();if(confirm("Remove this project from the list?")){await idbDel(dx.dataset.del).catch(()=>0);if(PROJ.id===dx.dataset.del)PROJ={id:"",name:PROJ.name};dlgProjects()}return}
-      const row=ev.target.closest(".pj");if(!row)return;if(DIRTY&&row.dataset.id!==PROJ.id&&!confirm("You have unsaved changes. Open this project anyway?"))return;
-      const rec=await idbGet(row.dataset.id).catch(()=>0),m=A.find(x=>x.id===row.dataset.id);if(!rec){toast("Could not read that project.");return}closeDlg();openData(JSON.parse(rec.json),m);toast("Opened “"+m.name+"”")}})}
-function openProj(){const i=$("fproj");i.value="";i.onchange=async()=>{const f=i.files[0];if(!f)return;if(DIRTY&&!confirm("You have unsaved changes. Open this file anyway?"))return;try{const o=JSON.parse(await f.text());if(!o.PG&&!o.pages)throw 0;const m={id:newId(),name:f.name.replace(/\.lich$|\.json$/i,"")||"Imported project"};openData(o,m);try{await idbPut({id:m.id,name:m.name,t:Date.now(),n:PAGES.length,thumb:""},JSON.stringify(projData()))}catch(x){}toast("Opened “"+m.name+"”")}catch(x){alert("Not a valid LICH project file.")}};i.click()}
+    const list=$("pj-list");let drag=null;
+    list.onclick=async ev=>{const dx=ev.target.closest("[data-del]"),mv=ev.target.closest("[data-mv]");
+      if(dx){ev.stopPropagation();if(confirm("Remove this project from the list?")){await idbDel(dx.dataset.del).catch(()=>0);if(PROJ.id===dx.dataset.del)PROJ={id:"",name:PROJ.name};dlgProjects()}return}
+      if(mv){const row=mv.closest(".pj"),i=ids.indexOf(row.dataset.id);await moveProject(ids,row.dataset.id,i+(+mv.dataset.mv));dlgProjects();return}
+      const row=ev.target.closest(".pj");if(row)loadProject(row.dataset.id)};
+    list.ondragstart=ev=>{const r=ev.target.closest&&ev.target.closest(".pj");if(!r)return;drag=r.dataset.id;ev.dataTransfer.effectAllowed="move";try{ev.dataTransfer.setData("text/plain",drag)}catch(x){}r.style.opacity=".5"};
+    list.ondragend=()=>{drag=null;list.querySelectorAll(".pj").forEach(r=>{r.style.opacity="";r.classList.remove("over")})};
+    list.ondragover=ev=>{const r=ev.target.closest&&ev.target.closest(".pj");if(!r||!drag)return;ev.preventDefault();list.querySelectorAll(".pj").forEach(x=>x.classList.toggle("over",x===r))};
+    list.ondrop=async ev=>{const r=ev.target.closest&&ev.target.closest(".pj");if(!r||!drag)return;ev.preventDefault();const id=drag;drag=null;await moveProject(ids,id,ids.indexOf(r.dataset.id));dlgProjects()}})}
+async function openText(text,fname,h){if(DIRTY&&!confirm("You have unsaved changes. Open this file anyway?"))return;try{const o=JSON.parse(text);if(!o.PG&&!o.pages)throw 0;const m={id:newId(),name:fname.replace(/\.lich$|\.json$/i,"")||"Imported project",fh:h||null};openData(o,m);
+    try{await idbPut({id:m.id,name:m.name,updatedAt:Date.now(),t:Date.now(),n:PAGES.length,thumb:o.thumb||"",order:await topOrder(m.id),...(h?{fh:h}:{})},JSON.stringify(projData()))}catch(x){}toast("Opened “"+m.name+"”"+(h?". Ctrl+S saves back to this file.":""))}catch(x){alert("Not a valid LICH project file.")}}
+async function openFromHandle(h){const f=await h.getFile();await openText(await f.text(),f.name,h)}
+function openProj(){if(window.showOpenFilePicker){(async()=>{try{const[h]=await showOpenFilePicker({types:LICH_TYPES});await openFromHandle(h)}catch(x){}})();return}
+  const i=$("fproj");i.value="";i.onchange=async()=>{const f=i.files[0];if(f)await openText(await f.text(),f.name,null)};i.click()}
+if(window.launchQueue)launchQueue.setConsumer(async p=>{if(p.files&&p.files[0])await openFromHandle(p.files[0])});
 /* ---------- Reel It ---------- */
-let RL=[];
-function dlgReel(){RL=OBJ.filter(o=>o.type!=="shell"&&!o.bgmain&&!o.hide&&o.type!=="bg").map(o=>{const t=document.createElement("div");t.innerHTML=o.html;return{id:o.id,on:!!((t.textContent||"").trim()||t.querySelector("img,svg"))}});
-  dlg("Reel It · 13–15 second video",`<div class="g2"><div><label>Length</label><select id="r-len"><option value="13">13 s</option><option value="14" selected>14 s</option><option value="15">15 s</option></select></div><div><label>Effect</label><select id="r-fx"><option value="rise">Rise + fade</option><option value="left">Slide from left</option><option value="right">Slide from right</option><option value="fade">Fade only</option></select></div><div><label>Background sound</label><select id="r-snd"><option value="">No sound</option><option value="sound-uplift.mp3" selected>Uplifting</option><option value="sound-calm.mp3">Calm hope</option><option value="sound-piano.mp3">Gentle piano</option><option value="sound-beat.mp3">Upbeat beat</option><option value="up">Upload from device</option></select></div><div><label>Upload sound</label><input type="file" id="r-sndf" accept="audio/*"></div></div><div class="hint">Tick what should appear and set the order with ↑ ↓. Unticked items stay on screen from the start.</div><div id="r-list"></div><div class="row"><button class="bt p" id="r-go">Create reel video</button></div><div id="r-msg" class="hint"></div>`,()=>{drawRL();$("r-go").onclick=()=>makeReel()})}
-function drawRL(){let c=0;$("r-list").innerHTML=RL.map((x,i)=>{const o=byId(x.id);if(x.on)c++;return `<div class="u-rrow"><label><input type="checkbox" data-i="${i}" ${x.on?"checked":""}><b>${x.on?c:"–"}</b> ${esc(o?labelOf(o):"")}</label><span><button class="bt" data-u="${i}">↑</button> <button class="bt" data-d="${i}">↓</button></span></div>`}).join("");
-  QA("#r-list input").forEach(x=>x.onchange=()=>{RL[+x.dataset.i].on=x.checked;drawRL()});QA("#r-list [data-u]").forEach(x=>x.onclick=()=>{const i=+x.dataset.u;if(i>0){[RL[i-1],RL[i]]=[RL[i],RL[i-1]];drawRL()}});QA("#r-list [data-d]").forEach(x=>x.onclick=()=>{const i=+x.dataset.d;if(i<RL.length-1){[RL[i+1],RL[i]]=[RL[i],RL[i+1]];drawRL()}})}
-async function makeReel(o={}){const sel=RL.filter(x=>x.on).slice(0,16),M=$("r-msg");if(!sel.length){M.textContent="Tick at least one item.";return}if(!window.MediaRecorder){M.textContent="This browser cannot record video.";return}
-  const len=o.len||+$("r-len").value,fx=$("r-fx").value,snd=$("r-snd").value,W=Math.min(PG.w,720),sc=W/PG.w,ST=6,n=sel.length,win=.7,lead=.5,hold=1.3,span=Math.max(.25*n,len-lead-hold-win),step=n>1?span/(n-1):0,ids=sel.map(x=>x.id);
+let RLP={},RLPG=0;
+const objsOf=i=>i===CUR?OBJ:PAGES[i].OBJ;
+const reelDefault=i=>objsOf(i).filter(o=>o.type!=="shell"&&!o.bgmain&&!o.hide&&o.type!=="bg").map(o=>{const t=document.createElement("div");t.innerHTML=o.html;return{id:o.id,on:!!((t.textContent||"").trim()||t.querySelector("img,svg"))}});
+const rlOf=i=>RLP[i]||(RLP[i]=reelDefault(i));
+function dlgReel(){endEdit();stash();RLP={};RLPG=CUR;const N=PAGES.length,po=PAGES.map((_,i)=>`<option value="${i}">Page ${i+1}</option>`).join("");
+  dlg("Reel It · video",`<div class="g2"><div><label>Video length</label><select id="r-len"><option value="13">13 seconds</option><option value="14" selected>14 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></div><div><label>Effect</label><select id="r-fx"><option value="rise">Rise + fade</option><option value="left">Slide from left</option><option value="right">Slide from right</option><option value="fade">Fade only</option></select></div>${N>1?`<div><label>Start from page</label><select id="r-p1">${po}</select></div><div><label>End at page</label><select id="r-p2">${po}</select></div>`:""}<div><label>Background sound</label><select id="r-snd"><option value="">No sound</option><option value="sound-uplift.mp3" selected>Uplifting</option><option value="sound-calm.mp3">Calm hope</option><option value="sound-piano.mp3">Gentle piano</option><option value="sound-beat.mp3">Upbeat beat</option><option value="up">Upload from device</option></select></div><div><label>Upload sound</label><input type="file" id="r-sndf" accept="audio/*"></div></div><div id="r-note" class="hint"></div>${N>1?`<label>Choose and order the objects of</label><select id="r-pe">${po}</select>`:""}<div class="hint">Tick what should appear and set the order with ↑ ↓. Press 🔍 to see where an object is on the page. Rename objects in the Objects tab. Unticked items stay on screen from the start. Only the design page is recorded; anything in the grey space around it is not.</div><div id="r-list"></div><div class="row"><button class="bt p" id="r-go">Create reel video</button></div><div id="r-msg" class="hint"></div>`,()=>{
+    if(N>1){$("r-p1").value=0;$("r-p2").value=N-1;$("r-pe").value=CUR;$("r-pe").onchange=()=>{RLPG=+$("r-pe").value;drawRL()};$("r-p1").onchange=$("r-p2").onchange=reelNote}
+    $("r-len").onchange=reelNote;drawRL();reelNote();$("r-go").onclick=()=>makeReel()})}
+function reelRange(){const N=PAGES.length;let a=N>1?+$("r-p1").value:CUR,b=N>1?+$("r-p2").value:CUR;if(a>b)[a,b]=[b,a];return[a,b]}
+function reelNote(){const[a,b]=reelRange(),n=b-a+1,len=+$("r-len").value,per=len/n;$("r-note").textContent=n>1?`${n} pages (${a+1} to ${b+1}) · about ${per<60?Math.round(per)+" seconds":(per/60).toFixed(1)+" minutes"} per page. Recording runs in real time, so keep this screen open.`:`One page · ${len<60?len+" seconds":(len/60)+" minute"+(len>60?"s":"")}. Recording runs in real time, so keep this screen open.`}
+function drawRL(){const R=rlOf(RLPG),list=objsOf(RLPG);let c=0;$("r-list").innerHTML=R.map((x,i)=>{const o=list.find(q=>q.id===x.id);if(x.on)c++;return `<div class="u-rrow"><label><input type="checkbox" data-i="${i}" ${x.on?"checked":""}><b>${x.on?c:"–"}</b> ${esc(o?uniq(o,list):"")}</label><span><button class="bt" data-l="${i}" title="Show on the page">🔍</button> <button class="bt" data-u="${i}">↑</button> <button class="bt" data-d="${i}">↓</button></span></div>`}).join("");
+  QA("#r-list input").forEach(x=>x.onchange=()=>{R[+x.dataset.i].on=x.checked;drawRL()});QA("#r-list [data-u]").forEach(x=>x.onclick=()=>{const i=+x.dataset.u;if(i>0){[R[i-1],R[i]]=[R[i],R[i-1]];drawRL()}});QA("#r-list [data-d]").forEach(x=>x.onclick=()=>{const i=+x.dataset.d;if(i<R.length-1){[R[i+1],R[i]]=[R[i],R[i+1]];drawRL()}});
+  QA("#r-list [data-l]").forEach(x=>x.onclick=()=>{const id=R[+x.dataset.l].id;if(RLPG!==CUR){goPage(RLPG)}select(id,false,true);flashObj(id)})}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),jblob=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.9));
+async function makeReel(o={}){const M=$("r-msg"),N=PAGES.length;let[a,b]=reelRange();const pgs=[];for(let i=a;i<=b;i++)pgs.push(i);
+  if(!window.MediaRecorder){M.textContent="This browser cannot record video.";return}
+  if(pgs.length===1&&!rlOf(pgs[0]).some(x=>x.on)){M.textContent="Tick at least one item.";return}
+  const len=o.len||+$("r-len").value,fx=$("r-fx").value,snd=$("r-snd").value,dur=len/pgs.length,ST=6,lead=Math.min(.5,dur*.08),hold=Math.min(1.3,dur*.2),win=Math.min(.7,dur*.12);
   $("r-go").disabled=true;const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();ac.resume&&ac.resume();
-  const mod=(i,p)=>f=>{ids.forEach((id,idx)=>{const el=Q(`.obj[data-id="${id}"]`,f);if(!el)return;if(idx>i||(idx===i&&p<=0)){el.style.opacity="0";return}if(idx===i&&p<1){const q=1-Math.pow(1-p,3),op=+el.style.opacity||1;el.style.opacity=String(q*op);const dx=fx==="left"?-(1-q)*90:fx==="right"?(1-q)*90:0,dy=fx==="rise"?(1-q)*70:0;el.style.translate=`${dx}px ${dy}px`}})};
-  try{M.textContent="Rendering…";const base=await snapPage(sc,mod(-1,0),250),F=[];for(let i=0;i<n;i++){F[i]=[];for(let j=1;j<=ST;j++){F[i].push(await snapPage(sc,mod(i,j/ST),0));M.textContent=`Rendering ${i*ST+j} / ${n*ST}`}}
-   const at=tm=>{let i=-1;for(let k=0;k<n;k++)if(tm>=lead+k*step)i=k;if(i<0)return base;const p=Math.min(1,(tm-lead-i*step)/win);return F[i][Math.max(0,Math.ceil(p*ST)-1)]};
-   let ast=null;try{if(snd&&!(snd==="up"&&!$("r-sndf").files[0])){const buf=snd==="up"?await $("r-sndf").files[0].arrayBuffer():await (await fetch(snd)).arrayBuffer(),ab=await ac.decodeAudioData(buf),dest=ac.createMediaStreamDestination(),gain=ac.createGain(),src=ac.createBufferSource();src.buffer=ab;src.loop=true;src.connect(gain);gain.connect(dest);ast={src,dest,gain}}}catch(x){M.textContent="Sound could not be loaded. Continuing without it."}
-   const rc=document.createElement("canvas");rc.width=base.width;rc.height=base.height;const x=rc.getContext("2d");x.drawImage(base,0,0);
-   const mt=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
-   const stream=new MediaStream([...rc.captureStream(12).getVideoTracks(),...(ast?ast.dest.stream.getAudioTracks():[])]),rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:4e6}:{}),ch=[];rec.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
-   rec.start(500);if(ast){ast.src.start();ast.gain.gain.setValueAtTime(1,ac.currentTime+len-1.2);ast.gain.gain.linearRampToValueAtTime(0,ac.currentTime+len)}
-   const t0=performance.now();await new Promise(res=>{const tick=()=>{const el=(performance.now()-t0)/1000;if(el>=len)return res();x.drawImage(at(el),0,0);M.textContent=`Recording ${Math.round(el)} / ${len} s. Keep this screen open.`;requestAnimationFrame(tick)};tick()});
-   const done=new Promise(r=>rec.onstop=r);rec.stop();await done;ast&&ast.src.stop();const type=(mt||"video/webm").split(";")[0],blob=new Blob(ch,{type});
-   if(!o.test){saveBlob(blob,`LICH-reel-${Date.now()}.${type.includes("mp4")?"mp4":"webm"}`);M.textContent="Reel saved to your device."}return blob}finally{$("r-go").disabled=false;ac.close&&ac.close()}}
+  const mod=(ids,i,p)=>f=>{ids.forEach((id,idx)=>{const el=Q(`.obj[data-id="${id}"]`,f);if(!el)return;if(idx>i||(idx===i&&p<=0)){el.style.opacity="0";return}if(idx===i&&p<1){const q=1-Math.pow(1-p,3),op=+el.style.opacity||1;el.style.opacity=String(q*op);const dx=fx==="left"?-(1-q)*90:fx==="right"?(1-q)*90:0,dy=fx==="rise"?(1-q)*70:0;el.style.translate=`${dx}px ${dy}px`}})};
+  const store=[],orig=CUR;endEdit();stash();
+  try{
+    for(let pi=0;pi<pgs.length;pi++){const P=pgs[pi];if(P!==CUR){CUR=P;loadPageRec(PAGES[P]);await sleep(200)}
+      const ids=rlOf(P).filter(x=>x.on).slice(0,16).map(x=>x.id),n=ids.length,sc=Math.min(PG.w,720)/PG.w;M.textContent=`Rendering page ${pi+1} of ${pgs.length}…`;
+      const base=await snapPage(sc,mod(ids,-1,0),250,true),seg={ids,n,base:await jblob(base),w:base.width,h:base.height,F:[]};
+      for(let i=0;i<n;i++){seg.F[i]=[];for(let j=1;j<=ST;j++){const c=await snapPage(sc,mod(ids,i,j/ST),0,true);seg.F[i].push(await jblob(c));M.textContent=`Rendering page ${pi+1} of ${pgs.length} · ${i*ST+j} / ${n*ST}`}}
+      store.push(seg)}
+  }finally{if(CUR!==orig){CUR=orig;loadPageRec(PAGES[orig])}}
+  try{
+    let ast=null;try{if(snd&&!(snd==="up"&&!$("r-sndf").files[0])){const buf=snd==="up"?await $("r-sndf").files[0].arrayBuffer():await (await fetch(snd)).arrayBuffer(),ab=await ac.decodeAudioData(buf),dest=ac.createMediaStreamDestination(),gain=ac.createGain(),src=ac.createBufferSource();src.buffer=ab;src.loop=true;src.connect(gain);gain.connect(dest);ast={src,dest,gain}}}catch(x){M.textContent="Sound could not be loaded. Continuing without it."}
+    const rc=document.createElement("canvas");rc.width=store[0].w;rc.height=store[0].h;const x=rc.getContext("2d"),draw=(bm,al=1)=>{const k=Math.min(rc.width/bm.width,rc.height/bm.height),w=bm.width*k,h=bm.height*k;x.globalAlpha=al;x.drawImage(bm,(rc.width-w)/2,(rc.height-h)/2,w,h);x.globalAlpha=1};
+    x.fillStyle="#000";x.fillRect(0,0,rc.width,rc.height);
+    const mt=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+    const stream=new MediaStream([...rc.captureStream(12).getVideoTracks(),...(ast?ast.dest.stream.getAudioTracks():[])]),rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:4e6}:{}),ch=[];rec.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
+    const first=await createImageBitmap(store[0].base);draw(first);
+    rec.start(500);if(ast){ast.src.start();ast.gain.gain.setValueAtTime(1,ac.currentTime+len-1.2);ast.gain.gain.linearRampToValueAtTime(0,ac.currentTime+len)}
+    const T0=performance.now();let prev=null;
+    for(let si=0;si<store.length;si++){const seg=store[si],n=seg.n,span=Math.max(.12*n,dur-lead-hold-win),step=n>1?span/(n-1):0;
+      const bm={base:si===0?first:await createImageBitmap(seg.base),F:[]};for(let i=0;i<n;i++)bm.F[i]=await Promise.all(seg.F[i].map(bb=>createImageBitmap(bb)));
+      const at=tm=>{let i=-1;for(let k=0;k<n;k++)if(tm>=lead+k*step)i=k;if(i<0)return bm.base;const p=Math.min(1,(tm-lead-i*step)/win);return bm.F[i][Math.max(0,Math.ceil(p*ST)-1)]};
+      const S0=si*dur;let last=bm.base;
+      await new Promise(res=>{const tick=()=>{const total=(performance.now()-T0)/1000,el=total-S0;if(total>=len||el>=dur)return res();last=at(Math.max(0,el));if(prev&&el<.4){draw(prev);draw(last,el/.4)}else draw(last);M.textContent=`Recording ${Math.round(total)} / ${len} s. Keep this screen open.`;requestAnimationFrame(tick)};tick()});
+      if(prev&&prev!==last)try{prev.close()}catch(e){}prev=last;
+      bm.base!==last&&bm.base!==first&&bm.base.close&&bm.base.close();bm.F.forEach(r=>r.forEach(f=>{if(f!==last)try{f.close()}catch(e){}}))}
+    while((performance.now()-T0)/1000<len)await sleep(100);
+    const done=new Promise(r=>rec.onstop=r);rec.stop();await done;ast&&ast.src.stop();const type=(mt||"video/webm").split(";")[0],blob=new Blob(ch,{type});
+    if(!o.test){saveBlob(blob,`${safeName(PROJ.name)}-reel-${Date.now()}.${type.includes("mp4")?"mp4":"webm"}`);M.textContent="Reel saved to your device."}return blob}finally{$("r-go").disabled=false;ac.close&&ac.close()}}
+/* ---------- app updates ---------- */
+const APP_VER="v5";
+async function latestVer(){const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});return(await r.json()).version}
+async function doUpdate(){if(!navigator.onLine){toast("You are offline. Connect to the internet, then press Update.");return}
+  toast("Checking for a newer version…");let v;try{v=await latestVer()}catch(x){toast("Could not reach the update server. Check your internet and try again.");return}
+  if(v===APP_VER){toast("You already have the newest version ("+APP_VER+").");return}
+  if(DIRTY){if(PROJ.id){await doSave()}else if(!confirm("You have unsaved work that was never saved to Projects. Updating restarts the app. Update anyway?"))return}
+  toast("Updating to "+v+"… the app will restart.");
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update();const w=reg.installing||reg.waiting;if(w&&w.state!=="activated"){await new Promise(res=>{w.addEventListener("statechange",()=>{if(w.state==="activated")res()});setTimeout(res,25000);if(w.state==="installed")w.postMessage("skip")})}}}catch(x){}
+  DIRTY=false;setTimeout(()=>location.reload(),400)}
+addEventListener("load",()=>setTimeout(async()=>{if(!navigator.onLine)return;try{const v=await latestVer();if(v!==APP_VER)toast("A new version ("+v+") is ready. Press Update in the menu.")}catch(x){}},6000));
 /* ---------- settings ---------- */
 function setMode(m){MODE=m;document.body.className=m==="ph"?"ph":"pc";try{localStorage.setItem("lich_mode",m)}catch(x){}fitZoom();setTab(m==="ph"?"ph":"opt")}
 function dlgSet(){dlg("Settings",`<label>How do you use this app?</label><div class="row"><button class="bt ${MODE==="pc"?"on":""}" data-md="pc">PC use · full tools</button><button class="bt ${MODE==="ph"?"on":""}" data-md="ph">Phone use · fits small screens</button></div><div class="hint">Phone use puts the page on top and the text and image placeholders below it, so you can edit by typing and uploading.</div><div class="cprt"><b>© LICH DESIGNERS</b><br>This app is developed by the LITRICH BUSINESS team and must be used solely for its business purposes. Anyone who takes this app and uses it for any purpose without LITRICH permission will face legal action.<br><br>© 2026 Dec 13<br>Chris Nen Torbor<br>Litrice M. Browne<br><br><i>LITRI from Litrice and CH from Chris form the business name LITRICH.</i></div>`,b=>{b.onclick=ev=>{const t=ev.target.closest("[data-md]");if(t){setMode(t.dataset.md);closeDlg()}}})}
 /* ---------- toolbox + keys + start ---------- */
-$("tbox").innerHTML=[["↖","Select",()=>select(null)],["T","Text",()=>addText()],["▭","Rectangle",()=>addShape("rect")],["◯","Circle",()=>addShape("circle")],["╱","Line",()=>addShape("line")],["▲","Triangle",()=>addShape("tri")],["🖼","Image",addImage],["↶","Undo",undo],["↷","Redo",redo],["⧉","Duplicate",dup],["🗑","Delete",del]].map((x,i)=>`<button class="tb" data-ti="${i}" title="${x[1]}">${x[0]}</button>`).join("");
-const TOOLS=[["↖",0,()=>select(null)],["T",0,()=>addText()],["",0,()=>addShape("rect")],["",0,()=>addShape("circle")],["",0,()=>addShape("line")],["",0,()=>addShape("tri")],["",0,addImage],["",0,undo],["",0,redo],["",0,dup],["",0,del]];
+$("tbox").innerHTML=[["↖","Select",()=>select(null)],["T","Text",()=>addText()],["▭","Rectangle",()=>addShape("rect")],["◯","Circle",()=>addShape("circle")],["╱","Line",()=>addShape("line")],["▲","Triangle",()=>addShape("tri")],["✎","Shape tool (F10): edit the outline",f10],["🖼","Image",addImage],["↶","Undo",undo],["↷","Redo",redo],["⧉","Duplicate",dup],["🗑","Delete",del]].map((x,i)=>`<button class="tb" data-ti="${i}" title="${x[1]}">${x[0]}</button>`).join("");
+const TOOLS=[["↖",0,()=>select(null)],["T",0,()=>addText()],["",0,()=>addShape("rect")],["",0,()=>addShape("circle")],["",0,()=>addShape("line")],["",0,()=>addShape("tri")],["",0,f10],["",0,addImage],["",0,undo],["",0,redo],["",0,dup],["",0,del]];
 $("tbox").addEventListener("click",ev=>{const b=ev.target.closest("[data-ti]");if(b)TOOLS[+b.dataset.ti][2]()});
 addEventListener("keydown",ev=>{const t=ev.target,c=ev.ctrlKey||ev.metaKey,k=ev.key.toLowerCase();
+  if(ev.key==="F10"){ev.preventDefault();f10();return}
   if(c&&k==="s"){ev.preventDefault();saveProj(ev.shiftKey);return}
   if(c&&k==="p"){ev.preventDefault();doPrint();return}
   if(c&&k==="o"){ev.preventDefault();dlgProjects();return}
   if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)return;
   if(c&&k==="g"){ev.preventDefault();ev.shiftKey?ungroup():group()}else if(c&&k==="a"){ev.preventDefault();selectAll()}
   else if(c&&k==="z"&&!ev.shiftKey){ev.preventDefault();undo()}else if(c&&(k==="y"||(ev.shiftKey&&k==="z"))){ev.preventDefault();redo()}else if(c&&k==="c")copy();else if(c&&k==="v")paste();else if(c&&k==="d"){ev.preventDefault();dup()}
-  else if(k==="delete"||k==="backspace")del();else if(k==="escape")select(null);else if(k.startsWith("arrow")&&SEL){ev.preventDefault();const A=selList().filter(o=>!o.lock),s=ev.shiftKey?10:1;A.forEach(o=>{if(k==="arrowleft")o.x-=s;if(k==="arrowright")o.x+=s;if(k==="arrowup")o.y-=s;if(k==="arrowdown")o.y+=s;upd(o)});if(A.length){drawSel();posInputs(A[0]);clearTimeout(KT);KT=setTimeout(push,400)}}});
+  else if(NE&&(k==="delete"||k==="backspace"))neDel();else if(k==="delete"||k==="backspace")del();else if(k==="escape"){NE?endNE():select(null)}else if(k.startsWith("arrow")&&SEL){ev.preventDefault();const A=selList().filter(o=>!o.lock),s=ev.shiftKey?10:1;A.forEach(o=>{if(k==="arrowleft")o.x-=s;if(k==="arrowright")o.x+=s;if(k==="arrowup")o.y-=s;if(k==="arrowdown")o.y+=s;upd(o)});if(A.length){drawSel();posInputs(A[0]);clearTimeout(KT);KT=setTimeout(push,400)}}});
 addEventListener("beforeunload",ev=>{if(DIRTY){ev.preventDefault();ev.returnValue=""}});
-$("zoom").onchange=()=>{const v=$("zoom").value;if(v==="fit")fitZoom();else{Z=+v/100;applyZoom()}};addEventListener("resize",()=>{if($("zoom").value==="fit")fitZoom()});
+$("zoom").onchange=()=>{const v=$("zoom").value;if(v==="fit")fitZoom();else{Z=+v/100;applyZoom();centerPage()}};addEventListener("resize",()=>{if($("zoom").value==="fit")fitZoom()});
 let dp;addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();dp=ev;$("inst").style.display="inline-block"});$("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$("inst").style.display="none"}};addEventListener("appinstalled",()=>$("inst").style.display="none");
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 (async()=>{await loadFonts();let m;try{m=localStorage.getItem("lich_mode")}catch(x){}MODE=m||(innerWidth<820?"ph":"pc");document.body.className=MODE==="ph"?"ph":"pc";D=brandD({});OBJ=[];renderPage();await document.fonts.ready;fitZoom();drawProps();setTab(MODE==="ph"?"ph":"opt");push();PAGES=[{PG,OBJ,HIST,HI}];drawPages();DIRTY=false})();
